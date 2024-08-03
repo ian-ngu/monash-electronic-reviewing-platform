@@ -4,11 +4,11 @@ import Rating from '@mui/material/Rating';
 const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
     return (
       <div className="bg-blue-400 text-white p-4 w-48 rounded-3xl border border-black">
-        <div className="w-40 h-40 mb-2 rounded-lg overflow-hidden">
+        <div className="w-40 h-40 mb-2 rounded-lg overflow-hidden bg-white">
         <img 
           src={imageUrl} 
           alt={name} 
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
         />
       </div>
         <h2 className="text-lg font-bold mb-1 items-center">{name}</h2>
