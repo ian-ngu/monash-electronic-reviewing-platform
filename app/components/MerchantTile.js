@@ -3,7 +3,7 @@ import Rating from '@mui/material/Rating';
 
 const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
     return (
-      <div className="bg-blue-400 text-white p-4 w-48 rounded-3xl border border-black">
+      <button className="bg-blue-400 text-white p-4 w-48 rounded-3xl border border-black shadow-md hover:shadow-lg transition-shadow">
         <div className="w-40 h-40 mb-2 rounded-lg overflow-hidden bg-white">
         <img 
           src={imageUrl} 
@@ -29,7 +29,7 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
          {reviews}</button>   
         </div>   
         <button className=" bg-blue-500 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow">Review</button>     
-      </div>
+      </button>
     );
   };
   
