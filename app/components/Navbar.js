@@ -1,11 +1,21 @@
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import monash_logo from "@/assets/monash_logo.png";
+import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
+import { useState } from "react";
 
 export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Hamburger menu handler
+  const handleNav = () => {
+    setMenuOpen(!menuOpen);
+  };
   return (
     <div className="p-2 px-10 shadow bg-white">
-      <nav className="flex flex-wrap justify-between max-w-[80%] m-auto">
+      <nav className="flex flex-wrap justify-between sm:max-w-[80%] m-auto">
+        {/* Monash Icon */}
         <Link href="/">
           <Image
             src={monash_logo}
@@ -14,7 +24,9 @@ export default function Navbar() {
             height={40}
           ></Image>
         </Link>
-        <div className="flex items-center gap-10 ">
+
+        {/* Navigation links */}
+        <div className="hidden sm:flex items-center gap-10 ">
           <Link href="/food" className="hover:border-b-2">
             Food
           </Link>
@@ -25,9 +37,44 @@ export default function Navbar() {
             Sign In
           </Link>
         </div>
-      </nav>
 
-      <div></div>
+        {/* Hamburger menu icon */}
+        <div onClick={handleNav} className="sm:hidden flex items-center pl-24">
+          <AiOutlineMenu size={25} />
+        </div>
+
+        {/* Open/closes the burger menu */}
+        <div
+          className={
+            menuOpen
+              ? "fixed left-0 top-0 w-[65%] sm:hidden h-screen bg-[#ecf0f3] p-10 ease-in duration-500 shadow-md"
+              : "fixed left-[-100%] top-0 p-10 ease-in duration-500"
+          }
+        >
+          {/* Close button for burger menu */}
+          <div className="flex w-full items-center justify-end">
+            <div onClick={handleNav}>
+              <AiOutlineClose size={25} />
+            </div>
+          </div>
+
+          {/* Navigation links */}
+          <div className="flex flex-col py-4 gap-7">
+            <Link href="/" onClick={() => setMenuOpen(false)}>
+              Home
+            </Link>
+            <Link href="/food" onClick={() => setMenuOpen(false)}>
+              Food
+            </Link>
+            <Link href="/drink" onClick={() => setMenuOpen(false)}>
+              Drinks
+            </Link>
+            <Link href="/signin" onClick={() => setMenuOpen(false)}>
+              Sign In
+            </Link>
+          </div>
+        </div>
+      </nav>
     </div>
   );
 }
