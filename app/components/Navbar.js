@@ -13,10 +13,10 @@ export default function Navbar() {
     setMenuOpen(!menuOpen);
   };
   return (
-    <div className="p-2 px-10 shadow bg-white">
+    <div className="p-2 px-10 shadow bg-blue-500">
       <nav className="flex flex-wrap justify-between sm:max-w-[80%] m-auto">
         {/* Monash Icon */}
-        <Link href="/">
+        <Link href="/home">
           <Image
             src={monash_logo}
             alt="Monash Uni Logo"
@@ -47,7 +47,7 @@ export default function Navbar() {
         <div
           className={
             menuOpen
-              ? "fixed left-0 top-0 w-[65%] sm:hidden h-screen bg-[#ecf0f3] p-10 ease-in duration-500 shadow-md"
+              ? "fixed left-0 top-0 w-[65%] sm:hidden h-screen bg-blue-400 p-10 ease-in duration-500 shadow-md"
               : "fixed left-[-100%] top-0 p-10 ease-in duration-500"
           }
         >
