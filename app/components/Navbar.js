@@ -4,6 +4,7 @@ import Image from "next/image";
 import monash_logo from "@/assets/monash_logo.png";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { useState } from "react";
+import SearchBar from "./SearchBar";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -13,20 +14,24 @@ export default function Navbar() {
     setMenuOpen(!menuOpen);
   };
   return (
-    <div className="p-2 px-10 shadow bg-white">
-      <nav className="flex flex-wrap justify-between sm:max-w-[80%] m-auto">
+    <div className="p-2 px-3 shadow bg-white w-full">
+      <nav className="flex justify-between sm:max-w-[80%] m-auto">
         {/* Monash Icon */}
-        <Link href="/">
-          <Image
-            src={monash_logo}
-            alt="Monash Uni Logo"
-            width={40}
-            height={40}
-          ></Image>
-        </Link>
+        <div className="flex flex-shrink-0 items-center gap-5">
+          <Link href="/">
+            <Image
+              src={monash_logo}
+              alt="Monash Uni Logo"
+              width={40}
+              height={40}
+            ></Image>
+          </Link>
+
+          <SearchBar />
+        </div>
 
         {/* Navigation links */}
-        <div className="hidden sm:flex items-center gap-10 ">
+        <div className="hidden md:flex items-center gap-10 px-4 whitespace-nowrap">
           <Link href="/food" className="hover:border-b-2">
             Food
           </Link>
@@ -39,7 +44,7 @@ export default function Navbar() {
         </div>
 
         {/* Hamburger menu icon */}
-        <div onClick={handleNav} className="sm:hidden flex items-center pl-24">
+        <div onClick={handleNav} className="md:hidden flex items-center px-3">
           <AiOutlineMenu size={25} />
         </div>
 
