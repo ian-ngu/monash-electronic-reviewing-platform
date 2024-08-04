@@ -3,7 +3,7 @@ import Rating from '@mui/material/Rating';
 
 const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
     return (
-      <button className="bg-blue-400 text-white p-4 w-48 rounded-3xl border border-black shadow-md hover:shadow-lg transition-shadow">
+      <div className="bg-white text-black p-4 w-48 rounded-3xl border border-black">
         <div className="w-40 h-40 mb-2 rounded-lg overflow-hidden bg-white">
         <img 
           src={imageUrl} 
@@ -21,15 +21,15 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
                   color: 'blue-400', // Inline style for empty stars
                 },
                 '& .MuiRating-iconFilled': {
-                  color: 'yellow', // Inline style for filled stars
+                  color: 'black', // Inline style for filled stars
                 },
               }}
             />
-         <button className="mb-1 bg-blue-500 px-2 rounded-full shadow-md hover:shadow-lg transition-shadow">
+         <button className="mb-1 bg-gray-300 px-2 rounded-full shadow-md hover:shadow-lg transition-shadow">
          {reviews}</button>   
         </div>   
-        <button className=" bg-blue-500 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow">Review</button>     
-      </button>
+        <button className=" bg-gray-300 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow">Review</button>     
+      </div>
     );
   };
   
