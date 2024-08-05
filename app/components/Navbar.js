@@ -18,7 +18,7 @@ export default function Navbar() {
       <nav className="flex justify-between sm:max-w-[80%] m-auto">
         {/* Monash Icon */}
         <div className="flex flex-shrink-0 items-center gap-5">
-          <Link href="/">
+          <Link href="/home">
             <Image
               src={monash_logo}
               alt="Monash Uni Logo"
