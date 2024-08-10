@@ -1,0 +1,85 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import monash_logo from "@/assets/monash_logo.png";
+import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
+import { useState } from "react";
+import SearchBar from "./SearchBar";
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Hamburger menu handler
+  const handleNav = () => {
+    setMenuOpen(!menuOpen);
+  };
+  return (
+    <div className="p-2 px-3 shadow bg-black w-full dark:bg-slate-700">
+      <nav className="flex justify-between sm:max-w-[80%] m-auto">
+        {/* Monash Icon */}
+        <div className="flex flex-shrink-0 items-center gap-5">
+          <Link href="/home">
+            <Image
+              src={monash_logo}
+              alt="Monash Uni Logo"
+              width={40}
+              height={40}
+            ></Image>
+          </Link>
+
+          <SearchBar />
+        </div>
+
+        {/* Navigation links */}
+        <div className="hidden md:flex items-center gap-10 px-4 whitespace-nowrap">
+          <Link href="/food" className="hover:border-b-2 text-black dark:text-white">
+            Food
+          </Link>
+          <Link href="/drink" className="hover:border-b-2 text-black dark:text-white">
+            Drinks
+          </Link>
+          <Link href="/signin" className="hover:border-b-2 text-black dark:text-white">
+            Sign In
+          </Link>
+        </div>
+
+        {/* Hamburger menu icon */}
+        <div onClick={handleNav} className="md:hidden flex items-center px-3">
+          <AiOutlineMenu size={25} />
+        </div>
+
+        {/* Open/closes the burger menu */}
+        <div
+          className={
+            menuOpen
+              ? "fixed left-0 top-0 w-[65%] sm:hidden h-screen bg-slate-600 p-10 ease-in duration-500 shadow-md"
+              : "fixed left-[-100%] top-0 p-10 ease-in duration-500"
+          }
+        >
+          {/* Close button for burger menu */}
+          <div className="flex w-full items-center justify-end">
+            <div onClick={handleNav}>
+              <AiOutlineClose size={25} />
+            </div>
+          </div>
+
+          {/* Navigation links */}
+          <div className="flex flex-col py-4 gap-7">
+            <Link href="/home" onClick={() => setMenuOpen(false)}>
+              Home
+            </Link>
+            <Link href="/food" onClick={() => setMenuOpen(false)}>
+              Food
+            </Link>
+            <Link href="/drink" onClick={() => setMenuOpen(false)}>
+              Drinks
+            </Link>
+            <Link href="/signin" onClick={() => setMenuOpen(false)}>
+              Sign In
+            </Link>
+          </div>
+        </div>
+      </nav>
+    </div>
+  );
+}
