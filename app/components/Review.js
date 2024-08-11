@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from 'react';
-import { TextField, Rating, Box, Grid, Dialog } from '@mui/material';
+import { TextField, Rating, Button } from '@mui/material';
 
 const Review = () => {
     const [rating, setRating] = useState(0);
@@ -46,13 +46,48 @@ const Review = () => {
     return (
         <div className="bg-white text-black p-7 w-[70%] rounded-3xl border border-black">
             <h2 className="text-3xl font-bold mb-3 items-center">How was ____?</h2>
+            <h2 className="text-xl font-bold mb-1 items-center">Give your review a title</h2>
+            <div className='mb-3'>
+                <TextField variant='outlined' multiline rows={1} size='small' fullWidth InputProps={{
+                    sx: {
+                        borderRadius: '20px', // Adjust the border radius to make it more rounded
+                    },
+                }}></TextField>
+            </div>
             <h2 className="text-xl font-bold mb-1 items-center">Rate your Experience</h2>
-            <div className='mb-2'>
+            <div className='mb-3'>
                 <Rating value={rating} precision={0.5} onChange={handleRatingChange} size="large" sx={{ fontSize: '2.5rem' }} />
             </div>
             <h2 className="text-xl font-bold mb-1 items-center">Write your review</h2>
+            <div className='mb-3'>
+                <TextField variant='outlined' multiline rows={4} fullWidth InputProps={{
+                    sx: {
+                        borderRadius: '20px', // Adjust the border radius to make it more rounded
+                    },
+                }}></TextField>
+            </div>
+            <h2 className="text-xl font-bold mb-4 items-center">Add photos</h2>
+            {/* 
+            <button className="bg-white border border-gray-350 px-4 py-1 rounded-full shadow-md hover:shadow-lg transition-shadow">
+                Submit Review
+            </button> */}
+            <div>
+                <Button
+                    sx={{
+                        backgroundColor: 'white',
+                        border: '1px solid #a2a4a4',
+                        borderRadius: '9999px',
+                        padding: '4px 16px',
+                        color: 'Black',
+                        textTransform: 'none',
+                        fontWeight: 500,
+                        marginLeft: 'auto'
+                    }}
+                >
+                    Submit Review
+                </Button>
+            </div>
 
-            <button className=" bg-gray-300 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow">Review</button>
         </div>)
 };
 
