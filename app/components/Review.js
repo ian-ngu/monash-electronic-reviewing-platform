@@ -11,7 +11,7 @@ const Review = () => {
     };
 
     return (
-        <div className="bg-white text-black p-7 w-[65%] h-50 rounded-3xl border border-black">
+        <div className="bg-white text-black p-7 w-[65%] h-[30%] rounded-3xl border border-black overflow-auto">
             <h2 className="text-3xl font-bold mb-3 items-center">How was ____?</h2>
             <h2 className="text-xl font-bold mb-1 items-center">Give your review a title</h2>
             <div className='mb-3'>
