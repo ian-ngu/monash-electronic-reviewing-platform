@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from 'react';
+import { useDropzone } from 'react-dropzone';
 import { TextField, Rating, Button } from '@mui/material';
 
 const Review = () => {
@@ -8,40 +9,6 @@ const Review = () => {
     const handleRatingChange = (event, newValue) => {
         setRating(newValue);
     };
-
-    // return (
-    //     <Grid
-    //         container
-    //         spacing={2}
-    //         sx={{
-
-    //             width: '70vh',
-    //             height: '70vh',
-    //             border: '2px solid black', // Full border property with width, style, and color
-    //             borderRadius: '20px',
-    //             padding: '20px',
-    //             justify: 'center',
-    //             margin: 'auto' // Horizontally center the grid
-    //         }}
-    //     >
-    //         {/* <Grid item xs={12}> */}
-    //         <div className="text-3xl font-bold text-black">How was ___?</div>
-    //         {/* </Grid> */}
-    //         {/* <Grid item xs={12}> */}
-    //         <div className="text-2xl font-bold text-black">Rate your experience</div>
-    //         {/* </Grid> */}
-    //         <Grid item xs={12}>
-    //             <Rating value={rating} precision={0.5} onChange={handleRatingChange} size="large" />
-    //         </Grid>
-    //         <Grid item xs={12}>
-    //             <div className="text-2xl font-bold text-black">Write your review</div>
-    //         </Grid>
-    //         <Grid item xs={12}>
-    //             <TextField variant='outlined' fullWidth></TextField>
-    //         </Grid>
-    //     </Grid>
-    // );
-
 
     return (
         <div className="bg-white text-black p-7 w-[70%] rounded-3xl border border-black">
@@ -67,11 +34,7 @@ const Review = () => {
                 }}></TextField>
             </div>
             <h2 className="text-xl font-bold mb-4 items-center">Add photos</h2>
-            {/* 
-            <button className="bg-white border border-gray-350 px-4 py-1 rounded-full shadow-md hover:shadow-lg transition-shadow">
-                Submit Review
-            </button> */}
-            <div>
+            <div style={{ textAlign: 'right' }}>
                 <Button
                     sx={{
                         backgroundColor: 'white',
@@ -81,7 +44,6 @@ const Review = () => {
                         color: 'Black',
                         textTransform: 'none',
                         fontWeight: 500,
-                        marginLeft: 'auto'
                     }}
                 >
                     Submit Review
