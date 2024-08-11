@@ -11,7 +11,7 @@ const Review = () => {
     };
 
     return (
-        <div className="bg-white text-black p-7 w-[70%] rounded-3xl border border-black">
+        <div className="bg-white text-black p-7 w-[65%] h-50 rounded-3xl border border-black">
             <h2 className="text-3xl font-bold mb-3 items-center">How was ____?</h2>
             <h2 className="text-xl font-bold mb-1 items-center">Give your review a title</h2>
             <div className='mb-3'>
@@ -33,7 +33,11 @@ const Review = () => {
                     },
                 }}></TextField>
             </div>
-            <h2 className="text-xl font-bold mb-1 items-center">Add photos</h2>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+                <h2 className="text-xl font-bold mb-1">Add photos</h2>
+                <h1 className="text-xs" style={{ marginLeft: '8px' }}>(Optional)</h1>
+            </div>
+
             <div className='mb-4'>
                 <Card sx={{
                     width: '100%',
