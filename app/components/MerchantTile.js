@@ -11,26 +11,26 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
           className="w-full h-full object-contain"
         />
       </div>
-        <h2 className="text-lg font-bold mb-1 items-center">{name}</h2>
-        <div className="mb-1 flex">
-            {/*displays the number rating before the stars*/}
-            {/* <p className="mb-1 mr-1">{rating.toFixed(1)} </p> */}
-            <Rating className='mr-1' name="read-only" value={rating} precision={0.01} readOnly 
-            sx={{
-                '& .MuiRating-iconEmpty': {
-                  color: 'blue-400', // Inline style for empty stars
-                },
-                '& .MuiRating-iconFilled': {
-                  color: 'black', // Inline style for filled stars
-                },
-              }}
-            />
-         <button className="mb-1 bg-gray-300 px-2 rounded-full shadow-md hover:shadow-lg transition-shadow">
-         {reviews}</button>   
-        </div>   
-        <button className=" bg-gray-300 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow">Review</button>     
+      <h2 className="text-lg font-bold mb-1 items-center">{name}</h2>
+      <div className="mb-1 flex">
+        {/*displays the number rating before the stars*/}
+        {/* <p className="mb-1 mr-1">{rating.toFixed(1)} </p> */}
+        <Rating className='mr-1' name="read-only" value={rating} precision={0.01} readOnly
+          sx={{
+            '& .MuiRating-iconEmpty': {
+              color: 'blue-400', // Inline style for empty stars
+            },
+            '& .MuiRating-iconFilled': {
+              color: 'black', // Inline style for filled stars
+            },
+          }}
+        />
+        <button className="mb-1 bg-gray-300 px-2 rounded-full shadow-md hover:shadow-lg transition-shadow">
+          {reviews}</button>
       </div>
-    );
-  };
-  
+      <button className=" bg-gray-300 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow">Review</button>
+    </div>
+  );
+};
+
 export default MerchantTile;
