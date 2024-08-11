@@ -1,5 +1,6 @@
 import React from "react";
 import MerchantTile from "../components/MerchantTile";
+import Review from "../components/Review";
 
 const merchantData = [
   {
@@ -67,6 +68,7 @@ const merchantData = [
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
+      <Review></Review>
         <div className="p-6">
           <div className="text-5xl font-bold text-black">Welcome Back!</div>
         </div>
