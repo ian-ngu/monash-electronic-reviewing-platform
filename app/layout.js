@@ -12,12 +12,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-white">
       <AuthProvider>
-        <body className={inter.className}>
+        <body className={`${inter.className} bg-white`}>
           <Navbar />
+          <div className="md:mx-16 bg-white">
           {children}
-        </body>
+          </div>
+      </body>
       </AuthProvider>
     </html>
   );

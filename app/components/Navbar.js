@@ -18,7 +18,7 @@ export default function Navbar() {
       <nav className="flex justify-between sm:max-w-[80%] m-auto">
         {/* Monash Icon */}
         <div className="flex flex-shrink-0 items-center gap-5">
-          <Link href="/">
+          <Link href="/home">
             <Image
               src={monash_logo}
               alt="Monash Uni Logo"
@@ -74,7 +74,7 @@ export default function Navbar() {
 
           {/* Navigation links */}
           <div className="flex flex-col py-4 gap-7">
-            <Link href="/" onClick={() => setMenuOpen(false)}>
+            <Link href="/home" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
             <Link href="/food" onClick={() => setMenuOpen(false)}>
