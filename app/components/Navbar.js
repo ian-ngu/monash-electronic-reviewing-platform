@@ -5,14 +5,19 @@ import monash_logo from "@/assets/monash_logo.png";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { useState } from "react";
 import SearchBar from "./SearchBar";
+import { useSession, signOut } from "next-auth/react";
 
 export default function Navbar() {
+  // session data
+  const { data: session, status } = useSession()
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Hamburger menu handler
   const handleNav = () => {
     setMenuOpen(!menuOpen);
   };
+
   return (
     <div className="p-2 px-3 shadow bg-black w-full dark:bg-slate-700">
       <nav className="flex justify-between sm:max-w-[80%] m-auto">
@@ -44,12 +49,24 @@ export default function Navbar() {
           >
             Drinks
           </Link>
-          <Link
-            href="/signin"
-            className="hover:border-b-2 text-black dark:text-white"
-          >
-            Sign In
-          </Link>
+          
+          {status === "loading" ? (
+            <span className="text-gray-500 dark:text-gray-300">Loading...</span>
+          ) : session ? (
+            <button
+              onClick={() => signOut({ callbackUrl: "/" })}
+              className="hover:border-b-2 text-black dark:text-white"
+            >
+              Sign Out
+            </button>
+          ) : (
+            <Link
+              href="/auth/signin"
+              className="hover:border-b-2 text-black dark:text-white"
+            >
+              Sign In
+            </Link>
+          )}
         </div>
 
         {/* Hamburger menu icon */}

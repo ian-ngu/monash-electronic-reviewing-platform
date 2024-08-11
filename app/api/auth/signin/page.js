@@ -6,7 +6,7 @@ export default function Login() {
 
     // handles login logic
     async function handleLogin() {
-        await signIn("google")
+        await signIn("google", {callbackUrl: "/home"})
     }
 
     if (session) {
