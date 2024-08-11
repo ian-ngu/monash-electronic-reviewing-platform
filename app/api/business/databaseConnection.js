@@ -1,7 +1,7 @@
 import { MongoClient } from 'mongodb';
 
 // Replace the uri string with your connection string.
-const uri = process.env.TEST_URL;
+const uri = process.env.MONGO_URL;
 
 export async function GET() {
   const client = new MongoClient(uri);
@@ -10,10 +10,10 @@ export async function GET() {
     console.log("connecting");
     await client.connect();
     console.log("connected");
-    const database = client.db('electronicReviewingPlatformDB'); 
-    const collection = database.collection('businesses'); 
+    const database = client.db('electronicReviewingPlatformDB');
+    const collection = database.collection('businesses');
 
-    const result = await collection.find().toArray(); 
+    const result = await collection.find().toArray(); // finding all the business data
 
     client.close();
 
