@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { TextField, Rating, Button } from '@mui/material';
+import { TextField, Rating, Button, Card } from '@mui/material';
 
 const Review = () => {
     const [rating, setRating] = useState(0);
@@ -22,18 +22,34 @@ const Review = () => {
                 }}></TextField>
             </div>
             <h2 className="text-xl font-bold mb-1 items-center">Rate your Experience</h2>
-            <div className='mb-3'>
+            <div className='mb-1'>
                 <Rating value={rating} precision={0.5} onChange={handleRatingChange} size="large" sx={{ fontSize: '2.5rem' }} />
             </div>
             <h2 className="text-xl font-bold mb-1 items-center">Write your review</h2>
             <div className='mb-3'>
-                <TextField variant='outlined' multiline rows={4} fullWidth InputProps={{
+                <TextField variant='outlined' size='small' multiline rows={4} fullWidth InputProps={{
                     sx: {
                         borderRadius: '20px', // Adjust the border radius to make it more rounded
                     },
                 }}></TextField>
             </div>
-            <h2 className="text-xl font-bold mb-4 items-center">Add photos</h2>
+            <h2 className="text-xl font-bold mb-1 items-center">Add photos</h2>
+            <div className='mb-4'>
+                <Card sx={{
+                    width: '100%',
+                    height: '100px',
+                    // display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    border: '1.5px dashed grey',
+                    // position: 'relative',
+                    // overflow: 'hidden', //Ensures that any content that overflows the bounds of the card is hidden.
+                    boxShadow: 'none',
+                    borderRadius: '20px'
+                }}>
+
+                </Card>
+            </div>
             <div style={{ textAlign: 'right' }}>
                 <Button
                     sx={{
@@ -43,7 +59,7 @@ const Review = () => {
                         padding: '4px 16px',
                         color: 'Black',
                         textTransform: 'none',
-                        fontWeight: 500,
+                        // fontWeight: 600,
                     }}
                 >
                     Submit Review
