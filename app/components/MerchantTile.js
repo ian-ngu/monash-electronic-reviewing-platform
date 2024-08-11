@@ -1,5 +1,6 @@
 import React from 'react';
 import Rating from '@mui/material/Rating';
+import Review from './Review';
 
 const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
     return (
