@@ -32,13 +32,22 @@ export default function Navbar() {
 
         {/* Navigation links */}
         <div className="hidden md:flex items-center gap-10 px-4 whitespace-nowrap">
-          <Link href="/food" className="hover:border-b-2 text-black dark:text-white">
+          <Link
+            href="/food"
+            className="hover:border-b-2 text-black dark:text-white"
+          >
             Food
           </Link>
-          <Link href="/drink" className="hover:border-b-2 text-black dark:text-white">
+          <Link
+            href="/drink"
+            className="hover:border-b-2 text-black dark:text-white"
+          >
             Drinks
           </Link>
-          <Link href="/signin" className="hover:border-b-2 text-black dark:text-white">
+          <Link
+            href="/signin"
+            className="hover:border-b-2 text-black dark:text-white"
+          >
             Sign In
           </Link>
         </div>
