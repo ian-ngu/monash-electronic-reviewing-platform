@@ -47,31 +47,7 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
           {reviews}</button>
       </div>
       <button className=" bg-gray-300 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow" onClick={handleClickOpen}>Review</button>
-      <Dialog
-        open={reviewOpen}
-        onClose={handleClose}
-        fullWidth
-        maxWidth="md"
-        sx={{
-          '& .MuiDialog-paper': {
-            height: '55vh',
-            maxHeight: '60vh',
-            border: '1px solid black',
-            borderRadius: '20px'
-          },
-        }}
-      >
-        <DialogContent className='p-10 pb-0'>
-          <div className="mb-3" style={{ display: 'flex', alignItems: 'center' }}>
-            <h2 className="text-3xl font-bold items-center">How was ____?</h2>
-            <IconButton style={{ marginLeft: 'auto' }}>
-              <CloseIcon />
-            </IconButton>
-          </div>
-
-        </DialogContent>
-        <Review />
-      </Dialog>
+      <Review reviewOpen={reviewOpen} handleClose={handleClose} />
     </div >
   );
 };
