@@ -2,13 +2,11 @@
 import React from 'react';
 import Rating from '@mui/material/Rating';
 import Review from './Review';
-import { Button, Card } from '@mui/material/Button';
-import TextField from '@mui/material/TextField';
 import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
+import { DialogContent, DialogTitle } from '@mui/material';
+import { TextField, Button, Card, IconButton } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+
 
 const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
   const [reviewOpen, setOpen] = React.useState(false);
@@ -56,13 +54,22 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
         maxWidth="md"
         sx={{
           '& .MuiDialog-paper': {
-            height: '60vh',
+            height: '55vh',
             maxHeight: '60vh',
             border: '1px solid black',
             borderRadius: '20px'
           },
         }}
       >
+        <DialogContent className='p-10 pb-0'>
+          <div className="mb-3" style={{ display: 'flex', alignItems: 'center' }}>
+            <h2 className="text-3xl font-bold items-center">How was ____?</h2>
+            <IconButton style={{ marginLeft: 'auto' }}>
+              <CloseIcon />
+            </IconButton>
+          </div>
+
+        </DialogContent>
         <Review />
       </Dialog>
     </div >

@@ -1,17 +1,24 @@
 "use client";
 import React, { useState } from 'react';
-import { useDropzone } from 'react-dropzone';
-import { TextField, Rating, Button, Card } from '@mui/material';
+// import { useDropzone } from 'react-dropzone';
+import { TextField, Rating, Button, Card, IconButton } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 
 const Review = () => {
     const [rating, setRating] = useState(0);
 
+    const [reviewOpen, setOpen] = React.useState(true);
+
+    const handleClose = () => {
+        setOpen(false);
+    };
+
     const handleRatingChange = (event, newValue) => {
         setRating(newValue);
     };
+
     return (
-        <div className="bg-white text-black p-10 overflow-auto">
-            <h2 className="text-3xl font-bold mb-3 items-center">How was ____?</h2>
+        <div className="bg-white text-black p-10 pt-0 overflow-auto">
             <h2 className="text-xl font-bold mb-1 items-center">Give your review a title</h2>
             <div className='mb-3'>
                 <TextField variant='outlined' multiline rows={1} size='small' fullWidth InputProps={{
@@ -66,7 +73,6 @@ const Review = () => {
                     Submit Review
                 </Button>
             </div>
-
         </div>)
 };
 
