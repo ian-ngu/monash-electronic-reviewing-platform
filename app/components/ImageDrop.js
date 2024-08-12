@@ -79,8 +79,8 @@ const ImageDrop = () => {
                 </div>
             </div>
             <div
-                style={{ scrollbarWidth: "none" }}
-                className="overflow-x-scroll overflow-y-hidden whitespace-nowrap scrollbar-hidden"
+                className="overflow-x-auto overflow-y-hidden whitespace-nowrap scrollbar-hidden pt-2"
+                style={{ scrollBehavior: 'smooth' }} // Optional for smooth scrolling
             >
                 {images.map((image, index) => (
                     <div key={index} style={{ position: 'relative', display: 'inline-block', margin: '5px' }}>
