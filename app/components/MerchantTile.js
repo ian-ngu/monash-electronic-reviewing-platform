@@ -2,10 +2,6 @@
 import React from 'react';
 import Rating from '@mui/material/Rating';
 import Review from './Review';
-import Dialog from '@mui/material/Dialog';
-import { DialogContent, DialogTitle } from '@mui/material';
-import { TextField, Button, Card, IconButton } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
 
 
 const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
