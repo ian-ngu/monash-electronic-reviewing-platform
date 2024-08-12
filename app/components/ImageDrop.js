@@ -5,6 +5,18 @@ import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 
 const ImageDrop = () => {
     const [images, setImages] = useState([]);
+    const [isHovering, setIsHovering] = useState(false); // used to change colour of box when an image is hovering
+
+    const handleDragOver = (event) => {
+        event.preventDefault();
+        setIsHovering(true);
+    };
+
+    const handleDragLeave = () => {
+        setIsHovering(false);
+    };
+
+
 
     const handleDrop = (event) => {
         event.preventDefault();
@@ -27,18 +39,19 @@ const ImageDrop = () => {
     return (
         <Box
             sx={{
-                border: '2px dashed grey',
+                border: isHovering ? '2px dashed #09538d' : '2px dashed grey',
                 borderRadius: '20px',
                 padding: '20px',
                 textAlign: 'center',
                 position: 'relative',
                 overflow: 'hidden',
-                backgroundColor: '#f9f9f9',
+                backgroundColor: isHovering ? '#b6daf6' : 'white',
                 maxHeight: '200px',
                 Height: '200px',
             }}
             onDrop={handleDrop}
-            onDragOver={(e) => e.preventDefault()}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
         >
             <input
                 type="file"
