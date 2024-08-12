@@ -79,6 +79,16 @@ export default function Navbar() {
               Sign In
             </Link>
           )}
+          {/* user profile image */}
+          {session ? (
+            <img 
+              src={session.user.image} 
+              alt="profile"
+              className="object-contain rounded-full"
+              width={40}
+              height={40}
+            />
+          ) : null}
         </div>
 
         {/* Hamburger menu icon */}
@@ -106,6 +116,16 @@ export default function Navbar() {
 
           {/* Navigation links */}
           <div className="flex flex-col py-4 gap-7 text-white">
+            {/* user profile image */}
+            {session ? (
+              <img 
+                src={session.user.image} 
+                alt="profile"
+                className="object-contain rounded-full"
+                width={40}
+                height={40}
+              />
+            ) : null}
             <Link href="/home" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
