@@ -3,7 +3,7 @@ import Rating from '@mui/material/Rating';
 
 const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
     return (
-      <div className="bg-white text-black p-4 w-48 rounded-3xl border border-black">
+      <div className="bg-white text-black p-4 w-48 rounded-3xl border border-black transition-transform duration-200 hover:scale-105">
         <div className="w-40 h-40 mb-2 rounded-lg overflow-hidden bg-white">
         <img 
           src={imageUrl} 

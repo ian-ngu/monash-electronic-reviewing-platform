@@ -16,32 +16,6 @@ const merchantData = [
 ];
 
 export default function Home() {
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
-  const scrollContainerRef1 = useRef(null);
-  const scrollContainerRef2 = useRef(null);
-
-  const handleMouseDown = (e, ref) => {
-    setIsDragging(true);
-    setStartX(e.pageX - ref.current.offsetLeft);
-    setScrollLeft(ref.current.scrollLeft);
-  };
-
-  const handleMouseLeave = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseMove = (e, ref) => {
-    if (!isDragging) return;
-    const x = e.pageX - ref.current.offsetLeft;
-    const walk = (x - startX) ;
-    ref.current.scrollLeft = scrollLeft - walk;
-  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -53,11 +27,6 @@ export default function Home() {
       </div>
       <div className="flex flex-wrap gap-4">
         <div
-          ref={scrollContainerRef1}
-          onMouseDown={(e) => handleMouseDown(e, scrollContainerRef1)}
-          onMouseLeave={handleMouseLeave}
-          onMouseUp={handleMouseUp}
-          onMouseMove={(e) => handleMouseMove(e, scrollContainerRef1)}
           style={{ scrollbarWidth: 'none' }} // For Firefox
           className="overflow-x-scroll overflow-y-hidden whitespace-nowrap p-4 scrollbar-hidden"
         >
@@ -85,11 +54,6 @@ export default function Home() {
         <div className="text-3xl font-bold text-black">Top Rated</div>
       </div>
       <div
-        ref={scrollContainerRef2}
-        onMouseDown={(e) => handleMouseDown(e, scrollContainerRef2)}
-        onMouseLeave={handleMouseLeave}
-        onMouseUp={handleMouseUp}
-        onMouseMove={(e) => handleMouseMove(e, scrollContainerRef2)}
         style={{ scrollbarWidth: 'none' }} // For Firefox
         className="overflow-x-scroll overflow-y-hidden whitespace-nowrap p-4 scrollbar-hidden"
       >

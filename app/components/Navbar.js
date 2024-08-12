@@ -93,8 +93,8 @@ export default function Navbar() {
         <div
           className={
             menuOpen
-              ? "fixed left-0 top-0 w-[65%] sm:hidden h-screen bg-slate-600 p-10 ease-in duration-500 shadow-md"
-              : "fixed left-[-100%] top-0 p-10 ease-in duration-500"
+              ? "fixed left-0 top-0 w-[65%] sm:hidden h-full bg-slate-600 p-10 ease-in duration-500 shadow-md z-10"
+              : "fixed left-[-100%] top-0 p-10 h-full ease-in duration-500 z-10"
           }
         >
           {/* Close button for burger menu */}
@@ -121,9 +121,28 @@ export default function Navbar() {
             <Link href="/parkville" onClick={() => setMenuOpen(false)}>
               Parkville
             </Link>
-            <Link href="/signin" onClick={() => setMenuOpen(false)}>
-              Sign In
-            </Link>
+            {/* Sign In/ Sign out */}
+            {status === "loading" ? (
+              <span className="text-gray-500 dark:text-gray-300">Loading...</span>
+            ) : session ? (
+              <Link
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault(); // Prevent the default link behavior
+                  signOut({ callbackUrl: "/" });
+                }}
+                className="hover:border-b-2 text-black dark:text-white cursor-pointer"
+              >
+                Sign Out
+              </Link>
+            ) : (
+              <Link
+                href="/auth/signin"
+                className="hover:border-b-2 text-black dark:text-white"
+              >
+                Sign In
+              </Link>
+            )}
           </div>
         </div>
       </nav>
