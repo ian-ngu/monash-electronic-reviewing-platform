@@ -9,15 +9,14 @@ const Review = () => {
     const handleRatingChange = (event, newValue) => {
         setRating(newValue);
     };
-
     return (
-        <div className="bg-white text-black p-7 w-[65%] h-[30%] rounded-3xl border border-black overflow-auto">
+        <div className="bg-white text-black p-10 overflow-auto">
             <h2 className="text-3xl font-bold mb-3 items-center">How was ____?</h2>
             <h2 className="text-xl font-bold mb-1 items-center">Give your review a title</h2>
             <div className='mb-3'>
                 <TextField variant='outlined' multiline rows={1} size='small' fullWidth InputProps={{
                     sx: {
-                        borderRadius: '20px', // Adjust the border radius to make it more rounded
+                        borderRadius: '20px',
                     },
                 }}></TextField>
             </div>
@@ -42,18 +41,17 @@ const Review = () => {
                 <Card sx={{
                     width: '100%',
                     height: '100px',
-                    // display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
                     border: '1.5px dashed grey',
-                    // position: 'relative',
-                    // overflow: 'hidden', //Ensures that any content that overflows the bounds of the card is hidden.
                     boxShadow: 'none',
                     borderRadius: '20px'
                 }}>
 
                 </Card>
             </div>
+            {/* potentially add the pictures uploaded here */}
+            <div></div>
             <div style={{ textAlign: 'right' }}>
                 <Button
                     sx={{
@@ -63,7 +61,6 @@ const Review = () => {
                         padding: '4px 16px',
                         color: 'Black',
                         textTransform: 'none',
-                        // fontWeight: 600,
                     }}
                 >
                     Submit Review

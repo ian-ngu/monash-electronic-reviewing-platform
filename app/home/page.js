@@ -68,14 +68,13 @@ const merchantData = [
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
-      <Review></Review>
-        <div className="p-6">
-          <div className="text-5xl font-bold text-black">Welcome Back!</div>
-        </div>
-        <div className=" ml-8">
-          <div className="text-3xl font-bold text-black">Clayton Merchants</div>
-        </div>
-        <div className="flex flex-wrap gap-4">
+      <div className="p-6">
+        <div className="text-5xl font-bold text-black">Welcome Back!</div>
+      </div>
+      <div className=" ml-8">
+        <div className="text-3xl font-bold text-black">Clayton Merchants</div>
+      </div>
+      <div className="flex flex-wrap gap-4">
         <div
           style={{ scrollbarWidth: "none" }}
           className="overflow-x-scroll overflow-y-hidden whitespace-nowrap p-4 scrollbar-hidden"
@@ -99,33 +98,33 @@ export default function Home() {
             </div>
           ))}
         </div>
-        </div>
-        <div className="ml-8">
-          <div className="text-3xl font-bold text-black">Top Rated</div>
-        </div>
-        <div
-          style={{ scrollbarWidth: "none" }}
-          className="overflow-x-scroll overflow-y-hidden whitespace-nowrap p-4 scrollbar-hidden"
-        >
-          {/* Hides the scrollbar */}
-          <style>
-            {`
+      </div>
+      <div className="ml-8">
+        <div className="text-3xl font-bold text-black">Top Rated</div>
+      </div>
+      <div
+        style={{ scrollbarWidth: "none" }}
+        className="overflow-x-scroll overflow-y-hidden whitespace-nowrap p-4 scrollbar-hidden"
+      >
+        {/* Hides the scrollbar */}
+        <style>
+          {`
           .scrollbar-hidden::-webkit-scrollbar {
             display: none;
           }
         `}
-          </style>
-          {[...merchantData].sort((a, b) => b.rating - a.rating).map((merchant) => (
-            <div className="inline-block p-4">
-              <MerchantTile
-                imageUrl={merchant.url}
-                name={merchant.name}
-                rating={merchant.rating}
-                reviews={merchant.reviews}
-              />
-            </div>
-          ))}
-        </div>
+        </style>
+        {[...merchantData].sort((a, b) => b.rating - a.rating).map((merchant) => (
+          <div className="inline-block p-4">
+            <MerchantTile
+              imageUrl={merchant.url}
+              name={merchant.name}
+              rating={merchant.rating}
+              reviews={merchant.reviews}
+            />
+          </div>
+        ))}
       </div>
+    </div>
   );
 }
