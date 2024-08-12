@@ -47,7 +47,7 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
           {reviews}</button>
       </div>
       <button className=" bg-gray-300 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow" onClick={handleClickOpen}>Review</button>
-      <Review reviewOpen={reviewOpen} handleClose={handleClose} />
+      <Review reviewOpen={reviewOpen} handleClose={handleClose} merchantName={name} />
     </div >
   );
 };
