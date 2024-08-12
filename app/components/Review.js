@@ -1,6 +1,5 @@
 "use client";
 import React, { useState } from 'react';
-// import { useDropzone } from 'react-dropzone';
 import { TextField, Rating, Button, Card, IconButton, Dialog } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import ImageDrop from './ImageDrop';
@@ -20,8 +19,8 @@ const Review = ({ reviewOpen, handleClose, merchantName }) => {
             maxWidth="md"
             sx={{
                 '& .MuiDialog-paper': {
-                    height: '55vh',
-                    maxHeight: '60vh',
+                    height: '700px',
+                    maxHeight: 'vh',
                     border: '1px solid black',
                     borderRadius: '20px'
                 },
@@ -61,33 +60,15 @@ const Review = ({ reviewOpen, handleClose, merchantName }) => {
                 </div>
 
                 <div className='mb-4'>
-                    {/* <Card sx={{
-                        width: '100%',
-                        height: '100px',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        border: '1.5px dashed grey',
-                        boxShadow: 'none',
-                        borderRadius: '20px'
-                    }}>
-                    </Card> */}
                     <ImageDrop></ImageDrop>
                 </div>
                 {/* potentially add the pictures uploaded here */}
                 <div></div>
                 <div style={{ textAlign: 'right' }}>
-                    <Button
-                        sx={{
-                            backgroundColor: 'white',
-                            border: '1px solid #a2a4a4',
-                            borderRadius: '9999px',
-                            padding: '4px 16px',
-                            color: 'Black',
-                            textTransform: 'none',
-                        }}
-                    >
+                    <button className="px-3 py-1 font-Semi-bold rounded-full hover:bg-gray-200" style={{ border: '2px solid #8d8b8b' }}>
                         Submit Review
-                    </Button>
+                    </button>
+
                 </div>
             </div>
         </Dialog>
