@@ -1,7 +1,14 @@
 import NextAuth from "next-auth"
 import GoogleProvider from "next-auth/providers/google";
+import { MongoDBAdapter } from "@auth/mongodb-adapter"
+import clientPromise from "../lib/mongodb";
 
 const handler = NextAuth({
+  // MongoDB adapter
+  adapter: MongoDBAdapter(clientPromise),
+  session: {
+    strategy: "jwt",
+  },
   // Configure one or more authentication providers
   providers: [
     GoogleProvider({
