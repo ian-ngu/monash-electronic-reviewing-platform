@@ -9,7 +9,7 @@ import { useSession, signOut } from "next-auth/react";
 
 export default function Navbar() {
   // session data
-  const { data: session, status } = useSession()
+  const { data: session, status } = useSession();
 
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -36,20 +36,32 @@ export default function Navbar() {
         </div>
 
         {/* Navigation links */}
-        <div className="hidden md:flex items-center gap-10 px-4 whitespace-nowrap">
+        <div className="hidden md:flex items-center gap-8 px-4 whitespace-nowrap">
           <Link
-            href="/food"
+            href="/clayton"
             className="hover:border-b-2 text-black dark:text-white"
           >
-            Food
+            Clayton
           </Link>
           <Link
-            href="/drink"
+            href="/caulfield"
             className="hover:border-b-2 text-black dark:text-white"
           >
-            Drinks
+            Caulfield
           </Link>
-          
+          <Link
+            href="/peninsula"
+            className="hover:border-b-2 text-black dark:text-white"
+          >
+            Peninsula
+          </Link>
+          <Link
+            href="/parkville"
+            className="hover:border-b-2 text-black dark:text-white"
+          >
+            Parkville
+          </Link>
+
           {status === "loading" ? (
             <span className="text-gray-500 dark:text-gray-300">Loading...</span>
           ) : session ? (
@@ -70,7 +82,10 @@ export default function Navbar() {
         </div>
 
         {/* Hamburger menu icon */}
-        <div onClick={handleNav} className="md:hidden flex items-center px-3">
+        <div
+          onClick={handleNav}
+          className="md:hidden flex items-center px-3 text-white"
+        >
           <AiOutlineMenu size={25} />
         </div>
 
@@ -85,20 +100,26 @@ export default function Navbar() {
           {/* Close button for burger menu */}
           <div className="flex w-full items-center justify-end">
             <div onClick={handleNav}>
-              <AiOutlineClose size={25} />
+              <AiOutlineClose size={25} className="text-white" />
             </div>
           </div>
 
           {/* Navigation links */}
-          <div className="flex flex-col py-4 gap-7">
+          <div className="flex flex-col py-4 gap-7 text-white">
             <Link href="/home" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
-            <Link href="/food" onClick={() => setMenuOpen(false)}>
-              Food
+            <Link href="/clayton" onClick={() => setMenuOpen(false)}>
+              Clayton
             </Link>
-            <Link href="/drink" onClick={() => setMenuOpen(false)}>
-              Drinks
+            <Link href="/caulfield" onClick={() => setMenuOpen(false)}>
+              Caulfield
+            </Link>
+            <Link href="/peninsula" onClick={() => setMenuOpen(false)}>
+              Peninsulsa
+            </Link>
+            <Link href="/parkville" onClick={() => setMenuOpen(false)}>
+              Parkville
             </Link>
             <Link href="/signin" onClick={() => setMenuOpen(false)}>
               Sign In
