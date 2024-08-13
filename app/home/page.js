@@ -1,6 +1,8 @@
-"use client";
-import React, { useState, useRef } from "react";
-import MerchantTile from "../components/MerchantTile";
+"use client"
+import React, { useState, useRef } from 'react';
+import MerchantTile from '../components/MerchantTile';
+import { useSession } from "next-auth/react";
+import Review from "../components/Review";
 
 const merchantData = [
   {
@@ -66,43 +68,22 @@ const merchantData = [
 ];
 
 export default function Home() {
+
+  // session data
+  const { data: session } = useSession();
+
   return (
-    <div className="md:mx-16">
-      <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
+      <Review></Review>
         <div className="p-6">
-          <div className="text-5xl font-bold text-black">Welcome Back!</div>
+          <div className="text-5xl font-bold text-black">
+            {session ? `Welcome Back, ${session.user.name}!` : "Welcome Back!"}
+          </div>
         </div>
-        <div className="ml-8">
+        <div className=" ml-8">
           <div className="text-3xl font-bold text-black">Clayton Merchants</div>
         </div>
         <div className="flex flex-wrap gap-4">
-          <div
-            style={{ scrollbarWidth: "none" }} // For Firefox
-            className="scrollbar-hidden overflow-y-hidden overflow-x-scroll whitespace-nowrap p-4"
-          >
-            {/* Hides the scrollbar */}
-            <style>
-              {`
-                .scrollbar-hidden::-webkit-scrollbar {
-                  display: none;
-                }
-              `}
-            </style>
-            {merchantData.map((merchant, index) => (
-              <div key={index} className="inline-block p-4">
-                <MerchantTile
-                  imageUrl={merchant.url}
-                  name={merchant.name}
-                  rating={merchant.rating}
-                  reviews={merchant.reviews}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="ml-8">
-          <div className="text-3xl font-bold text-black">Top Rated</div>
-        </div>
         <div
           style={{ scrollbarWidth: "none" }} // For Firefox
           className="scrollbar-hidden overflow-y-hidden overflow-x-scroll whitespace-nowrap p-4"
