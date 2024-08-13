@@ -6,6 +6,7 @@ import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { useState } from "react";
 import SearchBar from "./SearchBar";
 import { useSession, signOut } from "next-auth/react";
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
 export default function Navbar() {
   // session data
@@ -61,16 +62,42 @@ export default function Navbar() {
           >
             Parkville
           </Link>
-
+          {/* user profile drop down */}
           {status === "loading" ? (
             <span className="text-gray-500 dark:text-gray-300">Loading...</span>
           ) : session ? (
-            <button
-              onClick={() => signOut({ callbackUrl: "/" })}
-              className="hover:border-b-2 text-black dark:text-white"
-            >
-              Sign Out
-            </button>
+              <Menu as="div" className="relative inline-block">
+              <div>
+                <MenuButton className="inline-flex w-full justify-center gap-x-1.5 shadow-sm">
+                  {/* user profile image */}
+                  {session ? (
+                    <img 
+                      src={session.user.image} 
+                      alt="profile"
+                      className="object-contain rounded-full"
+                      width={40}
+                      height={40}
+                    />
+                  ) : null}
+                </MenuButton>
+              </div>
+
+              <MenuItems
+                transition
+                className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+              >
+                <div className="py-1">
+                  <MenuItem>
+                    <a
+                      onClick={() => signOut({ callbackUrl: "/" })}
+                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900"
+                    >
+                      Sign Out
+                    </a>
+                  </MenuItem>
+                </div>
+              </MenuItems>
+            </Menu>
           ) : (
             <Link
               href="/auth/signin"
@@ -79,16 +106,7 @@ export default function Navbar() {
               Sign In
             </Link>
           )}
-          {/* user profile image */}
-          {session ? (
-            <img 
-              src={session.user.image} 
-              alt="profile"
-              className="object-contain rounded-full"
-              width={40}
-              height={40}
-            />
-          ) : null}
+          
         </div>
 
         {/* Hamburger menu icon */}
@@ -129,6 +147,7 @@ export default function Navbar() {
             <Link href="/home" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
+            <hr class="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
             <Link href="/clayton" onClick={() => setMenuOpen(false)}>
               Clayton
             </Link>
@@ -141,6 +160,7 @@ export default function Navbar() {
             <Link href="/parkville" onClick={() => setMenuOpen(false)}>
               Parkville
             </Link>
+            <hr class="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
             {/* Sign In/ Sign out */}
             {status === "loading" ? (
               <span className="text-gray-500 dark:text-gray-300">Loading...</span>
