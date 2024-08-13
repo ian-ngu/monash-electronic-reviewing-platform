@@ -19,8 +19,8 @@ export default function Navbar() {
   };
 
   return (
-    <div className="p-2 px-3 shadow bg-black w-full dark:bg-slate-700">
-      <nav className="flex justify-between sm:max-w-[80%] m-auto">
+    <div className="w-full bg-black p-2 px-3 shadow dark:bg-slate-700">
+      <nav className="m-auto flex justify-between sm:max-w-[80%]">
         {/* Monash Icon */}
         <div className="flex flex-shrink-0 items-center gap-5">
           <Link href="/home">
@@ -36,28 +36,28 @@ export default function Navbar() {
         </div>
 
         {/* Navigation links */}
-        <div className="hidden md:flex items-center gap-8 px-4 whitespace-nowrap">
+        <div className="hidden items-center gap-8 whitespace-nowrap px-4 md:flex">
           <Link
             href="/clayton"
-            className="hover:border-b-2 text-black dark:text-white"
+            className="text-black hover:border-b-2 dark:text-white"
           >
             Clayton
           </Link>
           <Link
             href="/caulfield"
-            className="hover:border-b-2 text-black dark:text-white"
+            className="text-black hover:border-b-2 dark:text-white"
           >
             Caulfield
           </Link>
           <Link
             href="/peninsula"
-            className="hover:border-b-2 text-black dark:text-white"
+            className="text-black hover:border-b-2 dark:text-white"
           >
             Peninsula
           </Link>
           <Link
             href="/parkville"
-            className="hover:border-b-2 text-black dark:text-white"
+            className="text-black hover:border-b-2 dark:text-white"
           >
             Parkville
           </Link>
@@ -67,14 +67,14 @@ export default function Navbar() {
           ) : session ? (
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="hover:border-b-2 text-black dark:text-white"
+              className="text-black hover:border-b-2 dark:text-white"
             >
               Sign Out
             </button>
           ) : (
             <Link
               href="/auth/signin"
-              className="hover:border-b-2 text-black dark:text-white"
+              className="text-black hover:border-b-2 dark:text-white"
             >
               Sign In
             </Link>
@@ -84,7 +84,7 @@ export default function Navbar() {
         {/* Hamburger menu icon */}
         <div
           onClick={handleNav}
-          className="md:hidden flex items-center px-3 text-white"
+          className="flex items-center px-3 text-white md:hidden"
         >
           <AiOutlineMenu size={25} />
         </div>
@@ -93,8 +93,8 @@ export default function Navbar() {
         <div
           className={
             menuOpen
-              ? "fixed left-0 top-0 w-[65%] sm:hidden h-full bg-slate-600 p-10 ease-in duration-500 shadow-md z-10"
-              : "fixed left-[-100%] top-0 p-10 h-full ease-in duration-500 z-10"
+              ? "fixed left-0 top-0 z-10 h-full w-[65%] bg-slate-600 p-10 shadow-md duration-500 ease-in sm:hidden"
+              : "fixed left-[-100%] top-0 z-10 h-full p-10 duration-500 ease-in"
           }
         >
           {/* Close button for burger menu */}
@@ -105,7 +105,7 @@ export default function Navbar() {
           </div>
 
           {/* Navigation links */}
-          <div className="flex flex-col py-4 gap-7 text-white">
+          <div className="flex flex-col gap-7 py-4 text-white">
             <Link href="/home" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
@@ -123,7 +123,9 @@ export default function Navbar() {
             </Link>
             {/* Sign In/ Sign out */}
             {status === "loading" ? (
-              <span className="text-gray-500 dark:text-gray-300">Loading...</span>
+              <span className="text-gray-500 dark:text-gray-300">
+                Loading...
+              </span>
             ) : session ? (
               <Link
                 href="/"
@@ -131,14 +133,15 @@ export default function Navbar() {
                   e.preventDefault(); // Prevent the default link behavior
                   signOut({ callbackUrl: "/" });
                 }}
-                className="hover:border-b-2 text-black dark:text-white cursor-pointer"
+                className="text-black dark:text-white"
               >
                 Sign Out
               </Link>
             ) : (
               <Link
                 href="/auth/signin"
-                className="hover:border-b-2 text-black dark:text-white"
+                onClick={() => setMenuOpen(false)}
+                className="text-black dark:text-white"
               >
                 Sign In
               </Link>
