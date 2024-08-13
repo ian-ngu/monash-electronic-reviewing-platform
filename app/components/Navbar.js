@@ -147,7 +147,7 @@ export default function Navbar() {
             <Link href="/home" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
-            <hr class="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
+            <hr className="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
             <Link href="/clayton" onClick={() => setMenuOpen(false)}>
               Clayton
             </Link>
@@ -160,7 +160,7 @@ export default function Navbar() {
             <Link href="/parkville" onClick={() => setMenuOpen(false)}>
               Parkville
             </Link>
-            <hr class="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
+            <hr className="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
             {/* Sign In/ Sign out */}
             {status === "loading" ? (
               <span className="text-gray-500 dark:text-gray-300">Loading...</span>
