@@ -20,7 +20,7 @@ export default function Navbar() {
 
   return (
     <div className="w-full bg-black p-2 px-3 shadow dark:bg-slate-700">
-      <nav className="m-auto flex justify-between sm:max-w-[80%]">
+      <nav className="m-auto flex justify-between lg:px-32">
         {/* Monash Icon */}
         <div className="flex flex-shrink-0 items-center gap-5">
           <Link href="/home">
@@ -84,7 +84,7 @@ export default function Navbar() {
         {/* Hamburger menu icon */}
         <div
           onClick={handleNav}
-          className="flex items-center px-3 text-white md:hidden"
+          className="flex items-center px-3 text-white lg:hidden"
         >
           <AiOutlineMenu size={25} />
         </div>
@@ -94,7 +94,7 @@ export default function Navbar() {
           className={
             menuOpen
               ? "fixed left-0 top-0 z-10 h-full w-[65%] bg-slate-600 p-10 shadow-md duration-500 ease-in sm:hidden"
-              : "fixed left-[-100%] top-0 z-10 h-full p-10 duration-500 ease-in"
+              : "fixed left-[-100%] top-0 z-10 h-full w-[65%] p-10 duration-500 ease-in"
           }
         >
           {/* Close button for burger menu */}
