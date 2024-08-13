@@ -2,6 +2,7 @@
 import React, { useState, useRef } from 'react';
 import MerchantTile from '../components/MerchantTile';
 import { useSession } from "next-auth/react";
+import Review from "../components/Review";
 
 const merchantData = [
   { name: 'Wholefoods', url: 'https://static.wixstatic.com/media/cd320d_39f495631a8d4bf9bf920fc1c9e77dc8~mv2.jpg/v1/fit/w_2500,h_1330,al_c/cd320d_39f495631a8d4bf9bf920fc1c9e77dc8~mv2.jpg', rating: 4.3, reviews: 120 },
@@ -23,15 +24,16 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="p-6">
-        <div className="text-5xl font-bold text-black">
-          {session ? `Welcome Back, ${session.user.name}!` : "Welcome Back!"}
+      <Review></Review>
+        <div className="p-6">
+          <div className="text-5xl font-bold text-black">
+            {session ? `Welcome Back, ${session.user.name}!` : "Welcome Back!"}
+          </div>
         </div>
-      </div>
-      <div className="ml-8">
-        <div className="text-3xl font-bold text-black">Clayton Merchants</div>
-      </div>
-      <div className="flex flex-wrap gap-4">
+        <div className=" ml-8">
+          <div className="text-3xl font-bold text-black">Clayton Merchants</div>
+        </div>
+        <div className="flex flex-wrap gap-4">
         <div
           style={{ scrollbarWidth: 'none' }} // For Firefox
           className="overflow-x-scroll overflow-y-hidden whitespace-nowrap p-4 scrollbar-hidden"
