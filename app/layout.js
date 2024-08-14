@@ -15,10 +15,8 @@ export default function RootLayout({ children }) {
     <html lang="en" className="bg-white">
       <AuthProvider>
         <body className={`${inter.className} bg-white`}>
-            <Navbar />
-            <div className="md:mx-16 bg-white">
-              {children}
-            </div>
+          <Navbar />
+          <div className="bg-white">{children}</div>
         </body>
       </AuthProvider>
     </html>
