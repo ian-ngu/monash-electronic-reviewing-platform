@@ -1,78 +1,146 @@
 "use client";
-import React, { useState } from 'react';
-import { TextField, Rating, Button, Card, IconButton, Dialog } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-import ImageDrop from './ImageDrop';
+import React, { useState } from "react";
+import { useSession } from "next-auth/react";
+import {
+  TextField,
+  Rating,
+  Button,
+  Card,
+  IconButton,
+  Dialog,
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import ImageDrop from "./ImageDrop";
+import axios from "axios";
 
 const Review = ({ reviewOpen, handleClose, merchantName }) => {
-    const [rating, setRating] = useState(0);
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewTitle, setReviewTitle] = useState("");
+  const [reviewContent, setReviewContent] = useState("");
 
-    const handleRatingChange = (event, newValue) => {
-        setRating(newValue);
-    };
+  const { data: session } = useSession();
 
-    return (
-        <Dialog
-            open={reviewOpen}
-            onClose={handleClose}
+  const handleRatingChange = (event, newValue) => {
+    setReviewRating(newValue);
+  };
+
+  function handlePostReview() {
+    if (session === null) {
+      alert("You must be logged in to post a review");
+      return;
+    }
+    else {
+        const userId = session.user.id;
+        // post review to backend
+        axios.post('/api/review', {userId, reviewTitle, reviewContent, reviewRating})
+        // clear the review fields
+        setReviewRating(0);
+        setReviewTitle("");
+        setReviewContent("");
+        // close the review dialog
+        handleClose();
+    }
+  }
+
+  return (
+    <Dialog
+      open={reviewOpen}
+      onClose={handleClose}
+      fullWidth
+      maxWidth="md"
+      sx={{
+        "& .MuiDialog-paper": {
+          height: "700px",
+          maxHeight: "vh",
+          border: "1px solid black",
+          borderRadius: "20px",
+        },
+      }}
+    >
+      <div className="overflow-auto bg-white p-10 text-black">
+        <div className="mb-3" style={{ display: "flex", alignItems: "center" }}>
+          <h2 className="items-center text-3xl font-bold">
+            How was {merchantName}?
+          </h2>
+          <IconButton style={{ marginLeft: "auto" }} onClick={handleClose}>
+            <CloseIcon />
+          </IconButton>
+        </div>
+
+        <h2 className="mb-1 items-center text-xl font-bold">
+          Give your review a title
+        </h2>
+        <div className="mb-3">
+          <TextField
+            value={reviewTitle}
+            onChange={(e) => setReviewTitle(e.target.value)}
+            variant="outlined"
+            multiline
+            rows={1}
+            size="small"
             fullWidth
-            maxWidth="md"
-            sx={{
-                '& .MuiDialog-paper': {
-                    height: '700px',
-                    maxHeight: 'vh',
-                    border: '1px solid black',
-                    borderRadius: '20px'
-                },
+            InputProps={{
+              sx: {
+                borderRadius: "20px",
+              },
             }}
-        >
-            <div className="bg-white text-black p-10 overflow-auto">
-                <div className="mb-3" style={{ display: 'flex', alignItems: 'center' }}>
-                    <h2 className="text-3xl font-bold items-center">How was {merchantName}?</h2>
-                    <IconButton style={{ marginLeft: 'auto' }} onClick={handleClose}>
-                        <CloseIcon />
-                    </IconButton>
-                </div>
+          ></TextField>
+        </div>
+        <h2 className="mb-1 items-center text-xl font-bold">
+          Rate your Experience
+        </h2>
+        <div className="mb-1">
+          <Rating
+            value={reviewRating}
+            precision={0.5}
+            onChange={handleRatingChange}
+            size="large"
+            sx={{ fontSize: "2.5rem" }}
+          />
+        </div>
+        <h2 className="mb-1 items-center text-xl font-bold">
+          Write your review
+        </h2>
+        <div className="mb-3">
+          <TextField
+            value={reviewContent}
+            onChange={(e) => setReviewContent(e.target.value)}
+            variant="outlined"
+            size="small"
+            multiline
+            rows={4}
+            fullWidth
+            InputProps={{
+              sx: {
+                borderRadius: "20px", // Adjust the border radius to make it more rounded
+              },
+            }}
+          ></TextField>
+        </div>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <h2 className="mb-1 text-xl font-bold">Add photos</h2>
+          <h1 className="text-xs" style={{ marginLeft: "8px" }}>
+            (Optional)
+          </h1>
+        </div>
 
-                <h2 className="text-xl font-bold mb-1 items-center">Give your review a title</h2>
-                <div className='mb-3'>
-                    <TextField variant='outlined' multiline rows={1} size='small' fullWidth InputProps={{
-                        sx: {
-                            borderRadius: '20px',
-                        },
-                    }}></TextField>
-                </div>
-                <h2 className="text-xl font-bold mb-1 items-center">Rate your Experience</h2>
-                <div className='mb-1'>
-                    <Rating value={rating} precision={0.5} onChange={handleRatingChange} size="large" sx={{ fontSize: '2.5rem' }} />
-                </div>
-                <h2 className="text-xl font-bold mb-1 items-center">Write your review</h2>
-                <div className='mb-3'>
-                    <TextField variant='outlined' size='small' multiline rows={4} fullWidth InputProps={{
-                        sx: {
-                            borderRadius: '20px', // Adjust the border radius to make it more rounded
-                        },
-                    }}></TextField>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <h2 className="text-xl font-bold mb-1">Add photos</h2>
-                    <h1 className="text-xs" style={{ marginLeft: '8px' }}>(Optional)</h1>
-                </div>
-
-                <div className='mb-4'>
-                    <ImageDrop></ImageDrop>
-                </div>
-                {/* potentially add the pictures uploaded here */}
-                <div></div>
-                <div style={{ textAlign: 'right' }}>
-                    <button className="px-3 py-1 font-Semi-bold rounded-full hover:bg-gray-200" style={{ border: '2px solid #8d8b8b' }}>
-                        Submit Review
-                    </button>
-
-                </div>
-            </div>
-        </Dialog>
-    )
+        <div className="mb-4">
+          <ImageDrop></ImageDrop>
+        </div>
+        {/* potentially add the pictures uploaded here */}
+        <div></div>
+        <div style={{ textAlign: "right" }}>
+          <button
+            className="font-Semi-bold rounded-full px-3 py-1 hover:bg-gray-200"
+            style={{ border: "2px solid #8d8b8b" }}
+            onClick={handlePostReview}
+          >
+            Submit Review
+          </button>
+        </div>
+      </div>
+    </Dialog>
+  );
 };
 
 export default Review;
