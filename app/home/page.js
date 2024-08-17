@@ -18,7 +18,7 @@ export default function Home() {
         const response = await fetch('/api/db/businesses/?campus=Clayton');
         if (response.ok) {
           const data = await response.json();
-          setBusinessData(data.data);
+          setBusinessData(data.data.slice(0, 10));
         }
       } catch (error) {
         setError(error.message);
