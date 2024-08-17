@@ -17,8 +17,8 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
 
 
   return (
-    <div className="bg-white text-black p-4 w-48 rounded-3xl border border-black transition-transform duration-200 hover:scale-105">
-      <div className="w-40 h-40 mb-2 rounded-lg overflow-hidden bg-white">
+    <div className="bg-white text-black p-4 w-64 rounded-3xl border border-black transition-transform duration-200 hover:scale-105">
+      <div className="w-54 h-40 mb-2 rounded-lg overflow-hidden bg-white items-center">
         <img
           src={imageUrl}
           alt={name}

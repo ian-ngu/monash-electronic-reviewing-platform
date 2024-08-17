@@ -1,26 +1,31 @@
 "use client"
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import MerchantTile from '../components/MerchantTile';
 import { useSession } from "next-auth/react";
 import Review from "../components/Review";
 
-const merchantData = [
-  { name: 'Wholefoods', url: 'https://static.wixstatic.com/media/cd320d_39f495631a8d4bf9bf920fc1c9e77dc8~mv2.jpg/v1/fit/w_2500,h_1330,al_c/cd320d_39f495631a8d4bf9bf920fc1c9e77dc8~mv2.jpg', rating: 4.3, reviews: 120 },
-  { name: 'Guzman y Gomez', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdRa3DAeorydiNfJxiTVUitir23NKP61jqRw&s', rating: 3.8, reviews: 89 },
-  { name: 'Sir John\'s', url: 'https://assets.greencaffeen.com.au/cafe/sir-johns-bar.png', rating: 4.9, reviews: 342 },
-  { name: 'Boost Juice', url: 'https://www.ashfieldmall.com.au/wp-content/uploads/2022/11/BOOST_LOGO_OUTLINE_CMKY_REG_WHITE_on-green-background_MAR19-scaled.jpg', rating: 4.1, reviews: 56 },
-  { name: 'Subway', url: 'https://rivergumvillage.com.au/wp-content/uploads/2017/07/Subway_Logo_OG.png', rating: 3.5, reviews: 78 },
-  { name: 'Noodle Plus', url: 'https://www.monash.edu/__data/assets/image/0009/1271385/Noodle-Plus.jpg', rating: 5, reviews: 360 },
-  { name: 'Nesso Cafe', url: 'https://www.monash.edu/__data/assets/image/0009/1278765/nesso.png', rating: 5, reviews: 38 },
-  { name: 'Sammy\'s', url: 'https://www.monash.edu/__data/assets/image/0011/2567198/sammys-cafe-logo.png', rating: 4.5, reviews: 62 },
-  { name: 'Schnitz', url: 'https://www.monash.edu/__data/assets/image/0011/577154/720x480-Schnitz-logo.png', rating: 4.1, reviews: 437 },
-  { name: 'Ma Long Kitchen', url: 'https://www.monash.edu/__data/assets/image/0005/758966/ma-long-kitchen.png', rating: 4, reviews: 163 },
-];
-
 export default function Home() {
-
   // session data
   const { data: session } = useSession();
+
+  // state to hold business data
+  const [businessData, setBusinessData] = useState([]);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchBusinesses() {
+      try {
+        const response = await fetch('/api/db/businesses/?campus=Clayton');
+        if (response.ok) {
+          const data = await response.json();
+          setBusinessData(data.data);
+        }
+      } catch (error) {
+        setError(error.message);
+      }
+    }
+    fetchBusinesses();
+  }, []);
 
   return (
     <div className="min-h-screen bg-white">
@@ -46,10 +51,10 @@ export default function Home() {
               }
             `}
           </style>
-          {merchantData.map((merchant, index) => (
+          {businessData.map((merchant, index) => (
             <div key={index} className="inline-block p-4">
               <MerchantTile
-                imageUrl={merchant.url}
+                imageUrl={merchant.image_url}
                 name={merchant.name}
                 rating={merchant.rating}
                 reviews={merchant.reviews}
@@ -73,10 +78,10 @@ export default function Home() {
             }
           `}
         </style>
-        {[...merchantData].sort((a, b) => b.rating - a.rating).map((merchant, index) => (
+        {[...businessData].sort((a, b) => b.rating - a.rating).map((merchant, index) => (
           <div key={index} className="inline-block p-4">
             <MerchantTile
-              imageUrl={merchant.url}
+              imageUrl={merchant.image_url}
               name={merchant.name}
               rating={merchant.rating}
               reviews={merchant.reviews}
