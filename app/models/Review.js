@@ -1,4 +1,4 @@
-import { model, models, Schema } from "mongoose";
+import { model, models, Schema, mongoose } from "mongoose";
 
 const reviewSchema = new Schema({
     // reviewId: {
@@ -6,30 +6,31 @@ const reviewSchema = new Schema({
     //     type: "number",
     //     required: true
     // },
-    userId: {
+    customer_id: {
         description: "A unique identifier for the user who wrote the review",
-        type: "string",
+        type: mongoose.Schema.Types.ObjectId,
         required: true
     },
-    // businessId: {
-    //     description: "A unique identifier for the business this review is for",
-    //     type: "number"
-    // },
+    business_id: {
+        description: "A unique identifier for the business this review is for",
+        type: mongoose.Schema.Types.ObjectId, 
+        required: true 
+    },
     // reviewAnonymous: {
     //     description: "Indicates whether the review is anonymous",
     //     type: "boolean"
     // },
-    reviewTitle: {
+    review_title: {
         description: "The title of the review",
         type: "string",
         required: true
     },
-    reviewContent: {
+    review_content: {
         description: "The content of the review",
         type: "string",
         required: true
     },
-    reviewRating: {
+    review_rating: {
         description: "The rating of the review",
         type: "number",
         minimum: 1,

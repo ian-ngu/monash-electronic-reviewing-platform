@@ -6,7 +6,6 @@ if (!process.env.MONGO_URL) {
 }
 
 const uri = process.env.MONGO_URL;
-
 const options = {
   serverApi: {
     version: ServerApiVersion.v1,

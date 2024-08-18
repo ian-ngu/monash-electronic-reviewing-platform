@@ -3,8 +3,6 @@ import { ObjectId } from "mongodb";
 import Review from '@/app/models/Review';
 import mongoose from 'mongoose';
 
-const url = process.env.MONGO_URL;
-
 export async function GET(request) {
   try {
     const client = await clientPromise;
@@ -33,15 +31,20 @@ export async function GET(request) {
     );
   }
 }
+const url = process.env.MONGO_URL;
 
 export async function POST(request) {
     try{ 
         const jsonBody = await request.json();
-        const {userId, reviewTitle, reviewContent, reviewRating} = jsonBody;
+        const {customer_id, reviewTitle, reviewContent, reviewRating, business_id} = jsonBody;
+        console.log(jsonBody);
         // Connect to the MongoDB database
         mongoose.connect(url);
+        const review_title = reviewTitle;
+        const review_content = reviewContent;
+        const review_rating = reviewRating;
         //create a new review
-        const review = await Review.create({userId, reviewTitle, reviewContent, reviewRating});
+        const review = await Review.create({customer_id, business_id, review_title, review_content, review_rating });
         // Return a successful response with the created review
         return new Response(JSON.stringify(review), {
             status: 201,  
@@ -50,6 +53,7 @@ export async function POST(request) {
             }
         });
     } catch (error) {
+        console.error(error);
         return new Response(JSON.stringify({ error: 'Database error' }), {
             status: 500,
             headers: {

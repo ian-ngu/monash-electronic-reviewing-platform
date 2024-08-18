@@ -52,7 +52,7 @@ export default function Home() {
       <Review></Review>
         <div className="p-6">
           <div className="text-5xl font-bold text-black">
-            {session ? `Welcome Back, ${session.user.name}!` : "Welcome Back!"}
+            {session ? `Welcome Back, ${session.user.name} !` : "Welcome Back!"}
           </div>
         </div>
         <div className="ml-8">

@@ -13,7 +13,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import ImageDrop from "./ImageDrop";
 import axios from "axios";
 
-const Review = ({ reviewOpen, handleClose, merchantName }) => {
+const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewContent, setReviewContent] = useState("");
@@ -30,9 +30,11 @@ const Review = ({ reviewOpen, handleClose, merchantName }) => {
       return;
     }
     else {
-        const userId = session.user.id;
+        const customer_id = session.user.id;
+        console.log(customer_id);
+        const business_id = businessId;
         // post review to backend
-        axios.post('/api/review', {userId, reviewTitle, reviewContent, reviewRating})
+        axios.post('/api/db/reviews', {customer_id, reviewTitle, reviewContent, reviewRating, business_id });
         // clear the review fields
         setReviewRating(0);
         setReviewTitle("");
@@ -60,7 +62,7 @@ const Review = ({ reviewOpen, handleClose, merchantName }) => {
       <div className="overflow-auto bg-white p-10 text-black">
         <div className="mb-3" style={{ display: "flex", alignItems: "center" }}>
           <h2 className="items-center text-3xl font-bold">
-            How was {merchantName}?
+            How was {merchantName}? 
           </h2>
           <IconButton style={{ marginLeft: "auto" }} onClick={handleClose}>
             <CloseIcon />
