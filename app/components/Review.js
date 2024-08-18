@@ -62,7 +62,7 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
       <div className="overflow-auto bg-white p-10 text-black">
         <div className="mb-3" style={{ display: "flex", alignItems: "center" }}>
           <h2 className="items-center text-3xl font-bold">
-            How was {merchantName}? 
+            How was {merchantName}?
           </h2>
           <IconButton style={{ marginLeft: "auto" }} onClick={handleClose}>
             <CloseIcon />
