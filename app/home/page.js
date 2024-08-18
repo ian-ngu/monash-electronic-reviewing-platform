@@ -1,31 +1,50 @@
-"use client"
+"use client";
 import React, { useState, useEffect, useRef } from 'react';
 import MerchantTile from '../components/MerchantTile';
 import { useSession } from "next-auth/react";
 import Review from "../components/Review";
+import { fetchBusinessesByCampus, fetchReviewsByBusinessId } from "@/app/lib/data";
+import { getBusinessRating, getNumberOfBusinessReviews } from "@/app/lib/utils";
 
 export default function Home() {
   // session data
   const { data: session } = useSession();
 
-  // state to hold business data
+  // state to hold business and review data
   const [businessData, setBusinessData] = useState([]);
+  const [reviewData, setReviewData] = useState([]);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    async function fetchBusinesses() {
-      try {
-        const response = await fetch('/api/db/businesses/?campus=Clayton');
-        if (response.ok) {
-          const data = await response.json();
-          setBusinessData(data.data.slice(0, 10));
-        }
-      } catch (error) {
-        setError(error.message);
-      }
+    try {
+      fetchBusinessesByCampus("Clayton").then(result =>
+        setBusinessData(result.slice(0, 10))
+      );
+    } catch (error) {
+      setError(error);
     }
-    fetchBusinesses();
   }, []);
+
+  useEffect(() => {
+    try {
+      businessData.forEach(async (business) => {
+        const reviews = await fetchReviewsByBusinessId(business._id);
+        setReviewData(currentReviews => [...currentReviews, ...reviews]);
+      });
+    } catch (error) {
+      setError(error);
+    }
+  }, [businessData]);
+
+  // Compute ratings for each business
+  const businessDataWithRatings = businessData.map(merchant => {
+    const rating = getBusinessRating(reviewData, merchant._id);
+    const reviews = getNumberOfBusinessReviews(reviewData, merchant._id);
+    return { ...merchant, rating, reviews };
+  });
+
+  // Sort businesses by rating in descending order
+  const sortedBusinessData = businessDataWithRatings.sort((a, b) => b.rating - a.rating);
 
   return (
     <div className="min-h-screen bg-white">
@@ -51,16 +70,21 @@ export default function Home() {
               }
             `}
           </style>
-          {businessData.map((merchant, index) => (
-            <div key={index} className="inline-block p-4">
-              <MerchantTile
-                imageUrl={merchant.image_url}
-                name={merchant.name}
-                rating={merchant.rating}
-                reviews={merchant.reviews}
-              />
-            </div>
-          ))}
+          {businessData.map((merchant, index) => {
+            const rating = getBusinessRating(reviewData, merchant._id);
+            const reviews = getNumberOfBusinessReviews(reviewData, merchant._id);
+            console.log(reviews);
+            return (
+              <div key={index} className="inline-block p-4">
+                <MerchantTile
+                  imageUrl={merchant.image_url}
+                  name={merchant.name}
+                  rating={rating}
+                  reviews={reviews}
+                />
+              </div>
+            )
+          })}
         </div>
       </div>
       <div className="ml-8">
@@ -78,7 +102,7 @@ export default function Home() {
             }
           `}
         </style>
-        {[...businessData].sort((a, b) => b.rating - a.rating).map((merchant, index) => (
+        {sortedBusinessData.map((merchant, index) => (
           <div key={index} className="inline-block p-4">
             <MerchantTile
               imageUrl={merchant.image_url}
