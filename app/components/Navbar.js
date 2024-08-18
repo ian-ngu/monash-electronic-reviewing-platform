@@ -5,17 +5,23 @@ import monash_logo from "@/assets/monash_logo.png";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { useState } from "react";
 import SearchBar from "./SearchBar";
+import { useSession, signOut } from "next-auth/react";
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
 export default function Navbar() {
+  // session data
+  const { data: session, status } = useSession();
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Hamburger menu handler
   const handleNav = () => {
     setMenuOpen(!menuOpen);
   };
+
   return (
-    <div className="p-2 px-3 shadow bg-black w-full dark:bg-slate-700">
-      <nav className="flex justify-between sm:max-w-[80%] m-auto">
+    <div className="w-full bg-black p-2 px-3 shadow dark:bg-slate-700">
+      <nav className="m-auto flex justify-between lg:px-32">
         {/* Monash Icon */}
         <div className="flex flex-shrink-0 items-center gap-5">
           <Link href="/home">
@@ -31,20 +37,83 @@ export default function Navbar() {
         </div>
 
         {/* Navigation links */}
-        <div className="hidden md:flex items-center gap-10 px-4 whitespace-nowrap">
-          <Link href="/food" className="hover:border-b-2 text-black dark:text-white">
-            Food
+        <div className="hidden items-center gap-8 whitespace-nowrap px-4 md:flex">
+          <Link
+            href="/clayton"
+            className="text-black hover:border-b-2 dark:text-white"
+          >
+            Clayton
           </Link>
-          <Link href="/drink" className="hover:border-b-2 text-black dark:text-white">
-            Drinks
+          <Link
+            href="/caulfield"
+            className="text-black hover:border-b-2 dark:text-white"
+          >
+            Caulfield
           </Link>
-          <Link href="/signin" className="hover:border-b-2 text-black dark:text-white">
-            Sign In
+          <Link
+            href="/peninsula"
+            className="text-black hover:border-b-2 dark:text-white"
+          >
+            Peninsula
           </Link>
+          <Link
+            href="/parkville"
+            className="text-black hover:border-b-2 dark:text-white"
+          >
+            Parkville
+          </Link>
+          {/* user profile drop down */}
+          {status === "loading" ? (
+            <span className="text-gray-500 dark:text-gray-300">Loading...</span>
+          ) : session ? (
+              <Menu as="div" className="relative inline-block">
+              <div>
+                <MenuButton className="inline-flex w-full justify-center gap-x-1.5 shadow-sm">
+                  {/* user profile image */}
+                  {session ? (
+                    <img 
+                      src={session.user.image} 
+                      alt="profile"
+                      className="object-contain rounded-full"
+                      width={40}
+                      height={40}
+                    />
+                  ) : null}
+                </MenuButton>
+              </div>
+
+              <MenuItems
+                transition
+                className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+              >
+                <div className="py-1">
+                  <MenuItem>
+                    <a
+                      onClick={() => signOut({ callbackUrl: "/" })}
+                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900"
+                    >
+                      Sign Out
+                    </a>
+                  </MenuItem>
+                </div>
+              </MenuItems>
+            </Menu>
+          ) : (
+            <Link
+              href="/auth/signin"
+              className="text-black hover:border-b-2 dark:text-white"
+            >
+              Sign In
+            </Link>
+          )}
+          
         </div>
 
         {/* Hamburger menu icon */}
-        <div onClick={handleNav} className="md:hidden flex items-center px-3">
+        <div
+          onClick={handleNav}
+          className="flex items-center px-3 text-white lg:hidden"
+        >
           <AiOutlineMenu size={25} />
         </div>
 
@@ -52,31 +121,71 @@ export default function Navbar() {
         <div
           className={
             menuOpen
-              ? "fixed left-0 top-0 w-[65%] sm:hidden h-screen bg-slate-600 p-10 ease-in duration-500 shadow-md"
-              : "fixed left-[-100%] top-0 p-10 ease-in duration-500"
+              ? "fixed left-0 top-0 z-10 h-full w-[65%] bg-slate-600 p-10 shadow-md duration-500 ease-in sm:hidden"
+              : "fixed left-[-100%] top-0 z-10 h-full w-[65%] p-10 duration-500 ease-in"
           }
         >
           {/* Close button for burger menu */}
           <div className="flex w-full items-center justify-end">
             <div onClick={handleNav}>
-              <AiOutlineClose size={25} />
+              <AiOutlineClose size={25} className="text-white" />
             </div>
           </div>
 
           {/* Navigation links */}
-          <div className="flex flex-col py-4 gap-7">
+          <div className="flex flex-col py-4 gap-7 text-white">
+            {/* user profile image */}
+            {session ? (
+              <img 
+                src={session.user.image} 
+                alt="profile"
+                className="object-contain rounded-full"
+                width={40}
+                height={40}
+              />
+            ) : null}
             <Link href="/home" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
-            <Link href="/food" onClick={() => setMenuOpen(false)}>
-              Food
+            <hr className="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
+            <Link href="/clayton" onClick={() => setMenuOpen(false)}>
+              Clayton
             </Link>
-            <Link href="/drink" onClick={() => setMenuOpen(false)}>
-              Drinks
+            <Link href="/caulfield" onClick={() => setMenuOpen(false)}>
+              Caulfield
             </Link>
-            <Link href="/signin" onClick={() => setMenuOpen(false)}>
-              Sign In
+            <Link href="/peninsula" onClick={() => setMenuOpen(false)}>
+              Peninsulsa
             </Link>
+            <Link href="/parkville" onClick={() => setMenuOpen(false)}>
+              Parkville
+            </Link>
+            <hr className="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
+            {/* Sign In/ Sign out */}
+            {status === "loading" ? (
+              <span className="text-gray-500 dark:text-gray-300">
+                Loading...
+              </span>
+            ) : session ? (
+              <Link
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault(); // Prevent the default link behavior
+                  signOut({ callbackUrl: "/" });
+                }}
+                className="text-black dark:text-white"
+              >
+                Sign Out
+              </Link>
+            ) : (
+              <Link
+                href="/auth/signin"
+                onClick={() => setMenuOpen(false)}
+                className="text-black dark:text-white"
+              >
+                Sign In
+              </Link>
+            )}
           </div>
         </div>
       </nav>
