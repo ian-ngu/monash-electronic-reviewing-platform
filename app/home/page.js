@@ -1,26 +1,51 @@
-"use client"
-import React, { useState, useRef } from 'react';
+"use client";
+import React, { useState, useEffect, useRef } from 'react';
 import MerchantTile from '../components/MerchantTile';
 import { useSession } from "next-auth/react";
 import Review from "../components/Review";
-
-const merchantData = [
-  { name: 'Wholefoods', url: 'https://static.wixstatic.com/media/cd320d_39f495631a8d4bf9bf920fc1c9e77dc8~mv2.jpg/v1/fit/w_2500,h_1330,al_c/cd320d_39f495631a8d4bf9bf920fc1c9e77dc8~mv2.jpg', rating: 4.3, reviews: 120 },
-  { name: 'Guzman y Gomez', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdRa3DAeorydiNfJxiTVUitir23NKP61jqRw&s', rating: 3.8, reviews: 89 },
-  { name: 'Sir John\'s', url: 'https://assets.greencaffeen.com.au/cafe/sir-johns-bar.png', rating: 4.9, reviews: 342 },
-  { name: 'Boost Juice', url: 'https://www.ashfieldmall.com.au/wp-content/uploads/2022/11/BOOST_LOGO_OUTLINE_CMKY_REG_WHITE_on-green-background_MAR19-scaled.jpg', rating: 4.1, reviews: 56 },
-  { name: 'Subway', url: 'https://rivergumvillage.com.au/wp-content/uploads/2017/07/Subway_Logo_OG.png', rating: 3.5, reviews: 78 },
-  { name: 'Noodle Plus', url: 'https://www.monash.edu/__data/assets/image/0009/1271385/Noodle-Plus.jpg', rating: 5, reviews: 360 },
-  { name: 'Nesso Cafe', url: 'https://www.monash.edu/__data/assets/image/0009/1278765/nesso.png', rating: 5, reviews: 38 },
-  { name: 'Sammy\'s', url: 'https://www.monash.edu/__data/assets/image/0011/2567198/sammys-cafe-logo.png', rating: 4.5, reviews: 62 },
-  { name: 'Schnitz', url: 'https://www.monash.edu/__data/assets/image/0011/577154/720x480-Schnitz-logo.png', rating: 4.1, reviews: 437 },
-  { name: 'Ma Long Kitchen', url: 'https://www.monash.edu/__data/assets/image/0005/758966/ma-long-kitchen.png', rating: 4, reviews: 163 },
-];
+import { fetchBusinessesByCampus, fetchReviewsByBusinessId } from "@/app/api/lib/data";
+import { getBusinessRating, getNumberOfBusinessReviews } from "@/app/api/lib/utils";
 
 export default function Home() {
-
   // session data
   const { data: session } = useSession();
+
+  // state to hold business and review data
+  const [businessData, setBusinessData] = useState([]);
+  const [reviewData, setReviewData] = useState([]);
+  const [error, setError] = useState(null);
+
+  // Fetch businesses and reviews on initial render
+  useEffect(() => {
+    try {
+      fetchBusinessesByCampus("Clayton").then(result =>
+        setBusinessData(result.slice(0, 10))
+      );
+    } catch (error) {
+      setError(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      businessData.forEach(async (business) => {
+        const reviews = await fetchReviewsByBusinessId(business._id);
+        setReviewData(currentReviews => [...currentReviews, ...reviews]);
+      });
+    } catch (error) {
+      setError(error);
+    }
+  }, [businessData]);
+
+  // Compute ratings for each business
+  const businessDataWithRatings = businessData.map(merchant => {
+    const rating = getBusinessRating(reviewData, merchant._id);
+    const reviews = getNumberOfBusinessReviews(reviewData, merchant._id);
+    return { ...merchant, rating, reviews };
+  });
+
+  // Sort businesses by rating in descending order
+  const sortedBusinessData = businessDataWithRatings.sort((a, b) => b.rating - a.rating);
 
   return (
     <div className="min-h-screen bg-white">
@@ -30,7 +55,7 @@ export default function Home() {
             {session ? `Welcome Back, ${session.user.name}!` : "Welcome Back!"}
           </div>
         </div>
-        <div className=" ml-8">
+        <div className="ml-8">
           <div className="text-3xl font-bold text-black">Clayton Merchants</div>
         </div>
         <div className="flex flex-wrap gap-4">
@@ -46,16 +71,22 @@ export default function Home() {
               }
             `}
           </style>
-          {merchantData.map((merchant, index) => (
-            <div key={index} className="inline-block p-4">
-              <MerchantTile
-                imageUrl={merchant.url}
-                name={merchant.name}
-                rating={merchant.rating}
-                reviews={merchant.reviews}
-              />
-            </div>
-          ))}
+          {businessData.map((merchant, index) => {
+            const rating = getBusinessRating(reviewData, merchant._id);
+            const reviews = getNumberOfBusinessReviews(reviewData, merchant._id);
+            console.log(reviews);
+            return (
+              <div key={index} className="inline-block p-4">
+                <MerchantTile
+                  imageUrl={merchant.image_url}
+                  name={merchant.name}
+                  rating={rating}
+                  reviews={reviews}
+                  businessId={merchant._id}
+                />
+              </div>
+            )
+          })}
         </div>
       </div>
       <div className="ml-8">
@@ -73,13 +104,14 @@ export default function Home() {
             }
           `}
         </style>
-        {[...merchantData].sort((a, b) => b.rating - a.rating).map((merchant, index) => (
+        {sortedBusinessData.map((merchant, index) => (
           <div key={index} className="inline-block p-4">
             <MerchantTile
-              imageUrl={merchant.url}
+              imageUrl={merchant.image_url}
               name={merchant.name}
               rating={merchant.rating}
               reviews={merchant.reviews}
+              businessId={merchant._id}
             />
           </div>
         ))}

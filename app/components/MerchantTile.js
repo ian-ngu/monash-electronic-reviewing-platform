@@ -3,8 +3,7 @@ import React from 'react';
 import Rating from '@mui/material/Rating';
 import Review from './Review';
 
-
-const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
+const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
   const [reviewOpen, setOpen] = React.useState(false);
 
   const handleClickOpen = () => {
@@ -15,7 +14,6 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
     setOpen(false);
   };
 
-
   return (
     <div className="bg-white text-black p-4 w-48 rounded-3xl border border-black transition-transform duration-200 hover:scale-105">
       <div className="w-40 h-40 mb-2 rounded-lg overflow-hidden bg-white">
@@ -25,7 +23,7 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
           className="w-full h-full object-contain"
         />
       </div>
-      <h2 className="text-lg font-bold mb-1 items-center">{name}</h2>
+      <h2 className="text-lg font-bold mb-1 items-center truncate">{name}</h2>
       <div className="mb-1 flex">
         {/*displays the number rating before the stars*/}
         {/* <p className="mb-1 mr-1">{rating.toFixed(1)} </p> */}
@@ -43,7 +41,7 @@ const MerchantTile = ({ imageUrl, name, rating, reviews }) => {
           {reviews}</button>
       </div>
       <button className=" bg-gray-300 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow" onClick={handleClickOpen}>Review</button>
-      <Review reviewOpen={reviewOpen} handleClose={handleClose} merchantName={name} />
+      <Review reviewOpen={reviewOpen} handleClose={handleClose} merchantName={name} businessId={businessId} />
     </div >
   );
 };
