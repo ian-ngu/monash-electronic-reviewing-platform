@@ -6,12 +6,14 @@ import Review from './Review';
 const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
   const [reviewOpen, setOpen] = React.useState(false);
 
-  const handleClickOpen = () => {
+  const handleClickOpen = (e) => {
     setOpen(true);
+    e.stopPropagation();
   };
 
-  const handleClose = () => {
+  const handleClose = (e) => {
     setOpen(false);
+    e.stopPropagation();
   };
 
   return (
