@@ -1,6 +1,7 @@
 import React from "react";
 import Rating from "@mui/material/Rating";
 import ProgressBarClient from "../components/ProgressBar";
+import ReviewTile from "../components/ReviewTile";
 
 const merchantData = [
   {
@@ -15,6 +16,29 @@ const merchantData = [
     reviews5: 39,
     address: "Clayton Campus, 21 Chancellors Walk, Clayton VIC 3800",
     locationCategory: "Clayton",
+  },
+];
+
+const reviewsData = [
+  {
+    rating: 5,
+    date: 'Feb 2024',
+    comment: 'Great Food!'
+  },
+  {
+    rating: 4,
+    date: 'Jan 2024',
+    comment: 'Convienient and fast'
+  },
+  {
+    rating: 3,
+    date: 'Aug 2023',
+    comment: `Nachos weren't hot`
+  },
+  {
+    rating: 5,
+    date: 'Dec 2022',
+    comment: `Tastiest burrito I've had!`
   },
 ];
 
@@ -61,78 +85,100 @@ export default function Restaurant() {
             ⚲ &nbsp;{merchantData[0].address}
           </div>
         </div>
-        <div className="ml-8 mt-14 flex">
-          {/* review breakdown */}
-          <div className="flex-1">
-            <div className="mb-3 text-4xl font-bold text-black">Reviews</div>
-            {/*star rating */}
-            <div className="mb-8 flex">
-              <div className="mr-2 text-3xl text-black">
-                {merchantData[0].rating}
+        <div className="flex">
+          <div className="ml-8 mt-14">
+            {/* review breakdown */}
+            <div className="flex-1">
+              <div className="mb-3 text-4xl font-bold text-black">Reviews</div>
+              {/*star rating */}
+              <div className="mb-6 flex">
+                <div className="mr-2 text-3xl text-black">
+                  {merchantData[0].rating}
+                </div>
+                <Rating
+                  size="large"
+                  className="mr-3"
+                  name="read-only"
+                  value={merchantData[0].rating}
+                  precision={0.01}
+                  readOnly
+                  sx={{
+                    "& .MuiRating-iconEmpty": {
+                      color: "gray", // Inline style for empty stars
+                    },
+                    "& .MuiRating-iconFilled": {
+                      color: "black", // Inline style for filled stars
+                    },
+                  }}
+                />
+                <div className="mr-8 text-xl font-light text-black">
+                  {merchantData[0].reviews}&nbsp;Reviews
+                </div>
               </div>
-              <Rating
-                size="large"
-                className="mr-3"
-                name="read-only"
-                value={merchantData[0].rating}
-                precision={0.01}
-                readOnly
-                sx={{
-                  "& .MuiRating-iconEmpty": {
-                    color: "gray", // Inline style for empty stars
-                  },
-                  "& .MuiRating-iconFilled": {
-                    color: "black", // Inline style for filled stars
-                  },
-                }}
-              />
-              <div className="text-xl font-light text-black">
-                {merchantData[0].reviews}&nbsp;Reviews
+              {/* 5 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">5 Stars</div>
+                <ProgressBarClient
+                  total={merchantData[0].reviews}
+                  count={merchantData[0].reviews5}
+                ></ProgressBarClient>
+              </div>
+              {/* 4 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">4 Stars</div>
+                <ProgressBarClient
+                  total={merchantData[0].reviews}
+                  count={merchantData[0].reviews4}
+                ></ProgressBarClient>
+              </div>
+              {/* 3 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">3 Stars</div>
+                <ProgressBarClient
+                  total={merchantData[0].reviews}
+                  count={merchantData[0].reviews3}
+                ></ProgressBarClient>
+              </div>
+              {/* 2 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">2 Stars</div>
+                <ProgressBarClient
+                  total={merchantData[0].reviews}
+                  count={merchantData[0].reviews2}
+                ></ProgressBarClient>
+              </div>
+              {/* 1 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">
+                  1 Star&nbsp;&nbsp;&nbsp;
+                </div>
+                <ProgressBarClient
+                  total={merchantData[0].reviews}
+                  count={merchantData[0].reviews1}
+                ></ProgressBarClient>
               </div>
             </div>
-            {/* 5 star ratings */}
-            <div className="mb-2 flex">
-              <div className="text-xl font-light text-black">5 Stars</div>
-              <ProgressBarClient
-                total={merchantData[0].reviews}
-                count={merchantData[0].reviews5}
-              ></ProgressBarClient>
-            </div>
-            {/* 4 star ratings */}
-            <div className="mb-2 flex">
-              <div className="text-xl font-light text-black">4 Stars</div>
-              <ProgressBarClient
-                total={merchantData[0].reviews}
-                count={merchantData[0].reviews4}
-              ></ProgressBarClient>
-            </div>
-            {/* 3 star ratings */}
-            <div className="mb-2 flex">
-              <div className="text-xl font-light text-black">3 Stars</div>
-              <ProgressBarClient
-                total={merchantData[0].reviews}
-                count={merchantData[0].reviews3}
-              ></ProgressBarClient>
-            </div>
-            {/* 2 star ratings */}
-            <div className="mb-2 flex">
-              <div className="text-xl font-light text-black">2 Stars</div>
-              <ProgressBarClient
-                total={merchantData[0].reviews}
-                count={merchantData[0].reviews2}
-              ></ProgressBarClient>
-            </div>
-            {/* 1 star ratings */}
-            <div className="mb-2 flex">
-              <div className="text-xl font-light text-black">1 Star&nbsp;&nbsp;&nbsp;</div>
-              <ProgressBarClient
-                total={merchantData[0].reviews}
-                count={merchantData[0].reviews1}
-              ></ProgressBarClient>
-            </div>
+            {/* drop down with comments */}
+            <div className="flex-2"></div>
           </div>
-          {/* drop down with comments */}
-          <div className="flex-2"></div>
+          <div className="flex-1 mt-16 ml-16">
+            <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
+              Most Recent ↓
+            </button>
+            <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
+              All ratings ↓
+            </button>
+            <div className="space-y-4 mt-6">
+      {reviewsData.map((review, index) => (
+        <ReviewTile 
+          key={index} 
+          rating={review.rating} 
+          comment={review.comment} 
+          date={review.date} 
+        />
+      ))}
+    </div>
+          </div>
         </div>
       </div>
     </div>
