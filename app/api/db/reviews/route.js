@@ -1,4 +1,4 @@
-import clientPromise from "@/app/lib/mongodb";
+import clientPromise from "@/app/api/lib/mongodb";
 import { ObjectId } from "mongodb";
 
 export async function GET(request) {

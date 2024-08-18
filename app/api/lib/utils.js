@@ -1,4 +1,4 @@
-import { fetchReviewsByBusinessId } from "@/app/lib/data";
+import { fetchReviewsByBusinessId } from "@/app/api/lib/data";
 
 export const getBusinessRating = (reviews, businessId) => {
   const businessReviews = removeDuplicateReviews(reviews).filter(review => review.business_id === businessId);

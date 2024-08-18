@@ -3,8 +3,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import MerchantTile from '../components/MerchantTile';
 import { useSession } from "next-auth/react";
 import Review from "../components/Review";
-import { fetchBusinessesByCampus, fetchReviewsByBusinessId } from "@/app/lib/data";
-import { getBusinessRating, getNumberOfBusinessReviews } from "@/app/lib/utils";
+import { fetchBusinessesByCampus, fetchReviewsByBusinessId } from "@/app/api/lib/data";
+import { getBusinessRating, getNumberOfBusinessReviews } from "@/app/api/lib/utils";
 
 export default function Home() {
   // session data
@@ -15,6 +15,7 @@ export default function Home() {
   const [reviewData, setReviewData] = useState([]);
   const [error, setError] = useState(null);
 
+  // Fetch businesses and reviews on initial render
   useEffect(() => {
     try {
       fetchBusinessesByCampus("Clayton").then(result =>
@@ -54,7 +55,7 @@ export default function Home() {
             {session ? `Welcome Back, ${session.user.name}!` : "Welcome Back!"}
           </div>
         </div>
-        <div className=" ml-8">
+        <div className="ml-8">
           <div className="text-3xl font-bold text-black">Clayton Merchants</div>
         </div>
         <div className="flex flex-wrap gap-4">
@@ -81,6 +82,7 @@ export default function Home() {
                   name={merchant.name}
                   rating={rating}
                   reviews={reviews}
+                  businessId={merchant._id}
                 />
               </div>
             )
@@ -109,6 +111,7 @@ export default function Home() {
               name={merchant.name}
               rating={merchant.rating}
               reviews={merchant.reviews}
+              businessId={merchant._id}
             />
           </div>
         ))}

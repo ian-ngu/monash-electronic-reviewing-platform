@@ -1,7 +1,7 @@
 import NextAuth from "next-auth"
 import GoogleProvider from "next-auth/providers/google";
 import { MongoDBAdapter } from "@auth/mongodb-adapter"
-import clientPromise from "@/app/lib/mongodb";
+import clientPromise from "@/app/api/lib/mongodb";
 
 const handler = NextAuth({
   // MongoDB adapter

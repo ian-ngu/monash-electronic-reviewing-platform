@@ -4,7 +4,7 @@ import { TextField, Rating, Button, Card, IconButton, Dialog } from '@mui/materi
 import CloseIcon from '@mui/icons-material/Close';
 import ImageDrop from './ImageDrop';
 
-const Review = ({ reviewOpen, handleClose, merchantName }) => {
+const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
     const [rating, setRating] = useState(0);
 
     const handleRatingChange = (event, newValue) => {
