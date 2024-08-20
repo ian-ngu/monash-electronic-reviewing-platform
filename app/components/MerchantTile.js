@@ -1,7 +1,7 @@
 "use client";
-import React from 'react';
-import Rating from '@mui/material/Rating';
-import Review from './Review';
+import React from "react";
+import Rating from "@mui/material/Rating";
+import Review from "./Review";
 
 const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
   const [reviewOpen, setOpen] = React.useState(false);
@@ -17,36 +17,56 @@ const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
   };
 
   return (
-    <div 
-      onClick={() => {window.location.href = '/restaurant';}}
-      className="bg-white text-black p-4 w-48 rounded-3xl border border-black transition-transform duration-200 hover:scale-105">
-      <div className="w-40 h-40 mb-2 rounded-lg overflow-hidden bg-white">
-        <img
-          src={imageUrl}
-          alt={name}
-          className="w-full h-full object-contain"
-        />
+    <div className="w-48 rounded-3xl border border-black bg-white p-4 text-black transition-transform duration-200 hover:scale-105">
+      <div
+        onClick={() => {
+          window.location.href = "/restaurant";
+        }}
+      >
+        <div className="mb-2 h-40 w-40 overflow-hidden rounded-lg bg-white">
+          <img
+            src={imageUrl}
+            alt={name}
+            className="h-full w-full object-contain"
+          />
+        </div>
+        <h2 className="mb-1 items-center truncate text-lg font-bold">{name}</h2>
+        <div className="mb-1 flex">
+          {/*displays the number rating before the stars*/}
+          {/* <p className="mb-1 mr-1">{rating.toFixed(1)} </p> */}
+          <Rating
+            className="mr-1"
+            name="read-only"
+            value={rating}
+            precision={0.01}
+            readOnly
+            sx={{
+              "& .MuiRating-iconEmpty": {
+                color: "blue-400", // Inline style for empty stars
+              },
+              "& .MuiRating-iconFilled": {
+                color: "black", // Inline style for filled stars
+              },
+            }}
+          />
+          <button className="mb-1 rounded-full bg-gray-300 px-2 shadow-md transition-shadow hover:shadow-lg">
+            {reviews}
+          </button>
+        </div>
+        <button
+          className="rounded-full bg-gray-300 px-4 py-2 shadow-md transition-shadow hover:shadow-lg"
+          onClick={handleClickOpen}
+        >
+          Review
+        </button>
       </div>
-      <h2 className="text-lg font-bold mb-1 items-center truncate">{name}</h2>
-      <div className="mb-1 flex">
-        {/*displays the number rating before the stars*/}
-        {/* <p className="mb-1 mr-1">{rating.toFixed(1)} </p> */}
-        <Rating className='mr-1' name="read-only" value={rating} precision={0.01} readOnly
-          sx={{
-            '& .MuiRating-iconEmpty': {
-              color: 'blue-400', // Inline style for empty stars
-            },
-            '& .MuiRating-iconFilled': {
-              color: 'black', // Inline style for filled stars
-            },
-          }}
-        />
-        <button className="mb-1 bg-gray-300 px-2 rounded-full shadow-md hover:shadow-lg transition-shadow">
-          {reviews}</button>
-      </div>
-      <button className=" bg-gray-300 px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow" onClick={handleClickOpen}>Review</button>
-      <Review reviewOpen={reviewOpen} handleClose={handleClose} merchantName={name} businessId={businessId} />
-    </div >
+      <Review
+        reviewOpen={reviewOpen}
+        handleClose={handleClose}
+        merchantName={name}
+        businessId={businessId}
+      />
+    </div>
   );
 };
 
