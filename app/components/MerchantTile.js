@@ -13,7 +13,6 @@ const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
 
   const handleClose = (e) => {
     setOpen(false);
-    e.stopPropagation();
   };
 
   return (
