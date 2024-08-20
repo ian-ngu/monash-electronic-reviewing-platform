@@ -44,8 +44,9 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
       setReviewRating(0);
       setReviewTitle("");
       setReviewContent("");
-      // close the review dialog
+      // close the review dialog and refresh
       handleClose();
+      window.location.reload();
     }
   }
 

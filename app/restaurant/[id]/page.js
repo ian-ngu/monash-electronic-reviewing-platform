@@ -1,61 +1,101 @@
+'use client';
+import axios from "axios";
+import { useEffect, useState } from "react";
 import React from "react";
 import Rating from "@mui/material/Rating";
-import ProgressBarClient from "../components/ProgressBar";
-import ReviewTile from "../components/ReviewTile";
-
-const merchantData = [
-  {
-    name: "Guzman y Gomez",
-    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdRa3DAeorydiNfJxiTVUitir23NKP61jqRw&s",
-    rating: 3.8,
-    reviews: 89,
-    reviews1: 3,
-    reviews2: 7,
-    reviews3: 15,
-    reviews4: 25,
-    reviews5: 39,
-    address: "Clayton Campus, 21 Chancellors Walk, Clayton VIC 3800",
-    locationCategory: "Clayton",
-  },
-];
+import ProgressBarClient from "@/app/components/ProgressBar";
+import ReviewTile from "@/app/components/ReviewTile";
+import Review from "@/app/components/Review";
 
 const reviewsData = [
-  {
-    rating: 5,
-    date: 'Feb 2024',
-    comment: 'Great Food!'
-  },
-  {
-    rating: 4,
-    date: 'Jan 2024',
-    comment: 'Convienient and fast'
-  },
-  {
-    rating: 3,
-    date: 'Aug 2023',
-    comment: `Nachos weren't hot`
-  },
-  {
-    rating: 5,
-    date: 'Dec 2022',
-    comment: `Tastiest burrito I've had!`
-  },
-];
+    {
+      rating: 5,
+      date: 'Feb 2024',
+      comment: 'Great Food!'
+    },
+    {
+      rating: 4,
+      date: 'Jan 2024',
+      comment: 'Convienient and fast'
+    },
+    {
+      rating: 3,
+      date: 'Aug 2023',
+      comment: `Nachos weren't hot`
+    },
+    {
+      rating: 5,
+      date: 'Dec 2022',
+      comment: `Tastiest burrito I've had!`
+    },
+  ];
 
-export default function Restaurant() {
+export default function restaurant({ params }) {
+    const [reviewOpen, setOpen] = React.useState(false);
+
+    const handleClickOpen = () => {
+      setOpen(true);
+    };
+
+    const handleClose = () => {
+      setOpen(false);
+    };
+
+    // business data
+    const [merchantData, setMerchantData] = useState([]);
+    const [rating, setRating] = useState(0);
+    const [numReview, setNumReview] = useState(0);
+    const [reviewCounts, setReviewCounts] = useState({
+        reviews1: 0,
+        reviews2: 0,
+        reviews3: 0,
+        reviews4: 0,
+        reviews5: 0,
+      });
+    
+    useEffect(() => {
+        axios.get(`/api/db/businesses/?id=${params.id}`)
+        .then((response) => {
+            setMerchantData(response.data.data);
+        })
+        .catch((error) => {
+            console.log(error);
+        });
+    }, [params.id]);
+
+    useEffect(() => {
+        axios.get(`/api/db/reviews/?id=${params.id}`)
+        .then((response) => {
+            const { averageRating, numReviews, reviews1, reviews2, reviews3, reviews4, reviews5 } = response.data.data;
+            setNumReview(numReviews);
+            setRating(averageRating);
+            setReviewCounts({ reviews1, reviews2, reviews3, reviews4, reviews5 });
+        })
+        .catch((error) => {
+            console.log(error);
+        });
+    }, [params.id]);
+
   return (
     <div className="min-h-screen bg-white">
+      <Review
+        reviewOpen={reviewOpen}
+        handleClose={handleClose}
+        merchantName={ merchantData.name}
+        businessId={params.id}
+      />
       <div className="ml-16 mr-16">
         <div className="ml-2 p-6">
           <div className="text-xl font-light text-black">
-            {merchantData[0].locationCategory + " > " + merchantData[0].name}
+            {merchantData.campus + " > " + merchantData.name}
           </div>
         </div>
         <div className="mb-4 ml-8 flex justify-between">
           <div className="text-5xl font-bold text-black">
-            {merchantData[0].name}
+            {merchantData.name}
           </div>
-          <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl text-black shadow-md transition-shadow hover:shadow-lg">
+          <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl text-black shadow-md transition-shadow hover:shadow-lg"
+          onClick={handleClickOpen}>
             ✎ Write a review
           </button>
         </div>
@@ -64,7 +104,7 @@ export default function Restaurant() {
             size="large"
             className="mr-3"
             name="read-only"
-            value={merchantData[0].rating}
+            value={rating}
             precision={0.01}
             readOnly
             sx={{
@@ -77,12 +117,12 @@ export default function Restaurant() {
             }}
           />
           <div className="text-xl text-black">
-            {merchantData[0].reviews}&nbsp;Reviews
+            {numReview}&nbsp;Reviews
           </div>
         </div>
         <div className="ml-8">
           <div className="text-xl font-light text-black">
-            ⚲ &nbsp;{merchantData[0].address}
+            ⚲ &nbsp;{merchantData.address}
           </div>
         </div>
         <div className="flex">
@@ -93,13 +133,13 @@ export default function Restaurant() {
               {/*star rating */}
               <div className="mb-6 flex">
                 <div className="mr-2 text-3xl text-black">
-                  {merchantData[0].rating}
+                  {rating.toFixed(1)}
                 </div>
                 <Rating
                   size="large"
                   className="mr-3"
                   name="read-only"
-                  value={merchantData[0].rating}
+                  value={rating}
                   precision={0.01}
                   readOnly
                   sx={{
@@ -112,39 +152,39 @@ export default function Restaurant() {
                   }}
                 />
                 <div className="mr-8 text-xl font-light text-black">
-                  {merchantData[0].reviews}&nbsp;Reviews
+                  {numReview}&nbsp;Reviews
                 </div>
               </div>
               {/* 5 star ratings */}
               <div className="mb-2 flex">
                 <div className="text-xl font-light text-black">5 Stars</div>
                 <ProgressBarClient
-                  total={merchantData[0].reviews}
-                  count={merchantData[0].reviews5}
+                  total={numReview}
+                  count={reviewCounts.reviews5}
                 ></ProgressBarClient>
               </div>
               {/* 4 star ratings */}
               <div className="mb-2 flex">
                 <div className="text-xl font-light text-black">4 Stars</div>
                 <ProgressBarClient
-                  total={merchantData[0].reviews}
-                  count={merchantData[0].reviews4}
+                  total={numReview}
+                  count={reviewCounts.reviews4}
                 ></ProgressBarClient>
               </div>
               {/* 3 star ratings */}
               <div className="mb-2 flex">
                 <div className="text-xl font-light text-black">3 Stars</div>
                 <ProgressBarClient
-                  total={merchantData[0].reviews}
-                  count={merchantData[0].reviews3}
+                  total={numReview}
+                  count={reviewCounts.reviews3}
                 ></ProgressBarClient>
               </div>
               {/* 2 star ratings */}
               <div className="mb-2 flex">
                 <div className="text-xl font-light text-black">2 Stars</div>
                 <ProgressBarClient
-                  total={merchantData[0].reviews}
-                  count={merchantData[0].reviews2}
+                  total={numReview}
+                  count={reviewCounts.reviews2}
                 ></ProgressBarClient>
               </div>
               {/* 1 star ratings */}
@@ -153,8 +193,8 @@ export default function Restaurant() {
                   1 Star&nbsp;&nbsp;&nbsp;
                 </div>
                 <ProgressBarClient
-                  total={merchantData[0].reviews}
-                  count={merchantData[0].reviews1}
+                  total={numReview}
+                  count={reviewCounts.reviews1}
                 ></ProgressBarClient>
               </div>
             </div>

@@ -20,7 +20,7 @@ const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
     <div className="w-48 rounded-3xl border border-black bg-white p-4 text-black transition-transform duration-200 hover:scale-105">
       <div
         onClick={() => {
-          window.location.href = "/restaurant";
+          window.location.href = "/restaurant/" + businessId;
         }}
       >
         <div className="mb-2 h-40 w-40 overflow-hidden rounded-lg bg-white">
