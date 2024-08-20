@@ -28,19 +28,25 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
     if (session === null) {
       alert("You must be logged in to post a review");
       return;
-    }
-    else {
-        const customer_id = session.user.id;
-        console.log(customer_id);
-        const business_id = businessId;
-        // post review to backend
-        axios.post('/api/db/reviews', {customer_id, reviewTitle, reviewContent, reviewRating, business_id });
-        // clear the review fields
-        setReviewRating(0);
-        setReviewTitle("");
-        setReviewContent("");
-        // close the review dialog
-        handleClose();
+    } else {
+      const customer_id = session.user.id;
+      console.log(customer_id);
+      const business_id = businessId;
+      // post review to backend
+      axios.post("/api/db/reviews", {
+        customer_id,
+        reviewTitle,
+        reviewContent,
+        reviewRating,
+        business_id,
+      });
+      // clear the review fields
+      setReviewRating(0);
+      setReviewTitle("");
+      setReviewContent("");
+      // close the review dialog and refresh
+      handleClose();
+      window.location.reload();
     }
   }
 
