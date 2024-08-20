@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import React from "react";
@@ -8,80 +8,97 @@ import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 
 const reviewsData = [
-    {
-      rating: 5,
-      date: 'Feb 2024',
-      comment: 'Great Food!'
-    },
-    {
-      rating: 4,
-      date: 'Jan 2024',
-      comment: 'Convienient and fast'
-    },
-    {
-      rating: 3,
-      date: 'Aug 2023',
-      comment: `Nachos weren't hot`
-    },
-    {
-      rating: 5,
-      date: 'Dec 2022',
-      comment: `Tastiest burrito I've had!`
-    },
-  ];
+  {
+    rating: 5,
+    date: "Feb 2024",
+    comment: "Great Food!",
+  },
+  {
+    rating: 4,
+    date: "Jan 2024",
+    comment: "Convienient and fast",
+  },
+  {
+    rating: 3,
+    date: "Aug 2023",
+    comment: `Nachos weren't hot`,
+  },
+  {
+    rating: 5,
+    date: "Dec 2022",
+    comment: `Tastiest burrito I've had!`,
+  },
+];
 
 export default function restaurant({ params }) {
-    const [reviewOpen, setOpen] = React.useState(false);
+  const [reviewOpen, setOpen] = React.useState(false);
 
-    const handleClickOpen = () => {
-      setOpen(true);
-    };
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
 
-    const handleClose = () => {
-      setOpen(false);
-    };
+  const handleClose = () => {
+    setOpen(false);
+  };
+  const [isLoading, setLoading] = useState(true);
 
-    // business data
-    const [merchantData, setMerchantData] = useState([]);
-    const [rating, setRating] = useState(0);
-    const [numReview, setNumReview] = useState(0);
-    const [reviewCounts, setReviewCounts] = useState({
-        reviews1: 0,
-        reviews2: 0,
-        reviews3: 0,
-        reviews4: 0,
-        reviews5: 0,
+  // business data
+  const [merchantData, setMerchantData] = useState([]);
+  const [rating, setRating] = useState(0);
+  const [numReview, setNumReview] = useState(0);
+  const [reviewCounts, setReviewCounts] = useState({
+    reviews1: 0,
+    reviews2: 0,
+    reviews3: 0,
+    reviews4: 0,
+    reviews5: 0,
+  });
+
+  useEffect(() => {
+    axios
+      .get(`/api/db/businesses/?id=${params.id}`)
+      .then((response) => {
+        setMerchantData(response.data.data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.log(error);
       });
-    
-    useEffect(() => {
-        axios.get(`/api/db/businesses/?id=${params.id}`)
-        .then((response) => {
-            setMerchantData(response.data.data);
-        })
-        .catch((error) => {
-            console.log(error);
-        });
-    }, [params.id]);
+  }, [params.id]);
 
-    useEffect(() => {
-        axios.get(`/api/db/reviews/?id=${params.id}`)
-        .then((response) => {
-            const { averageRating, numReviews, reviews1, reviews2, reviews3, reviews4, reviews5 } = response.data.data;
-            setNumReview(numReviews);
-            setRating(averageRating);
-            setReviewCounts({ reviews1, reviews2, reviews3, reviews4, reviews5 });
-        })
-        .catch((error) => {
-            console.log(error);
-        });
-    }, [params.id]);
-
+  useEffect(() => {
+    axios
+      .get(`/api/db/reviews/?id=${params.id}`)
+      .then((response) => {
+        const {
+          averageRating,
+          numReviews,
+          reviews1,
+          reviews2,
+          reviews3,
+          reviews4,
+          reviews5,
+        } = response.data.data;
+        setNumReview(numReviews);
+        setRating(averageRating);
+        setReviewCounts({ reviews1, reviews2, reviews3, reviews4, reviews5 });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, [params.id]);
+  if (isLoading)
+    return (
+      <div className="flex h-screen flex-col items-center justify-center">
+        <h1 className="text-2xl font-bold">Loading...</h1>
+      </div>
+    );
   return (
     <div className="min-h-screen bg-white">
       <Review
         reviewOpen={reviewOpen}
         handleClose={handleClose}
-        merchantName={ merchantData.name}
+        merchantName={merchantData.name}
         businessId={params.id}
       />
       <div className="ml-16 mr-16">
@@ -94,8 +111,10 @@ export default function restaurant({ params }) {
           <div className="text-5xl font-bold text-black">
             {merchantData.name}
           </div>
-          <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl text-black shadow-md transition-shadow hover:shadow-lg"
-          onClick={handleClickOpen}>
+          <button
+            className="mr-8 rounded-full border border-black px-4 py-2 text-2xl text-black shadow-md transition-shadow hover:shadow-lg"
+            onClick={handleClickOpen}
+          >
             ✎ Write a review
           </button>
         </div>
@@ -116,9 +135,7 @@ export default function restaurant({ params }) {
               },
             }}
           />
-          <div className="text-xl text-black">
-            {numReview}&nbsp;Reviews
-          </div>
+          <div className="text-xl text-black">{numReview}&nbsp;Reviews</div>
         </div>
         <div className="ml-8">
           <div className="text-xl font-light text-black">
@@ -201,23 +218,23 @@ export default function restaurant({ params }) {
             {/* drop down with comments */}
             <div className="flex-2"></div>
           </div>
-          <div className="flex-1 mt-16 ml-16">
+          <div className="ml-16 mt-16 flex-1">
             <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
               Most Recent ↓
             </button>
             <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
               All ratings ↓
             </button>
-            <div className="space-y-4 mt-6">
-      {reviewsData.map((review, index) => (
-        <ReviewTile 
-          key={index} 
-          rating={review.rating} 
-          comment={review.comment} 
-          date={review.date} 
-        />
-      ))}
-    </div>
+            <div className="mt-6 space-y-4">
+              {reviewsData.map((review, index) => (
+                <ReviewTile
+                  key={index}
+                  rating={review.rating}
+                  comment={review.comment}
+                  date={review.date}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

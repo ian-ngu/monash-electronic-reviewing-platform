@@ -3,23 +3,23 @@ import clientPromise from "@/app/api/lib/mongodb";
 export async function GET(request) {
   try {
     const client = await clientPromise;
-    const db = client.db('electronicReviewingPlatformDB');
+    const db = client.db("electronicReviewingPlatformDB");
 
     const { searchParams } = new URL(request.url);
 
-    if (searchParams.has('id')) {
+    if (searchParams.has("id")) {
       // Fetch a single business by id
-      const id = searchParams.get('id');
-      const ObjectId = require('mongodb').ObjectId;
+      const id = searchParams.get("id");
+      const ObjectId = require("mongodb").ObjectId;
       const business = await db
         .collection("businesses")
         .findOne({ _id: new ObjectId(id) });
 
       if (!business) {
-        return new Response(
-          JSON.stringify({ error: "Business not found" }),
-          { status: 404, headers: { "Content-Type": "application/json" } }
-        );
+        return new Response(JSON.stringify({ error: "Business not found" }), {
+          status: 404,
+          headers: { "Content-Type": "application/json" },
+        });
       }
 
       return new Response(JSON.stringify({ status: 200, data: business }), {
@@ -46,8 +46,10 @@ export async function GET(request) {
     }
   } catch (error) {
     return new Response(
-      JSON.stringify({ error: `An error occurred when fetching business data. ${error.message}` }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
+      JSON.stringify({
+        error: `An error occurred when fetching business data. ${error.message}`,
+      }),
+      { status: 500, headers: { "Content-Type": "application/json" } },
     );
   }
 }
