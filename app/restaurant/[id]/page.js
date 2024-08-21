@@ -6,6 +6,7 @@ import Rating from "@mui/material/Rating";
 import ProgressBarClient from "@/app/components/ProgressBar";
 import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
+import LoadingSpinner from "@/app/components/LoadingSpinner";
 
 const reviewsData = [
   {
@@ -90,7 +91,7 @@ export default function restaurant({ params }) {
   if (isLoading)
     return (
       <div className="flex h-screen flex-col items-center justify-center">
-        <h1 className="text-2xl font-bold">Loading...</h1>
+        <LoadingSpinner/>
       </div>
     );
   return (
