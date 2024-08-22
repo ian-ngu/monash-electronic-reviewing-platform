@@ -13,10 +13,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="bg-white">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      </head>
       <AuthProvider>
         <body className={`${inter.className} bg-white`}>
           <Navbar />
-          <div className="bg-white px-40">{children}</div>
+          <div className="bg-white">{children}</div>
         </body>
       </AuthProvider>
     </html>

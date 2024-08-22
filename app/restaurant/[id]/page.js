@@ -102,13 +102,13 @@ export default function restaurant({ params }) {
         merchantName={merchantData.name}
         businessId={params.id}
       />
-      <div className="ml-16 mr-16">
+      <div className="md:ml-16 md:mr-16">
         <div className="ml-2 p-6">
           <div className="text-xl font-light text-black">
             {merchantData.campus + " > " + merchantData.name}
           </div>
         </div>
-        <div className="mb-4 ml-8 flex justify-between">
+        <div className="mb-4 ml-8 flex flex-col md:flex-row justify-between">
           <div className="text-5xl font-bold text-black">
             {merchantData.name}
           </div>
@@ -143,7 +143,7 @@ export default function restaurant({ params }) {
             ⚲ &nbsp;{merchantData.address}
           </div>
         </div>
-        <div className="flex">
+        <div className="flex flex-col md:flex-row">
           <div className="ml-8 mt-14">
             {/* review breakdown */}
             <div className="flex-1">
@@ -220,12 +220,14 @@ export default function restaurant({ params }) {
             <div className="flex-2"></div>
           </div>
           <div className="ml-16 mt-16 flex-1">
-            <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
-              Most Recent ↓
-            </button>
-            <button className="mr-8 rounded-full border border-black px-4 py-2 text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
-              All ratings ↓
-            </button>
+            <div className="flex-row">
+              <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
+                Most Recent ↓
+              </button>
+              <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
+                All ratings ↓
+              </button>
+            </div>
             <div className="mt-6 space-y-4">
               {reviewsData.map((review, index) => (
                 <ReviewTile
