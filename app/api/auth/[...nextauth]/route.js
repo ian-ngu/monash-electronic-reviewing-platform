@@ -1,7 +1,14 @@
 import NextAuth from "next-auth"
 import GoogleProvider from "next-auth/providers/google";
+import { MongoDBAdapter } from "@auth/mongodb-adapter"
+import clientPromise from "@/app/api/lib/mongodb";
 
 const handler = NextAuth({
+  // MongoDB adapter
+  adapter: MongoDBAdapter(clientPromise),
+  session: {
+    strategy: "jwt",
+  },
   // Configure one or more authentication providers
   providers: [
     GoogleProvider({
@@ -19,6 +26,18 @@ const handler = NextAuth({
         return profile.email_verified && profile.email.endsWith("monash.edu");
       }
       return true; 
+    },
+    session: async ({ session, token }) => {
+      if (session?.user) {
+        session.user.id = token.sub;
+      }
+      return session;
+    },
+    jwt: async ({ user, token }) => {
+      if (user) {
+        token.uid = user.id;
+      }
+      return token;
     },
   },
 })

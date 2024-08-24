@@ -1,0 +1,246 @@
+"use client";
+import axios from "axios";
+import { useEffect, useState } from "react";
+import React from "react";
+import Rating from "@mui/material/Rating";
+import ProgressBarClient from "@/app/components/ProgressBar";
+import ReviewTile from "@/app/components/ReviewTile";
+import Review from "@/app/components/Review";
+import LoadingSpinner from "@/app/components/LoadingSpinner";
+
+const reviewsData = [
+  {
+    rating: 5,
+    date: "Feb 2024",
+    comment: "Great Food!",
+  },
+  {
+    rating: 4,
+    date: "Jan 2024",
+    comment: "Convienient and fast",
+  },
+  {
+    rating: 3,
+    date: "Aug 2023",
+    comment: `Nachos weren't hot`,
+  },
+  {
+    rating: 5,
+    date: "Dec 2022",
+    comment: `Tastiest burrito I've had!`,
+  },
+];
+
+export default function restaurant({ params }) {
+  const [reviewOpen, setOpen] = React.useState(false);
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+  const [isLoading, setLoading] = useState(true);
+
+  // business data
+  const [merchantData, setMerchantData] = useState([]);
+  const [rating, setRating] = useState(0);
+  const [numReview, setNumReview] = useState(0);
+  const [reviewCounts, setReviewCounts] = useState({
+    reviews1: 0,
+    reviews2: 0,
+    reviews3: 0,
+    reviews4: 0,
+    reviews5: 0,
+  });
+
+  useEffect(() => {
+    axios
+      .get(`/api/db/businesses/?id=${params.id}`)
+      .then((response) => {
+        setMerchantData(response.data.data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, [params.id]);
+
+  useEffect(() => {
+    axios
+      .get(`/api/db/reviews/?id=${params.id}`)
+      .then((response) => {
+        const {
+          averageRating,
+          numReviews,
+          reviews1,
+          reviews2,
+          reviews3,
+          reviews4,
+          reviews5,
+        } = response.data.data;
+        setNumReview(numReviews);
+        setRating(averageRating);
+        setReviewCounts({ reviews1, reviews2, reviews3, reviews4, reviews5 });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, [params.id]);
+  if (isLoading)
+    return (
+      <div className="flex h-screen flex-col items-center justify-center">
+        <LoadingSpinner/>
+      </div>
+    );
+  return (
+    <div className="min-h-screen bg-white">
+      <Review
+        reviewOpen={reviewOpen}
+        handleClose={handleClose}
+        merchantName={merchantData.name}
+        businessId={params.id}
+      />
+      <div className="md:ml-16 md:mr-16">
+        <div className="ml-2 p-6">
+          <div className="text-xl font-light text-black">
+            {merchantData.campus + " > " + merchantData.name}
+          </div>
+        </div>
+        <div className="mb-4 ml-8 flex flex-col md:flex-row justify-between">
+          <div className="text-5xl font-bold text-black">
+            {merchantData.name}
+          </div>
+          <button
+            className="mr-8 rounded-full border border-black px-4 py-2 text-2xl text-black shadow-md transition-shadow hover:shadow-lg"
+            onClick={handleClickOpen}
+          >
+            ✎ Write a review
+          </button>
+        </div>
+        <div className="mb-4 ml-8 flex">
+          <Rating
+            size="large"
+            className="mr-3"
+            name="read-only"
+            value={rating}
+            precision={0.01}
+            readOnly
+            sx={{
+              "& .MuiRating-iconEmpty": {
+                color: "gray", // Inline style for empty stars
+              },
+              "& .MuiRating-iconFilled": {
+                color: "black", // Inline style for filled stars
+              },
+            }}
+          />
+          <div className="text-xl text-black">{numReview}&nbsp;Reviews</div>
+        </div>
+        <div className="ml-8">
+          <div className="text-xl font-light text-black">
+            ⚲ &nbsp;{merchantData.address}
+          </div>
+        </div>
+        <div className="flex flex-col md:flex-row">
+          <div className="ml-8 mt-14">
+            {/* review breakdown */}
+            <div className="flex-1">
+              <div className="mb-3 text-4xl font-bold text-black">Reviews</div>
+              {/*star rating */}
+              <div className="mb-6 flex">
+                <div className="mr-2 text-3xl text-black">
+                  {rating.toFixed(1)}
+                </div>
+                <Rating
+                  size="large"
+                  className="mr-3"
+                  name="read-only"
+                  value={rating}
+                  precision={0.01}
+                  readOnly
+                  sx={{
+                    "& .MuiRating-iconEmpty": {
+                      color: "gray", // Inline style for empty stars
+                    },
+                    "& .MuiRating-iconFilled": {
+                      color: "black", // Inline style for filled stars
+                    },
+                  }}
+                />
+                <div className="mr-8 text-xl font-light text-black">
+                  {numReview}&nbsp;Reviews
+                </div>
+              </div>
+              {/* 5 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">5 Stars</div>
+                <ProgressBarClient
+                  total={numReview}
+                  count={reviewCounts.reviews5}
+                ></ProgressBarClient>
+              </div>
+              {/* 4 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">4 Stars</div>
+                <ProgressBarClient
+                  total={numReview}
+                  count={reviewCounts.reviews4}
+                ></ProgressBarClient>
+              </div>
+              {/* 3 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">3 Stars</div>
+                <ProgressBarClient
+                  total={numReview}
+                  count={reviewCounts.reviews3}
+                ></ProgressBarClient>
+              </div>
+              {/* 2 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">2 Stars</div>
+                <ProgressBarClient
+                  total={numReview}
+                  count={reviewCounts.reviews2}
+                ></ProgressBarClient>
+              </div>
+              {/* 1 star ratings */}
+              <div className="mb-2 flex">
+                <div className="text-xl font-light text-black">
+                  1 Star&nbsp;&nbsp;&nbsp;
+                </div>
+                <ProgressBarClient
+                  total={numReview}
+                  count={reviewCounts.reviews1}
+                ></ProgressBarClient>
+              </div>
+            </div>
+            {/* drop down with comments */}
+            <div className="flex-2"></div>
+          </div>
+          <div className="ml-16 mt-16 flex-1">
+            <div className="flex-row">
+              <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
+                Most Recent ↓
+              </button>
+              <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
+                All ratings ↓
+              </button>
+            </div>
+            <div className="mt-6 space-y-4">
+              {reviewsData.map((review, index) => (
+                <ReviewTile
+                  key={index}
+                  rating={review.rating}
+                  comment={review.comment}
+                  date={review.date}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

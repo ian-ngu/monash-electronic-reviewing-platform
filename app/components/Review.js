@@ -1,0 +1,154 @@
+"use client";
+import React, { useState } from "react";
+import { useSession } from "next-auth/react";
+import {
+  TextField,
+  Rating,
+  Button,
+  Card,
+  IconButton,
+  Dialog,
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import ImageDrop from "./ImageDrop";
+import axios from "axios";
+
+const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewTitle, setReviewTitle] = useState("");
+  const [reviewContent, setReviewContent] = useState("");
+
+  const { data: session } = useSession();
+
+  const handleRatingChange = (event, newValue) => {
+    setReviewRating(newValue);
+  };
+
+  function handlePostReview() {
+    if (session === null) {
+      alert("You must be logged in to post a review");
+      return;
+    } else {
+      const customer_id = session.user.id;
+      console.log(customer_id);
+      const business_id = businessId;
+      // post review to backend
+      axios.post("/api/db/reviews", {
+        customer_id,
+        reviewTitle,
+        reviewContent,
+        reviewRating,
+        business_id,
+      });
+      // clear the review fields
+      setReviewRating(0);
+      setReviewTitle("");
+      setReviewContent("");
+      // close the review dialog and refresh
+      handleClose();
+      window.location.reload();
+    }
+  }
+
+  return (
+    <Dialog
+      open={reviewOpen}
+      onClose={handleClose}
+      fullWidth
+      maxWidth="md"
+      sx={{
+        "& .MuiDialog-paper": {
+          height: "700px",
+          maxHeight: "vh",
+          border: "1px solid black",
+          borderRadius: "20px",
+        },
+      }}
+    >
+      <div className="overflow-auto bg-white p-10 text-black">
+        <div className="mb-3" style={{ display: "flex", alignItems: "center" }}>
+          <h2 className="items-center text-3xl font-bold">
+            How was {merchantName}?
+          </h2>
+          <IconButton style={{ marginLeft: "auto" }} onClick={handleClose}>
+            <CloseIcon />
+          </IconButton>
+        </div>
+
+        <h2 className="mb-1 items-center text-xl font-bold">
+          Give your review a title
+        </h2>
+        <div className="mb-3">
+          <TextField
+            value={reviewTitle}
+            onChange={(e) => setReviewTitle(e.target.value)}
+            variant="outlined"
+            multiline
+            rows={1}
+            size="small"
+            fullWidth
+            InputProps={{
+              sx: {
+                borderRadius: "20px",
+              },
+            }}
+          ></TextField>
+        </div>
+        <h2 className="mb-1 items-center text-xl font-bold">
+          Rate your Experience
+        </h2>
+        <div className="mb-1">
+          <Rating
+            value={reviewRating}
+            precision={0.5}
+            onChange={handleRatingChange}
+            size="large"
+            sx={{ fontSize: "2.5rem" }}
+          />
+        </div>
+        <h2 className="mb-1 items-center text-xl font-bold">
+          Write your review
+        </h2>
+        <div className="mb-3">
+          <TextField
+            value={reviewContent}
+            onChange={(e) => setReviewContent(e.target.value)}
+            variant="outlined"
+            size="small"
+            multiline
+            rows={4}
+            fullWidth
+            InputProps={{
+              sx: {
+                borderRadius: "20px", // Adjust the border radius to make it more rounded
+              },
+            }}
+          ></TextField>
+        </div>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <h2 className="mb-1 text-xl font-bold">Add photos</h2>
+          <h1 className="text-xs" style={{ marginLeft: "8px" }}>
+            (Optional)
+          </h1>
+        </div>
+
+        <div className="mb-4">
+          <ImageDrop></ImageDrop>
+        </div>
+        {/* potentially add the pictures uploaded here */}
+        <div></div>
+        <div style={{ textAlign: "right" }}>
+          <button
+            className="font-Semi-bold rounded-full px-3 py-1 hover:bg-gray-200"
+            style={{ border: "2px solid #8d8b8b" }}
+            onClick={handlePostReview}
+          >
+            Submit Review
+          </button>
+        </div>
+      </div>
+    </Dialog>
+  );
+};
+
+export default Review;
