@@ -7,16 +7,16 @@ export async function GET(request) {
 
     const { searchParams } = new URL(request.url);
 
-    if (searchParams.has("name")){
+    if (searchParams.has("query")){
     // Fetch businesses matching the query
       const query = {};
 
       // Handle search by business name
-      query.name = { $regex: searchParams.get("name"), $options: 'i' }; // Case-insensitive search
+      query.name = { $regex: searchParams.get("query"), $options: 'i' }; // Case-insensitive search
 
       // Handle additional query parameters if needed
       searchParams.forEach((value, key) => {
-        if (key !== 'name') {
+        if (key !== 'query') {
           query[key] = value;
         }
       });

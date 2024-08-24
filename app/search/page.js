@@ -10,9 +10,10 @@ export default function Search() {
 
     const [businesses, setBusinesses] = useState([]);
 
+    // Fetch businesses based on the search query
     useEffect(() => {
         axios
-            .get(`/api/db/businesses/?name=${query}`)
+            .get(`/api/db/businesses/?query=${query}`)
             .then((response) => {
             setBusinesses(response.data.data);
             })
