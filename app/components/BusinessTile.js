@@ -62,7 +62,7 @@ const BusinessTile = ({ business }) => {
   return (
     <div>
     <div 
-      className="mx-auto mb-4 flex max-w-screen-md flex-col rounded-2xl border border-gray-400 p-4 lg:max-w-screen-lg xl:max-w-screen-xl"
+      className="mx-4 md: mx-0 mx-auto mb-4 flex max-w-screen-md flex-col rounded-2xl border border-gray-400 p-4 lg:max-w-screen-lg xl:max-w-screen-xl"
       onClick={() => {
         window.location.href = "/restaurant/" + business._id;
       }}
@@ -73,7 +73,7 @@ const BusinessTile = ({ business }) => {
           <img
             src={business.image_url}
             alt={business.name}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         </div>
         <div className="mt-4 flex flex-1 flex-col lg:mt-0">

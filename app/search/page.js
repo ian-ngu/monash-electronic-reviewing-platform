@@ -29,10 +29,10 @@ export default function Search() {
   return (
     <div>
       {/* <div className="text-5xl font-bold text-black">Search Page</div> */}
-      <div className="mt-16 text-xl">
+      <div className="mx-2 md:mx-0 mt-16 text-xl">
         <div className="mb-16 flex w-full items-center justify-between">
           {/* Search Result Text */}
-          <div className="px-16 text-2xl">
+          <div className="px-0 md:px-16 text-2xl">
             {query
               ? `Search results for: ${query}`
               : "No search query provided"}
@@ -42,10 +42,10 @@ export default function Search() {
             {/* <button className="mr-4 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
               Most Recent ↓
             </button> */}
-            <button className="mr-4 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
+            <button className="mr-1 md:mr-4 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
               Above 3 ★ ↓
             </button>
-            <button className="mr-12 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
+            <button className="mr-0 md:mr-12 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
               Any Campus↓
             </button>
           </div>
