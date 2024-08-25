@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Review from "../components/Review";
 import { fetchBusinessesByCampus, fetchReviewsByBusinessId } from "@/app/api/lib/data";
 import { getBusinessRating, getNumberOfBusinessReviews } from "@/app/api/lib/utils";
+import { Reply } from '@mui/icons-material';
 
 export default function Home() {
   // session data
@@ -50,15 +51,15 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <Review></Review>
-        <div className="p-6">
-          <div className="text-5xl font-bold text-black">
-            {session ? `Welcome Back, ${session.user.name} !` : "Welcome Back!"}
-          </div>
+      <div className="p-6">
+        <div className="text-5xl font-bold text-black">
+          {session ? `Welcome Back, ${session.user.name} !` : "Welcome Back!"}
         </div>
-        <div className="ml-8">
-          <div className="text-3xl font-bold text-black">Clayton Merchants</div>
-        </div>
-        <div className="flex flex-wrap gap-4">
+      </div>
+      <div className="ml-8">
+        <div className="text-3xl font-bold text-black">Clayton Merchants</div>
+      </div>
+      <div className="flex flex-wrap gap-4">
         <div
           style={{ scrollbarWidth: 'none' }} // For Firefox
           className="overflow-x-scroll overflow-y-hidden whitespace-nowrap p-4 scrollbar-hidden"

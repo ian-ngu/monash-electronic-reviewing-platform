@@ -17,11 +17,16 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewContent, setReviewContent] = useState("");
+  const [reviewImages, setReviewImages] = useState([]);
 
   const { data: session } = useSession();
 
   const handleRatingChange = (event, newValue) => {
     setReviewRating(newValue);
+  };
+
+  const handleImageDrop = (images) => {
+    setReviewImages(images);
   };
 
   function handlePostReview() {
@@ -38,12 +43,14 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
         reviewTitle,
         reviewContent,
         reviewRating,
+        reviewImages,
         business_id,
       });
       // clear the review fields
       setReviewRating(0);
       setReviewTitle("");
       setReviewContent("");
+      setReviewImages([]);
       // close the review dialog and refresh
       handleClose();
       window.location.reload();
@@ -59,7 +66,7 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
       sx={{
         "& .MuiDialog-paper": {
           height: "700px",
-          maxHeight: "vh",
+          maxHeight: "700px",
           border: "1px solid black",
           borderRadius: "20px",
         },
@@ -133,7 +140,7 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
         </div>
 
         <div className="mb-4">
-          <ImageDrop></ImageDrop>
+          <ImageDrop onImagesDrop={handleImageDrop}></ImageDrop>
         </div>
         {/* potentially add the pictures uploaded here */}
         <div></div>
