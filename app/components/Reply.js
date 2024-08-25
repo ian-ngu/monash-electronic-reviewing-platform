@@ -8,7 +8,6 @@ import {
     Rating
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import ReviewTile from "./ReviewTile";
 
 const reviewData =
 {
@@ -35,14 +34,12 @@ const Reply = ({ reviewOpen, handleClose, title, rating, comment }) => {
     //         });
     // }, [params.id]);
 
+    // function to add the reply into the database
     // function handlePostReply() {
     //     if (session === null) {
     //       alert("You must be logged in to reply to a review");
     //       return;
     //     } else {
-    //       const customer_id = session.user.id;
-    //       console.log(customer_id);
-    //       const business_id = businessId;
     //       // post review to backend
     //       axios.post("/api/db/replies", {
     //         review_id,
