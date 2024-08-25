@@ -1,41 +1,61 @@
-'use client'
-import { useSearchParams } from 'next/navigation'
+"use client";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import BusinessTile from "../components/BusinessTile";
 
 export default function Search() {
-    const searchParams = useSearchParams()
-    // Get the query parameter from the search params
-    const query = searchParams.get('query');
+  const searchParams = useSearchParams();
+  // Get the query parameter from the search params
+  const query = searchParams.get("query");
 
-    const [businesses, setBusinesses] = useState([]);
+  const [businesses, setBusinesses] = useState([]);
 
-    // Fetch businesses based on the search query
-    useEffect(() => {
-        axios
-            .get(`/api/db/businesses/?query=${query}`)
-            .then((response) => {
-            setBusinesses(response.data.data);
-            })
-            .catch((error) => {
-            console.log(error);
-            });
-    }, [query]);
+  // Fetch businesses based on the search query
+  useEffect(() => {
+    axios
+      .get(`/api/db/businesses/?query=${query}`)
+      .then((response) => {
+        setBusinesses(response.data.data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, [query]);
 
-
-    return (
-        <div>
-            <div className="text-5xl font-bold text-black">Search Page</div>
-            <div className="text-xl mt-4">
-                {query ? `Search results for: ${query}` : 'No search query provided'}
-                {businesses.map((business) => {
-                    return (
-                        <div key={business._id}>
-                            <div className="text-2xl font-bold text-black">{business.name}</div>
-                        </div>
-                    );
-                })}
-            </div>
+  return (
+    <div>
+      {/* <div className="text-5xl font-bold text-black">Search Page</div> */}
+      <div className="mt-16 text-xl">
+        <div className="mb-16 flex w-full items-center justify-between">
+          {/* Search Result Text */}
+          <div className="px-16 text-2xl">
+            {query
+              ? `Search results for: ${query}`
+              : "No search query provided"}
+          </div>
+          {/* Buttons */}
+          <div className="flex">
+            {/* <button className="mr-4 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
+              Most Recent ↓
+            </button> */}
+            <button className="mr-4 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
+              Above 3 ★ ↓
+            </button>
+            <button className="mr-12 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
+              Any Campus↓
+            </button>
+          </div>
         </div>
-    );
+
+        {businesses.length > 0 ? (
+          businesses.map((business) => (
+            <BusinessTile key={business._id} business={business} />
+          ))
+        ) : (
+          <div>No results found</div>
+        )}
+      </div>
+    </div>
+  );
 }
