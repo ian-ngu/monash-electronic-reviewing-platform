@@ -4,7 +4,7 @@ import { Box, IconButton } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import CloseIcon from '@mui/icons-material/Close';
 
-const ImageDrop = () => {
+const ImageDrop = ({ onImagesDrop }) => {
     const [images, setImages] = useState([]);
     const [isHovering, setIsHovering] = useState(false); // used to change colour of box when an image is hovering
 
@@ -17,8 +17,18 @@ const ImageDrop = () => {
         setIsHovering(false);
     };
 
+    const handleClick = () => {
+        document.getElementById('fileInput').click();
+    };
+
+    // passing the images to parent review component
+    const updateImages = (newImages) => {
+        setImages(newImages);
+        onImagesDrop(newImages); // Pass images to parent
+    };
+
     const handleDelete = (index) => {
-        setImages(images.filter((_, i) => i !== index));
+        updateImages(images.filter((_, i) => i !== index))
     };
 
     const handleDrop = (event) => {
@@ -26,18 +36,15 @@ const ImageDrop = () => {
         // event.stopPropagation();
         const files = Array.from(event.dataTransfer.files);
         const imageFiles = files.filter(file => file.type.startsWith('image/'));
-        setImages(prevImages => [...prevImages, ...imageFiles]);
+        updateImages(prevImages => [...prevImages, ...imageFiles]);
         setIsHovering(false);
     };
 
-    const handleClick = () => {
-        document.getElementById('fileInput').click();
-    };
 
     const handleFileChange = (event) => {
         const files = Array.from(event.target.files);
         const imageFiles = files.filter(file => file.type.startsWith('image/'));
-        setImages(prevImages => [...prevImages, ...imageFiles]);
+        updateImages(prevImages => [...prevImages, ...imageFiles]);
     };
 
     return (

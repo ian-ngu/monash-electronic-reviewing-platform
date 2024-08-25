@@ -91,7 +91,7 @@ export default function restaurant({ params }) {
   if (isLoading)
     return (
       <div className="flex h-screen flex-col items-center justify-center">
-        <LoadingSpinner/>
+        <LoadingSpinner />
       </div>
     );
   return (
@@ -102,6 +102,9 @@ export default function restaurant({ params }) {
         merchantName={merchantData.name}
         businessId={params.id}
       />
+      <Reply
+        reviewOpen={reviewOpen}
+        handleClose={handleClose}></Reply>
       <div className="md:ml-16 md:mr-16">
         <div className="ml-2 p-6">
           <div className="text-xl font-light text-black">
