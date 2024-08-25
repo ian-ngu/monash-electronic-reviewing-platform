@@ -6,6 +6,7 @@ import Rating from "@mui/material/Rating";
 import ProgressBarClient from "@/app/components/ProgressBar";
 import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
+import Reply from "@/app/components/Reply";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
 
 const reviewsData = [
