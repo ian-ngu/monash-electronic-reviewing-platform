@@ -61,7 +61,12 @@ const BusinessTile = ({ business }) => {
 
   return (
     <div>
-    <div className="mx-auto mb-4 flex max-w-screen-md flex-col rounded-2xl border border-gray-400 p-4 lg:max-w-screen-lg xl:max-w-screen-xl">
+    <div 
+      className="mx-auto mb-4 flex max-w-screen-md flex-col rounded-2xl border border-gray-400 p-4 lg:max-w-screen-lg xl:max-w-screen-xl"
+      onClick={() => {
+        window.location.href = "/restaurant/" + business._id;
+      }}
+    >
       <div className="flex flex-col lg:flex-row">
         {/* Logo image */}
         <div className="h-80 w-80 flex-shrink-0 overflow-hidden rounded-lg bg-white lg:mr-4">

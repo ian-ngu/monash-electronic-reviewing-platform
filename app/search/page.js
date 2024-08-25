@@ -3,6 +3,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import BusinessTile from "../components/BusinessTile";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 export default function Search() {
   const searchParams = useSearchParams();
@@ -10,6 +11,7 @@ export default function Search() {
   const query = searchParams.get("query");
 
   const [businesses, setBusinesses] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Fetch businesses based on the search query
   useEffect(() => {
@@ -17,6 +19,7 @@ export default function Search() {
       .get(`/api/db/businesses/?query=${query}`)
       .then((response) => {
         setBusinesses(response.data.data);
+        setIsLoading(false);
       })
       .catch((error) => {
         console.log(error);
@@ -48,13 +51,20 @@ export default function Search() {
           </div>
         </div>
 
-        {businesses.length > 0 ? (
-          businesses.map((business) => (
-            <BusinessTile key={business._id} business={business} />
-          ))
+        {isLoading ? (
+          <div className="flex h-screen flex-col items-center pt-12">
+            <LoadingSpinner/>
+          </div>
         ) : (
-          <div>No results found</div>
+          businesses.length > 0 ? (
+            businesses.map((business) => (
+              <BusinessTile key={business._id} business={business} />
+            ))
+          ) : (
+            <div>No results found</div>
+          )
         )}
+ 
       </div>
     </div>
   );
