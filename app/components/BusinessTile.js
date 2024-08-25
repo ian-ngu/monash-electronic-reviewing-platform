@@ -1,6 +1,10 @@
+"use client";
 import React from "react";
 import Rating from "@mui/material/Rating";
 import ShortReviewTile from "./ShortenedReviewTile";
+import Review from "./Review";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 const reviewsData = [
   {
@@ -21,7 +25,42 @@ const reviewsData = [
 ];
 
 const BusinessTile = ({ business }) => {
+  const [reviewOpen, setOpen] = React.useState(false);
+  const [rating, setRating] = useState(0);
+  const [numReview, setNumReview] = useState(0);
+
+  const handleClickOpen = (e) => {
+    setOpen(true);
+    e.stopPropagation();
+  };
+
+  const handleClose = (e) => {
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    axios
+      .get(`/api/db/reviews/?id=${business._id}`)
+      .then((response) => {
+        const {
+          averageRating,
+          numReviews,
+          reviews1,
+          reviews2,
+          reviews3,
+          reviews4,
+          reviews5,
+        } = response.data.data;
+        setNumReview(numReviews);
+        setRating(averageRating);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, [business._id]);
+
   return (
+    <div>
     <div className="mx-auto mb-4 flex max-w-screen-md flex-col rounded-2xl border border-gray-400 p-4 lg:max-w-screen-lg xl:max-w-screen-xl">
       <div className="flex flex-col lg:flex-row">
         {/* Logo image */}
@@ -42,7 +81,7 @@ const BusinessTile = ({ business }) => {
               <Rating
                 className="mr-1"
                 name="read-only"
-                value={3}
+                value={rating}
                 precision={0.01}
                 readOnly
                 sx={{
@@ -55,7 +94,7 @@ const BusinessTile = ({ business }) => {
                 }}
               />
               <div className="mr-2 mt-2 rounded-3xl border border-gray-300 px-3 text-lg font-light text-black lg:mt-0">
-                <p>50</p>
+                <p>{numReview}</p>
               </div>
             </div>
             {/* Number of ratings */}
@@ -77,13 +116,23 @@ const BusinessTile = ({ business }) => {
                 />
               ))}
             </div>
-            <button className="m-2 rounded-full bg-white border border-gray-300 px-4 py-2 shadow-md transition-shadow hover:shadow-lg">
+            <button 
+              className="m-2 rounded-full bg-white border border-gray-300 px-4 py-2 shadow-md transition-shadow hover:shadow-lg"
+              onClick={handleClickOpen}
+            >
               Review
             </button>
           </div>
         </div>
       </div>
     </div>
+    <Review
+      reviewOpen={reviewOpen}
+      handleClose={handleClose}
+      merchantName={business.name}
+      businessId={business._id}
+    />
+  </div>
   );
 };
 
