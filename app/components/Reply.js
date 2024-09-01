@@ -80,7 +80,7 @@ const Reply = ({ reviewOpen, handleClose, title, rating, comment }) => {
                 {/* <h2 className="mb-1 items-center text-xl font-bold ">
                     Review Content
                 </h2> */}
-                <div className="mb-4 border border-[#bdbdbd] rounded-[20px] max-h-60 overflow-y-auto p-4">
+                <div className="mb-4 border border-[#bdbdbd] rounded-[20px] max-h-60 overflow-y-scroll p-4">
                     <div className="mb-1 ml-2 items-center text-xl font-bold ">
                         {reviewData.title}
                     </div>
