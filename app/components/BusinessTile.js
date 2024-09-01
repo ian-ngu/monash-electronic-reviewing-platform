@@ -62,7 +62,7 @@ const BusinessTile = ({ business }) => {
   return (
     <div>
     <div 
-      className="mx-4 md: mx-0 mx-auto mb-4 flex max-w-screen-md flex-col rounded-2xl border border-gray-400 p-4 lg:max-w-screen-lg xl:max-w-screen-xl"
+      className="mx-4 md: mx-0 mx-auto mb-4 flex max-w-screen-md flex-col rounded-2xl border border-gray-400 p-4 lg:max-w-screen-lg xl:max-w-screen-xl cursor-pointer"
       onClick={() => {
         window.location.href = "/restaurant/" + business._id;
       }}
