@@ -1,30 +1,42 @@
 "use client";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import BusinessTile from "../components/BusinessTile";
 import LoadingSpinner from "../components/LoadingSpinner";
+import Pagination from "../components/Pagination";
 
 export default function Search() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   // Get the query parameter from the search params
   const query = searchParams.get("query");
+  const currentPage = parseInt(searchParams.get("page")) || 1;
+  const limit = 5;
 
   const [businesses, setBusinesses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [totalPages, setTotalPages] = useState(0);
+
+  const handlePageChange = (page) => {
+    // Handle the page change
+    router.push(`/search?query=${query}&page=${page}`);
+    setIsLoading(true);
+  };
 
   // Fetch businesses based on the search query
   useEffect(() => {
     axios
-      .get(`/api/db/businesses/?query=${query}`)
+      .get(`/api/db/businesses/?query=${query}&limit=${limit}&page=${currentPage}`)
       .then((response) => {
         setBusinesses(response.data.data);
+        setTotalPages(response.data.totalPages);
         setIsLoading(false);
       })
       .catch((error) => {
         console.log(error);
       });
-  }, [query]);
+  }, [query, currentPage]);
 
   return (
     <div>
@@ -66,6 +78,11 @@ export default function Search() {
         )}
  
       </div>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 }

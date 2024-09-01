@@ -16,18 +16,33 @@ export async function GET(request) {
 
       // Handle additional query parameters if needed
       searchParams.forEach((value, key) => {
-        if (key !== 'query') {
+        if (key !== 'query' && key !== 'limit' && key !== 'page') {
           query[key] = value;
         }
       });
 
+      // Get the limit and page from the searchParams
+      const limit = parseInt(searchParams.get('limit')) || 5; // Default limit is 10
+      const page = parseInt(searchParams.get('page')) || 1; // Default page is 1
+
+      // Calculate the number of documents to skip
+      const skip = (page - 1) * limit;
+      
+      // Fetch the total number of businesses that match the query
+      const totalBusinesses = await db.collection("businesses").countDocuments(query);
+
+      // Calculate the total number of pages
+      const totalPages = Math.ceil(totalBusinesses / limit);
+
       const businesses = await db
         .collection("businesses")
         .find(query)
+        .skip(skip)
+        .limit(limit)
         .toArray();
 
       return new Response(
-        JSON.stringify({ status: 200, data: businesses }),
+        JSON.stringify({ status: 200, data: businesses, totalPages }),
         { status: 200, headers: { "Content-Type": "application/json" } }
     )} 
     else if(searchParams.has("id")) {
@@ -68,6 +83,7 @@ export async function GET(request) {
       });
     }
   } catch (error) {
+    console.log(error);
     return new Response(
       JSON.stringify({
         error: `An error occurred when fetching business data. ${error.message}`,
