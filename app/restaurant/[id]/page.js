@@ -8,6 +8,7 @@ import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import Reply from "@/app/components/Reply";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
+import DropDown from "@/app/components/DropDown";
 
 const reviewsData = [
   {
@@ -80,6 +81,7 @@ export default function restaurant({ params }) {
           reviews3,
           reviews4,
           reviews5,
+
         } = response.data.data;
         setNumReview(numReviews);
         setRating(averageRating);
@@ -89,6 +91,8 @@ export default function restaurant({ params }) {
         console.log(error);
       });
   }, [params.id]);
+
+
   if (isLoading)
     return (
       <div className="flex h-screen flex-col items-center justify-center">
@@ -225,9 +229,7 @@ export default function restaurant({ params }) {
           </div>
           <div className="ml-16 mt-16 flex-1">
             <div className="flex-row">
-              <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
-                Most Recent ↓
-              </button>
+              <DropDown selectOptions={["Newest", "Oldest", "Most Popular", "Least Popular"]}></DropDown>
               <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
                 All ratings ↓
               </button>
