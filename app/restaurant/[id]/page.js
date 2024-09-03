@@ -8,6 +8,7 @@ import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
 import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId } from "@/app/api/lib/data";
+import { formatDate } from "@/app/api/lib/utils";
 
 export default function Restaurant({ params }) {
   const [reviewOpen, setOpen] = React.useState(false);
@@ -33,11 +34,6 @@ export default function Restaurant({ params }) {
     fiveStars: 0,
   });
   const [reviews, setReviews] = useState([]);
-
-  const formatDate = (date) => {
-    const options = { year: 'numeric', month: 'long' };
-    return new Date(date).toLocaleDateString('en-US', options);
-  }
 
   useEffect(() => {
     axios
@@ -75,7 +71,6 @@ export default function Restaurant({ params }) {
   useEffect(() => {
     try {
       fetchReviewsByBusinessId(params.id).then(result => {
-        console.log(result);
         setReviews(result);
       })
     } catch (error) {

@@ -5,30 +5,14 @@ import ShortReviewTile from "./ShortenedReviewTile";
 import Review from "./Review";
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { fetchAggregatedBusinessReviews } from "@/app/api/lib/data";
-
-const reviewsData = [
-  {
-    rating: 5,
-    date: "Feb 2024",
-    comment: "Great Food!",
-  },
-  {
-    rating: 4,
-    date: "Jan 2024",
-    comment: "Convenient and fast",
-  },
-  {
-    rating: 3,
-    date: "Aug 2023",
-    comment: "Nachos weren't hot",
-  },
-];
+import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId } from "@/app/api/lib/data";
+import { formatDate } from "@/app/api/lib/utils";
 
 const BusinessTile = ({ business }) => {
   const [reviewOpen, setOpen] = React.useState(false);
   const [rating, setRating] = useState(0);
   const [numReview, setNumReview] = useState(0);
+  const [reviews, setReviews] = useState([]);
 
   const handleClickOpen = (e) => {
     setOpen(true);
@@ -49,6 +33,16 @@ const BusinessTile = ({ business }) => {
         } = result;
         setNumReview(numReviews);
         setRating(averageRating);
+      })
+    } catch (error) {
+      console.log(error);
+    }
+  }, [business._id]);
+
+  useEffect(() => {
+    try {
+      fetchReviewsByBusinessId(business._id).then(result => {
+        setReviews(result.slice(0, 2));
       })
     } catch (error) {
       console.log(error);
@@ -108,12 +102,12 @@ const BusinessTile = ({ business }) => {
           {/* Reviews */}
           <div className="flex flex-col rounded-lg border border-gray-300 lg:flex-row items-start lg:items-start mt-2">
             <div className="flex-1  p-2 mb-2 lg:mb-0">
-              {reviewsData.map((review, index) => (
+              {reviews.map((review, index) => (
                 <ShortReviewTile
                   key={index}
-                  rating={review.rating}
-                  comment={review.comment}
-                  date={review.date}
+                  rating={review.review_rating}
+                  comment={review.review_content}
+                  date={formatDate(review.review_date)}
                 />
               ))}
             </div>
