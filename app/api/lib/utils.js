@@ -1,5 +1,3 @@
-import { fetchReviewsByBusinessId } from "@/app/api/lib/data";
-
 export const getBusinessRating = (reviews, businessId) => {
   const businessReviews = removeDuplicateReviews(reviews).filter(review => review.business_id === businessId);
 
@@ -28,3 +26,7 @@ export const removeDuplicateReviews = (reviews) => {
   }, []);
 }
 
+export const formatDate = (date) => {
+  const options = { year: 'numeric', month: 'long' };
+  return new Date(date).toLocaleDateString('en-US', options);
+}
