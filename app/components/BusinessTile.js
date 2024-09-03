@@ -42,7 +42,7 @@ const BusinessTile = ({ business }) => {
   useEffect(() => {
     try {
       fetchReviewsByBusinessId(business._id).then(result => {
-        setReviews(result.slice(0, 2));
+        setReviews(result.slice(0, 3));
       })
     } catch (error) {
       console.log(error);
@@ -107,7 +107,7 @@ const BusinessTile = ({ business }) => {
                   key={index}
                   rating={review.review_rating}
                   comment={review.review_content}
-                  date={formatDate(review.review_date)}
+                  date={formatDate(review.createdAt)}
                 />
               ))}
             </div>

@@ -224,7 +224,7 @@ export default function Restaurant({ params }) {
                   key={index}
                   rating={review.review_rating}
                   comment={review.review_content}
-                  date={formatDate(review.review_date)}
+                  date={formatDate(review.createdAt)}
                 />
               ))}
             </div>
