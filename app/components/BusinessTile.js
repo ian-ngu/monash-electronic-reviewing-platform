@@ -5,6 +5,7 @@ import ShortReviewTile from "./ShortenedReviewTile";
 import Review from "./Review";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { fetchAggregatedBusinessReviews } from "@/app/api/lib/data";
 
 const reviewsData = [
   {
@@ -39,24 +40,19 @@ const BusinessTile = ({ business }) => {
   };
 
   useEffect(() => {
-    axios
-      .get(`/api/db/reviews/?id=${business._id}`)
-      .then((response) => {
+    try {
+      fetchAggregatedBusinessReviews(business._id).then(result => {
+        console.log(result);
         const {
           averageRating,
           numReviews,
-          reviews1,
-          reviews2,
-          reviews3,
-          reviews4,
-          reviews5,
-        } = response.data.data;
+        } = result;
         setNumReview(numReviews);
         setRating(averageRating);
       })
-      .catch((error) => {
-        console.log(error);
-      });
+    } catch (error) {
+      console.log(error);
+    }
   }, [business._id]);
 
   return (
