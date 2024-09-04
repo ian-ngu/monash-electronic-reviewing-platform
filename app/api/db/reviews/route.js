@@ -10,95 +10,12 @@ export async function GET(request) {
 
     const { searchParams } = new URL(request.url);
 
-    // Extract businessId from query parameters
-    const businessId = searchParams.get("id");
+    const businessId = searchParams.get("business_id");
+    const aggregate = searchParams.get("aggregate") === "true";
+
     // If businessId is provided, calculate average rating and total number of reviews
-    if (businessId) {
-      // Convert string ID to ObjectId
-      const objectId = new ObjectId(businessId);
-      const aggregationPipeline = [
-        {
-          $match: { business_id: objectId }, // Use the converted ObjectId
-        },
-        {
-          $group: {
-            _id: null,
-            averageRating: { $avg: "$review_rating" }, // Calculate average rating
-            numReviews: { $sum: 1 }, // Count total number of reviews
-            reviews1: {
-              $sum: { $cond: [{ $eq: ["$review_rating", 1] }, 1, 0] },
-            },
-            reviews2: {
-              $sum: { $cond: [{ $eq: ["$review_rating", 2] }, 1, 0] },
-            },
-            reviews3: {
-              $sum: { $cond: [{ $eq: ["$review_rating", 3] }, 1, 0] },
-            },
-            reviews4: {
-              $sum: { $cond: [{ $eq: ["$review_rating", 4] }, 1, 0] },
-            },
-            reviews5: {
-              $sum: { $cond: [{ $eq: ["$review_rating", 5] }, 1, 0] },
-            },
-          },
-        },
-      ];
-
-      const result = await db
-        .collection("reviews")
-        .aggregate(aggregationPipeline)
-        .toArray();
-
-      // Handle case where no reviews are found
-      if (result.length === 0) {
-        return new Response(
-          JSON.stringify({
-            status: 200,
-            data: {
-              averageRating: 0,
-              numReviews: 0,
-              reviews1: 0,
-              reviews2: 0,
-              reviews3: 0,
-              reviews4: 0,
-              reviews5: 0,
-            },
-          }),
-          {
-            status: 200,
-            headers: { "Content-Type": "application/json" },
-          },
-        );
-      }
-
-      const {
-        averageRating = 0,
-        numReviews = 0,
-        reviews1 = 0,
-        reviews2 = 0,
-        reviews3 = 0,
-        reviews4 = 0,
-        reviews5 = 0,
-      } = result[0];
-
-      return new Response(
-        JSON.stringify({
-          status: 200,
-          data: {
-            averageRating,
-            numReviews,
-            reviews1,
-            reviews2,
-            reviews3,
-            reviews4,
-            reviews5,
-          },
-        }),
-        {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        },
-      );
+    if (businessId && aggregate) {
+      return await aggregateBusinessReviews(db, businessId);
     } else {
       const query = {};
 
@@ -166,4 +83,91 @@ export async function POST(request) {
       },
     });
   }
+}
+
+async function aggregateBusinessReviews(db, businessId) {
+  const objectId = new ObjectId(businessId);
+  const aggregationPipeline = [
+    {
+      $match: { business_id: objectId }, // Use the converted ObjectId
+    },
+    {
+      $group: {
+        _id: null,
+        averageRating: { $avg: "$review_rating" }, // Calculate average rating
+        numReviews: { $sum: 1 }, // Count total number of reviews
+        oneStar: {
+          $sum: { $cond: [{ $eq: ["$review_rating", 1] }, 1, 0] },
+        },
+        twoStars: {
+          $sum: { $cond: [{ $eq: ["$review_rating", 2] }, 1, 0] },
+        },
+        threeStars: {
+          $sum: { $cond: [{ $eq: ["$review_rating", 3] }, 1, 0] },
+        },
+        fourStars: {
+          $sum: { $cond: [{ $eq: ["$review_rating", 4] }, 1, 0] },
+        },
+        fiveStars: {
+          $sum: { $cond: [{ $eq: ["$review_rating", 5] }, 1, 0] },
+        },
+      },
+    },
+  ];
+
+  const result = await db
+    .collection("reviews")
+    .aggregate(aggregationPipeline)
+    .toArray();
+
+  // Handle case where no reviews are found
+  if (result.length === 0) {
+    return new Response(
+      JSON.stringify({
+        status: 200,
+        data: {
+          averageRating: 0,
+          numReviews: 0,
+          oneStar: 0,
+          twoStars: 0,
+          threeStars: 0,
+          fourStars: 0,
+          fiveStars: 0,
+        },
+      }),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      },
+    );
+  }
+
+  const {
+    averageRating = 0,
+    numReviews = 0,
+    oneStar = 0,
+    twoStars = 0,
+    threeStars = 0,
+    fourStars = 0,
+    fiveStars = 0,
+  } = result[0];
+
+  return new Response(
+    JSON.stringify({
+      status: 200,
+      data: {
+        averageRating,
+        numReviews,
+        oneStar,
+        twoStars,
+        threeStars,
+        fourStars,
+        fiveStars,
+      },
+    }),
+    {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    },
+  );
 }

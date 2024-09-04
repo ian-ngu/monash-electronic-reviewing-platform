@@ -8,32 +8,10 @@ import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import Reply from "@/app/components/Reply";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
-import DropDown from "@/app/components/DropDown";
+import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId } from "@/app/api/lib/data";
+import { formatDate } from "@/app/api/lib/utils";
 
-const reviewsData = [
-  {
-    rating: 5,
-    date: "Feb 2024",
-    comment: "Great Food!",
-  },
-  {
-    rating: 4,
-    date: "Jan 2024",
-    comment: "Convienient and fast",
-  },
-  {
-    rating: 3,
-    date: "Aug 2023",
-    comment: `Nachos weren't hot`,
-  },
-  {
-    rating: 5,
-    date: "Dec 2022",
-    comment: `Tastiest burrito I've had!`,
-  },
-];
-
-export default function restaurant({ params }) {
+export default function Restaurant({ params }) {
   const [reviewOpen, setOpen] = React.useState(false);
 
   const handleClickOpen = () => {
@@ -50,12 +28,13 @@ export default function restaurant({ params }) {
   const [rating, setRating] = useState(0);
   const [numReview, setNumReview] = useState(0);
   const [reviewCounts, setReviewCounts] = useState({
-    reviews1: 0,
-    reviews2: 0,
-    reviews3: 0,
-    reviews4: 0,
-    reviews5: 0,
+    oneStar: 0,
+    twoStars: 0,
+    threeStars: 0,
+    fourStars: 0,
+    fiveStars: 0,
   });
+  const [reviews, setReviews] = useState([]);
 
   useEffect(() => {
     axios
@@ -70,28 +49,35 @@ export default function restaurant({ params }) {
   }, [params.id]);
 
   useEffect(() => {
-    axios
-      .get(`/api/db/reviews/?id=${params.id}`)
-      .then((response) => {
+    try {
+      fetchAggregatedBusinessReviews(params.id).then(result => {
         const {
           averageRating,
           numReviews,
-          reviews1,
-          reviews2,
-          reviews3,
-          reviews4,
-          reviews5,
-
-        } = response.data.data;
+          oneStar,
+          twoStars,
+          threeStars,
+          fourStars,
+          fiveStars,
+        } = result;
         setNumReview(numReviews);
         setRating(averageRating);
-        setReviewCounts({ reviews1, reviews2, reviews3, reviews4, reviews5 });
+        setReviewCounts({ oneStar, twoStars, threeStars, fourStars, fiveStars });
       })
-      .catch((error) => {
-        console.log(error);
-      });
+    } catch (error) {
+      console.log(error);
+    }
   }, [params.id]);
 
+  useEffect(() => {
+    try {
+      fetchReviewsByBusinessId(params.id).then(result => {
+        setReviews(result);
+      })
+    } catch (error) {
+      console.log(error);
+    }
+  }, [params.id]);
 
   if (isLoading)
     return (
@@ -183,7 +169,7 @@ export default function restaurant({ params }) {
                 <div className="text-xl font-light text-black">5 Stars</div>
                 <ProgressBarClient
                   total={numReview}
-                  count={reviewCounts.reviews5}
+                  count={reviewCounts.fiveStars}
                 ></ProgressBarClient>
               </div>
               {/* 4 star ratings */}
@@ -191,7 +177,7 @@ export default function restaurant({ params }) {
                 <div className="text-xl font-light text-black">4 Stars</div>
                 <ProgressBarClient
                   total={numReview}
-                  count={reviewCounts.reviews4}
+                  count={reviewCounts.fourStars}
                 ></ProgressBarClient>
               </div>
               {/* 3 star ratings */}
@@ -199,7 +185,7 @@ export default function restaurant({ params }) {
                 <div className="text-xl font-light text-black">3 Stars</div>
                 <ProgressBarClient
                   total={numReview}
-                  count={reviewCounts.reviews3}
+                  count={reviewCounts.threeStars}
                 ></ProgressBarClient>
               </div>
               {/* 2 star ratings */}
@@ -207,7 +193,7 @@ export default function restaurant({ params }) {
                 <div className="text-xl font-light text-black">2 Stars</div>
                 <ProgressBarClient
                   total={numReview}
-                  count={reviewCounts.reviews2}
+                  count={reviewCounts.twoStars}
                 ></ProgressBarClient>
               </div>
               {/* 1 star ratings */}
@@ -217,7 +203,7 @@ export default function restaurant({ params }) {
                 </div>
                 <ProgressBarClient
                   total={numReview}
-                  count={reviewCounts.reviews1}
+                  count={reviewCounts.oneStar}
                 ></ProgressBarClient>
               </div>
             </div>
@@ -232,12 +218,12 @@ export default function restaurant({ params }) {
               </button>
             </div>
             <div className="mt-6 space-y-4">
-              {reviewsData.map((review, index) => (
+              {reviews.map((review, index) => (
                 <ReviewTile
                   key={index}
-                  rating={review.rating}
-                  comment={review.comment}
-                  date={review.date}
+                  rating={review.review_rating}
+                  comment={review.review_content}
+                  date={formatDate(review.createdAt)}
                 />
               ))}
             </div>

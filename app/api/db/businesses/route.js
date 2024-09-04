@@ -44,8 +44,7 @@ export async function GET(request) {
       return new Response(
         JSON.stringify({ status: 200, data: businesses, totalPages }),
         { status: 200, headers: { "Content-Type": "application/json" } }
-    )} 
-    else if(searchParams.has("id")) {
+    )} else if(searchParams.has("id")) {
       // Fetch a single business by id
       const id = searchParams.get("id");
       const ObjectId = require("mongodb").ObjectId;
