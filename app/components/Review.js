@@ -12,16 +12,28 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import ImageDrop from "./ImageDrop";
 import axios from "axios";
+import ImageUpload from "./ImageUpload";
 
 const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewContent, setReviewContent] = useState("");
+  const [reviewImage, setReviewImage] = useState(null);
+  const [isSubmitDisabled, setSubmitDisabled] = useState(false);
 
   const { data: session } = useSession();
 
   const handleRatingChange = (event, newValue) => {
     setReviewRating(newValue);
+  };
+
+  const handleOnUpload = (isUploading) => {
+    setSubmitDisabled(isUploading);
+  }
+
+  const handleUploadComplete = (url) => {
+    // Store the image URL in state
+    setReviewImage(url); 
   };
 
   function handlePostReview() {
@@ -39,11 +51,13 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
         reviewContent,
         reviewRating,
         business_id,
+        reviewImage
       });
       // clear the review fields
       setReviewRating(0);
       setReviewTitle("");
       setReviewContent("");
+      setReviewImage(null);
       // close the review dialog and refresh
       handleClose();
       window.location.reload();
@@ -133,15 +147,20 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
         </div>
 
         <div className="mb-4">
-          <ImageDrop></ImageDrop>
+          {/* <ImageDrop></ImageDrop> */}
+          <ImageUpload
+            onUploading={handleOnUpload}
+            onUploadComplete={handleUploadComplete}
+          />
         </div>
         {/* potentially add the pictures uploaded here */}
         <div></div>
         <div style={{ textAlign: "right" }}>
           <button
-            className="font-Semi-bold rounded-full px-3 py-1 hover:bg-gray-200"
+            className={`font-Semi-bold rounded-full px-3 py-1 border-2 ${isSubmitDisabled ? 'bg-gray-300 text-gray-600 border-gray-400 cursor-not-allowed' : 'hover:bg-gray-200'}`}
             style={{ border: "2px solid #8d8b8b" }}
             onClick={handlePostReview}
+            disabled={isSubmitDisabled}
           >
             Submit Review
           </button>
