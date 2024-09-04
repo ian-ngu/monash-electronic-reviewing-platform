@@ -12,6 +12,7 @@ export async function GET(request) {
 
     const businessId = searchParams.get("business_id");
     const aggregate = searchParams.get("aggregate") === "true";
+    const starRating = searchParams.get("rating");
 
 
     // If businessId is provided, calculate average rating and total number of reviews
@@ -21,9 +22,13 @@ export async function GET(request) {
       const query = {};
 
       searchParams.forEach((value, key) => {
-        key.includes("_id")
-          ? (query[key] = new ObjectId(value))
-          : (query[key] = value);
+        if (key.includes("_id")) {
+          query[key] = new ObjectId(value);
+        } else if (key === "rating" && starRating) {
+          query["review_rating"] = parseInt(starRating, 10); // Add rating filter
+        } else {
+          query[key] = value;
+        }
       });
 
       const reviews = await db.collection("reviews").find(query).sort({ createdAt: -1 }).toArray();

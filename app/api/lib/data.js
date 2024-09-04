@@ -34,6 +34,17 @@ export async function fetchReviewsByBusinessId(businessId) {
 //   }
 // }
 
+export async function fetchReviewsByStars(id, starRating) {
+  try {
+    const response = await fetch(`/api/db/reviews/?business_id=${id}&rating=${starRating}`);
+    if (response.ok) {
+      const data = await response.json();
+      return data.data;
+    }
+  } catch (error) {
+    throw new Error(error.message);
+  }
+}
 
 export async function fetchAggregatedBusinessReviews(id) {
   try {

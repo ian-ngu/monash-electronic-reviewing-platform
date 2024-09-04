@@ -6,16 +6,19 @@ import Rating from "@mui/material/Rating";
 import ProgressBarClient from "@/app/components/ProgressBar";
 import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
-import Reply from "@/app/components/Reply";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
-import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByDate } from "@/app/api/lib/data";
+import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByDate, fetchReviewsByStars } from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
 import DropDown from "@/app/components/DropDown";
 
 export default function Restaurant({ params }) {
+  const [isLoading, setLoading] = useState(true);
+
+  // review data
   const [reviewOpen, setOpen] = React.useState(false);
   const [reviewOrder, setReviewOrder] = useState("desc");
-  const [isLoading, setLoading] = useState(true);
+  const [starRating, setStarRating] = useState(0)
+  const [reviews, setReviews] = useState([]);
 
   // business data
   const [merchantData, setMerchantData] = useState([]);
@@ -28,12 +31,17 @@ export default function Restaurant({ params }) {
     fourStars: 0,
     fiveStars: 0,
   });
-  const [reviews, setReviews] = useState([]);
+
 
   const HandleReviewOrderChange = () => {
     const newOrder = reviewOrder === "desc" ? "asc" : "desc";
     setReviewOrder(newOrder);
   }
+
+  const handleRatingViewChange = (rating) => {
+    console.log(rating);
+    setStarRating(rating);
+  };
 
   const handleClickOpen = () => setOpen(true);
 
@@ -92,6 +100,22 @@ export default function Restaurant({ params }) {
 
     fetchAndSortReviews();
   }, [params.id, reviewOrder]); // Run on change of params.id or reviewOrder
+
+  useEffect(() => {
+    try {
+      if (starRating == 6) {
+        fetchReviewsByBusinessId(params.id).then(result => {
+          setReviews(result);
+        })
+      } else {
+        fetchReviewsByStars(params.id, starRating).then((result) => {
+          setReviews(result);
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }, [starRating]);
 
 
   if (isLoading)
@@ -231,10 +255,22 @@ export default function Restaurant({ params }) {
               <button className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg" onClick={HandleReviewOrderChange}>
                 {reviewOrder === "desc" ? "Newest ↓" : "Oldest ↓"}
               </button>
-              {/* <DropDown selectOptions={["Newest", "Oldest", "Most Popular", "Least Popular"]}></DropDown> */}
-              <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
+              <DropDown
+                selectOptions={[
+                  { desc: "All ratings", itemValue: 6 },
+                  { desc: "5 Stars", itemValue: 5 },
+                  { desc: "4 Stars", itemValue: 4 },
+                  { desc: "3 Stars", itemValue: 3 },
+                  { desc: "2 Stars", itemValue: 2 },
+                  { desc: "1 Stars", itemValue: 1 },
+                  { desc: "0 Stars", itemValue: 0 }
+                ]}
+                onRatingChange={handleRatingViewChange}
+              />
+
+              {/* <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
                 All ratings ↓
-              </button>
+              </button> */}
             </div>
             <div className="mt-6 space-y-4">
               {reviews.map((review, index) => (
