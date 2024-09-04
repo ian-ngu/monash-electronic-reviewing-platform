@@ -16,8 +16,8 @@ export default function Restaurant({ params }) {
 
   // review data
   const [reviewOpen, setOpen] = React.useState(false);
-  const [reviewOrder, setReviewOrder] = useState("desc");
-  const [starRating, setStarRating] = useState(0)
+  const [reviewOrder, setReviewOrder] = useState(true); // true for descending order
+  const [starRating, setStarRating] = useState(6)
   const [reviews, setReviews] = useState([]);
 
   // business data
@@ -34,12 +34,11 @@ export default function Restaurant({ params }) {
 
 
   const HandleReviewOrderChange = () => {
-    const newOrder = reviewOrder === "desc" ? "asc" : "desc";
+    const newOrder = reviewOrder === true ? false : true;
     setReviewOrder(newOrder);
   }
 
   const handleRatingViewChange = (rating) => {
-    console.log(rating);
     setStarRating(rating);
   };
 
@@ -47,6 +46,7 @@ export default function Restaurant({ params }) {
 
   const handleClose = () => setOpen(false);
 
+  // fetching the merchants data
   useEffect(() => {
     axios
       .get(`/api/db/businesses/?id=${params.id}`)
@@ -59,6 +59,7 @@ export default function Restaurant({ params }) {
       });
   }, [params.id]);
 
+  // fetching the aggretated review data
   useEffect(() => {
     try {
       fetchAggregatedBusinessReviews(params.id).then(result => {
@@ -81,25 +82,46 @@ export default function Restaurant({ params }) {
   }, [params.id]);
 
 
+  // fetching all the review data
   useEffect(() => {
-    const fetchAndSortReviews = async () => {
-      try {
-        // Fetch reviews
-        const result = await fetchReviewsByBusinessId(params.id);
-        // Sort reviews based on the reviewOrder
-        const sortedReviews = result.slice().sort((a, b) => {
-          return reviewOrder === "asc"
-            ? new Date(a.createdAt) - new Date(b.createdAt)
-            : new Date(b.createdAt) - new Date(a.createdAt);
-        });
-        setReviews(sortedReviews);
-      } catch (error) {
-        console.log("Error fetching and sorting reviews:", error);
-      }
-    };
+    try {
+      fetchReviewsByBusinessId(params.id).then(result => {
+        setReviews(result);
+      })
 
-    fetchAndSortReviews();
-  }, [params.id, reviewOrder]); // Run on change of params.id or reviewOrder
+    } catch (error) {
+      console.log(error);
+    }
+    // const fetchAndSortReviews = async () => {
+    //   try {
+    //     // Fetch reviews
+    //     const result = await fetchReviewsByBusinessId(params.id);
+    //     //Sort reviews based on the reviewOrder
+    //     const sortedReviews = result.slice().sort((a, b) => {
+    //       return reviewOrder === false
+    //         ? new Date(a.createdAt) - new Date(b.createdAt)
+    //         : new Date(b.createdAt) - new Date(a.createdAt);
+    //     });
+    //     setReviews(sortedReviews);
+    //   } catch (error) {
+    //     console.log("Error fetching and sorting reviews:", error);
+    //   }
+    // };
+    // fetchAndSortReviews();
+  }, [params.id]);
+
+  // refetching the reviews by date
+  useEffect(() => {
+    try {
+      fetchReviewsByDate(params.id, reviewOrder).then(result => {
+        setReviews(result);
+      })
+
+    } catch (error) {
+      console.log(error);
+    }
+  }, [reviewOrder]);
+
 
   useEffect(() => {
     try {
@@ -116,6 +138,17 @@ export default function Restaurant({ params }) {
       console.log(error);
     }
   }, [starRating]);
+
+
+  // useEffect(() => {
+  //   try {
+  //     fetchReviewsByDate(params.id, reviewOrder).then(result => {
+  //       setReviews(result);
+  //     })
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // }, [reviewOrder]);
 
 
   if (isLoading)
@@ -253,7 +286,7 @@ export default function Restaurant({ params }) {
           <div className="ml-16 mt-16 flex-1">
             <div className="flex-row">
               <button className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg" onClick={HandleReviewOrderChange}>
-                {reviewOrder === "desc" ? "Newest ↓" : "Oldest ↓"}
+                {reviewOrder === true ? "Newest ↓" : "Oldest ↓"}
               </button>
               <DropDown
                 selectOptions={[

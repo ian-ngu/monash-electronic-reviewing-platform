@@ -4,7 +4,7 @@ import { React, useState } from 'react';
 // drop down menum, pass in a list of strings of the options you want the user to choose from
 const DropDown = ({ selectOptions: selectMenuOptions, onRatingChange }) => {
     const [menuItem, setMenuItem] = useState({
-        desc: "", itemValue: 0
+        desc: "", itemValue: 6
     });
     const handleChange = (event) => {
         // Get the selected value (ratingValue) from the event

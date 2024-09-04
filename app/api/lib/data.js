@@ -22,17 +22,18 @@ export async function fetchReviewsByBusinessId(businessId) {
   }
 }
 
-// export async function fetchReviewsByDate(businessId, sortingOrder = 'desc') {
-//   try {
-//     const response = await fetch(`/api/db/reviews/?business_id=${businessId}&sort=desc`);
-//     if (response.ok) {
-//       const data = await response.json();
-//       return data.data;
-//     }
-//   } catch (error) {
-//     throw new Error(error.message);
-//   }
-// }
+// fetching reviews by order
+export async function fetchReviewsByDate(businessId, sortingOrder) {
+  try {
+    const response = await fetch(`/api/db/reviews/?business_id=${businessId}&sortingOrder=${sortingOrder}`);
+    if (response.ok) {
+      const data = await response.json();
+      return data.data;
+    }
+  } catch (error) {
+    throw new Error(error.message);
+  }
+}
 
 export async function fetchReviewsByStars(id, starRating) {
   try {

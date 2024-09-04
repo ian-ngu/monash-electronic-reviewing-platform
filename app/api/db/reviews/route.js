@@ -14,7 +14,10 @@ export async function GET(request) {
     const aggregate = searchParams.get("aggregate") === "true";
     const starRating = searchParams.get("rating");
 
+    const sortingOrder = searchParams.get("sortingOrder");
+    const reviewOrderParam = sortingOrder == "true" ? -1 : 1; // Use string comparison for correct boolean check
 
+    // console.log(reviewOrderParam);
     // If businessId is provided, calculate average rating and total number of reviews
     if (businessId && aggregate) {
       return await aggregateBusinessReviews(db, businessId);
@@ -22,6 +25,9 @@ export async function GET(request) {
       const query = {};
 
       searchParams.forEach((value, key) => {
+        if (key === "sortingOrder") {
+          return;
+        }
         if (key.includes("_id")) {
           query[key] = new ObjectId(value);
         } else if (key === "rating" && starRating) {
@@ -31,7 +37,8 @@ export async function GET(request) {
         }
       });
 
-      const reviews = await db.collection("reviews").find(query).sort({ createdAt: -1 }).toArray();
+      // -1 is descending, 1 is ascending
+      const reviews = await db.collection("reviews").find(query).sort({ createdAt: reviewOrderParam }).toArray();
 
       return new Response(JSON.stringify({ status: 200, data: reviews }), {
         status: 200,
