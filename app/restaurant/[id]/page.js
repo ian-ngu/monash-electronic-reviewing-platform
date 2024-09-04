@@ -7,7 +7,7 @@ import ProgressBarClient from "@/app/components/ProgressBar";
 import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
-import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByDate, fetchReviewsByStars } from "@/app/api/lib/data";
+import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByFilter, fetchReviewsByStars } from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
 import DropDown from "@/app/components/DropDown";
 
@@ -94,14 +94,12 @@ export default function Restaurant({ params }) {
     }
   }, [params.id]);
 
-  // refetching the reviews by date
+  // refetching the reviews by filter
   useEffect(() => {
     try {
-      fetchReviewsByDate(params.id, reviewOrder, starRating).then(result => {
+      fetchReviewsByFilter(params.id, reviewOrder, starRating).then(result => {
         setReviews(result);
       })
-
-
     } catch (error) {
       console.log(error);
     }
@@ -109,15 +107,15 @@ export default function Restaurant({ params }) {
 
 
   // sorting by star rating
-  useEffect(() => {
-    try {
-      fetchReviewsByStars(params.id, starRating).then((result) => {
-        setReviews(result);
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  }, [starRating]);
+  // useEffect(() => {
+  //   try {
+  //     fetchReviewsByStars(params.id, starRating).then((result) => {
+  //       setReviews(result);
+  //     });
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // }, [starRating]);
 
 
   if (isLoading)
@@ -269,10 +267,6 @@ export default function Restaurant({ params }) {
                 ]}
                 onRatingChange={handleRatingViewChange}
               />
-
-              {/* <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
-                All ratings ↓
-              </button> */}
             </div>
             <div className="mt-6 space-y-4">
               {reviews.map((review, index) => (
