@@ -107,9 +107,6 @@ export default function restaurant({ params }) {
         merchantName={merchantData.name}
         businessId={params.id}
       />
-      <Reply
-        reviewOpen={reviewOpen}
-        handleClose={handleClose}></Reply>
       <div className="md:ml-16 md:mr-16">
         <div className="ml-2 p-6">
           <div className="text-xl font-light text-black">
