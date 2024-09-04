@@ -92,22 +92,6 @@ export default function Restaurant({ params }) {
     } catch (error) {
       console.log(error);
     }
-    // const fetchAndSortReviews = async () => {
-    //   try {
-    //     // Fetch reviews
-    //     const result = await fetchReviewsByBusinessId(params.id);
-    //     //Sort reviews based on the reviewOrder
-    //     const sortedReviews = result.slice().sort((a, b) => {
-    //       return reviewOrder === false
-    //         ? new Date(a.createdAt) - new Date(b.createdAt)
-    //         : new Date(b.createdAt) - new Date(a.createdAt);
-    //     });
-    //     setReviews(sortedReviews);
-    //   } catch (error) {
-    //     console.log("Error fetching and sorting reviews:", error);
-    //   }
-    // };
-    // fetchAndSortReviews();
   }, [params.id]);
 
   // refetching the reviews by date
@@ -123,6 +107,7 @@ export default function Restaurant({ params }) {
   }, [reviewOrder]);
 
 
+  // sorting by star rating
   useEffect(() => {
     try {
       if (starRating == 6) {
@@ -138,17 +123,6 @@ export default function Restaurant({ params }) {
       console.log(error);
     }
   }, [starRating]);
-
-
-  // useEffect(() => {
-  //   try {
-  //     fetchReviewsByDate(params.id, reviewOrder).then(result => {
-  //       setReviews(result);
-  //     })
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // }, [reviewOrder]);
 
 
   if (isLoading)

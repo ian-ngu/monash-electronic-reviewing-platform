@@ -15,7 +15,7 @@ export async function GET(request) {
     const starRating = searchParams.get("rating");
 
     const sortingOrder = searchParams.get("sortingOrder");
-    const reviewOrderParam = sortingOrder == "true" ? -1 : 1; // Use string comparison for correct boolean check
+    const reviewOrderParam = sortingOrder == "false" ? 1 : -1; // Use string comparison for correct boolean check
 
     // console.log(reviewOrderParam);
     // If businessId is provided, calculate average rating and total number of reviews
