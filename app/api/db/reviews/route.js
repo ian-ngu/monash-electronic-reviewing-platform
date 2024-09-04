@@ -13,6 +13,7 @@ export async function GET(request) {
     const businessId = searchParams.get("business_id");
     const aggregate = searchParams.get("aggregate") === "true";
 
+
     // If businessId is provided, calculate average rating and total number of reviews
     if (businessId && aggregate) {
       return await aggregateBusinessReviews(db, businessId);
@@ -25,7 +26,7 @@ export async function GET(request) {
           : (query[key] = value);
       });
 
-      const reviews = await db.collection("reviews").find(query).toArray();
+      const reviews = await db.collection("reviews").find(query).sort({ createdAt: -1 }).toArray();
 
       return new Response(JSON.stringify({ status: 200, data: reviews }), {
         status: 200,

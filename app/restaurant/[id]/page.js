@@ -8,19 +8,13 @@ import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import Reply from "@/app/components/Reply";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
-import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId } from "@/app/api/lib/data";
+import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByDate } from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
+import DropDown from "@/app/components/DropDown";
 
 export default function Restaurant({ params }) {
   const [reviewOpen, setOpen] = React.useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
+  const [reviewOrder, setReviewOrder] = useState("desc");
   const [isLoading, setLoading] = useState(true);
 
   // business data
@@ -35,6 +29,15 @@ export default function Restaurant({ params }) {
     fiveStars: 0,
   });
   const [reviews, setReviews] = useState([]);
+
+  const HandleReviewOrderChange = () => {
+    const newOrder = reviewOrder === "desc" ? "asc" : "desc";
+    setReviewOrder(newOrder);
+  }
+
+  const handleClickOpen = () => setOpen(true);
+
+  const handleClose = () => setOpen(false);
 
   useEffect(() => {
     axios
@@ -69,15 +72,27 @@ export default function Restaurant({ params }) {
     }
   }, [params.id]);
 
+
   useEffect(() => {
-    try {
-      fetchReviewsByBusinessId(params.id).then(result => {
-        setReviews(result);
-      })
-    } catch (error) {
-      console.log(error);
-    }
-  }, [params.id]);
+    const fetchAndSortReviews = async () => {
+      try {
+        // Fetch reviews
+        const result = await fetchReviewsByBusinessId(params.id);
+        // Sort reviews based on the reviewOrder
+        const sortedReviews = result.slice().sort((a, b) => {
+          return reviewOrder === "asc"
+            ? new Date(a.createdAt) - new Date(b.createdAt)
+            : new Date(b.createdAt) - new Date(a.createdAt);
+        });
+        setReviews(sortedReviews);
+      } catch (error) {
+        console.log("Error fetching and sorting reviews:", error);
+      }
+    };
+
+    fetchAndSortReviews();
+  }, [params.id, reviewOrder]); // Run on change of params.id or reviewOrder
+
 
   if (isLoading)
     return (
@@ -86,6 +101,7 @@ export default function Restaurant({ params }) {
       </div>
     );
   return (
+
     <div className="min-h-screen bg-white">
       <Review
         reviewOpen={reviewOpen}
@@ -212,7 +228,10 @@ export default function Restaurant({ params }) {
           </div>
           <div className="ml-16 mt-16 flex-1">
             <div className="flex-row">
-              <DropDown selectOptions={["Newest", "Oldest", "Most Popular", "Least Popular"]}></DropDown>
+              <button className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg" onClick={HandleReviewOrderChange}>
+                {reviewOrder === "desc" ? "Newest ↓" : "Oldest ↓"}
+              </button>
+              {/* <DropDown selectOptions={["Newest", "Oldest", "Most Popular", "Least Popular"]}></DropDown> */}
               <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
                 All ratings ↓
               </button>

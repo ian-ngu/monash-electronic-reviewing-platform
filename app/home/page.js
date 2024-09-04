@@ -38,6 +38,7 @@ export default function Home() {
     }
   }, [businessData]);
 
+
   // Compute ratings for each business
   const businessDataWithRatings = businessData.map(merchant => {
     const rating = getBusinessRating(reviewData, merchant._id);
