@@ -97,28 +97,23 @@ export default function Restaurant({ params }) {
   // refetching the reviews by date
   useEffect(() => {
     try {
-      fetchReviewsByDate(params.id, reviewOrder).then(result => {
+      fetchReviewsByDate(params.id, reviewOrder, starRating).then(result => {
         setReviews(result);
       })
+
 
     } catch (error) {
       console.log(error);
     }
-  }, [reviewOrder]);
+  }, [reviewOrder, starRating]);
 
 
   // sorting by star rating
   useEffect(() => {
     try {
-      if (starRating == 6) {
-        fetchReviewsByBusinessId(params.id).then(result => {
-          setReviews(result);
-        })
-      } else {
-        fetchReviewsByStars(params.id, starRating).then((result) => {
-          setReviews(result);
-        });
-      }
+      fetchReviewsByStars(params.id, starRating).then((result) => {
+        setReviews(result);
+      });
     } catch (error) {
       console.log(error);
     }

@@ -28,6 +28,9 @@ export async function GET(request) {
         if (key === "sortingOrder") {
           return;
         }
+        if (key === "rating" && starRating == 6) {
+          return;
+        }
         if (key.includes("_id")) {
           query[key] = new ObjectId(value);
         } else if (key === "rating" && starRating) {
