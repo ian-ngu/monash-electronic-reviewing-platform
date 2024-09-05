@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Box, IconButton } from '@mui/material';
-import { UploadButton } from "./uploadthing";
+import { UploadButton } from "../utils/uploadthing";
 import CloseIcon from '@mui/icons-material/Close';
 
 const ImageUpload = ({ onUploading, onUploadComplete }) => {

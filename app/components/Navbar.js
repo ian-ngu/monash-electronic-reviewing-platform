@@ -39,25 +39,25 @@ export default function Navbar() {
         {/* Navigation links */}
         <div className="hidden items-center gap-8 whitespace-nowrap px-4 md:flex">
           <Link
-            href="/clayton"
+            href="/campus/Clayton"
             className="text-black hover:border-b-2 dark:text-white"
           >
             Clayton
           </Link>
           <Link
-            href="/caulfield"
+            href="/campus/Caulfield"
             className="text-black hover:border-b-2 dark:text-white"
           >
             Caulfield
           </Link>
           <Link
-            href="/peninsula"
+            href="/campus/Peninsula"
             className="text-black hover:border-b-2 dark:text-white"
           >
             Peninsula
           </Link>
           <Link
-            href="/parkville"
+            href="/campus/Parkville"
             className="text-black hover:border-b-2 dark:text-white"
           >
             Parkville
@@ -148,16 +148,16 @@ export default function Navbar() {
               Home
             </Link>
             <hr className="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
-            <Link href="/clayton" onClick={() => setMenuOpen(false)}>
+            <Link href="/campus/Clayton" onClick={() => setMenuOpen(false)}>
               Clayton
             </Link>
-            <Link href="/caulfield" onClick={() => setMenuOpen(false)}>
+            <Link href="/campus/Caulfield" onClick={() => setMenuOpen(false)}>
               Caulfield
             </Link>
-            <Link href="/peninsula" onClick={() => setMenuOpen(false)}>
+            <Link href="/campus/Peninsula" onClick={() => setMenuOpen(false)}>
               Peninsulsa
             </Link>
-            <Link href="/parkville" onClick={() => setMenuOpen(false)}>
+            <Link href="/campus/Parkville" onClick={() => setMenuOpen(false)}>
               Parkville
             </Link>
             <hr className="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
