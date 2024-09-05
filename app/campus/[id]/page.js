@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import MerchantTile from "@/app/components/MerchantTile";
-import { useSession } from "next-auth/react";
 import Review from "@/app/components/Review";
 import {
   fetchBusinessesByCampus,
@@ -23,10 +22,9 @@ export default function Campus({ params }) {
   // Fetch businesses and reviews on initial render
   useEffect(() => {
     try {
-      fetchBusinessesByCampus(params.id).then((result) =>
-      (setBusinessData(result), setLoading(false))
+      fetchBusinessesByCampus(params.id).then(
+        (result) => (setBusinessData(result), setLoading(false)),
       );
-
     } catch (error) {
       setError(error);
     }
@@ -52,32 +50,36 @@ export default function Campus({ params }) {
             {params.id} Merchants
           </div>
         </div>
-        
+
         {isLoading ? (
-            <div className="flex h-screen flex-col items-center pt-12">
-                <LoadingSpinner />
-            </div>
-            ) : (<div className="flex flex-wrap">
+          <div className="flex h-screen flex-col items-center pt-12">
+            <LoadingSpinner />
+          </div>
+        ) : (
+          <div className="flex flex-wrap">
             <div className="flex flex-wrap gap-4">
-                {businessData.map((merchant, index) => {
+              {businessData.map((merchant, index) => {
                 const rating = getBusinessRating(reviewData, merchant._id);
-                const reviews = getNumberOfBusinessReviews(reviewData, merchant._id);
+                const reviews = getNumberOfBusinessReviews(
+                  reviewData,
+                  merchant._id,
+                );
                 console.log(reviews);
                 return (
-                    <div key={index} className="w-fit p-4">
+                  <div key={index} className="w-fit p-4">
                     <MerchantTile
-                        imageUrl={merchant.image_url}
-                        name={merchant.name}
-                        rating={rating}
-                        reviews={reviews}
-                        businessId={merchant._id}
+                      imageUrl={merchant.image_url}
+                      name={merchant.name}
+                      rating={rating}
+                      reviews={reviews}
+                      businessId={merchant._id}
                     />
-                    </div>
+                  </div>
                 );
-                })}
+              })}
             </div>
-            </div>
-            )}
+          </div>
+        )}
       </div>
     </div>
   );
