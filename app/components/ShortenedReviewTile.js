@@ -1,6 +1,6 @@
 import Rating from '@mui/material/Rating';
 
-export default function ShortReviewTile({ rating, comment, date }) {
+export default function ShortReviewTile({ rating, title, date }) {
   return (
     <div className="p-2">
       <div className="flex mb-1">
@@ -25,7 +25,7 @@ export default function ShortReviewTile({ rating, comment, date }) {
         </div>
       </div>
       <div className="text-lg text-gray-800">
-        {comment}
+        {title}
       </div>
     </div>
   );
