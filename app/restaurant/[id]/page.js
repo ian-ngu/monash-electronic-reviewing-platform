@@ -73,6 +73,7 @@ export default function Restaurant({ params }) {
       fetchReviewsByBusinessId(params.id).then(result => {
         setReviews(result);
       })
+      console.log(reviews);
     } catch (error) {
       console.log(error);
     }
@@ -218,13 +219,15 @@ export default function Restaurant({ params }) {
                 All ratings ↓
               </button>
             </div>
-            <div className="mt-6 space-y-4">
+            <div className="mt-6 space-y-4 p-4 rounded-3xl border border-[#A3A8B1]">
               {reviews.map((review, index) => (
                 <ReviewTile
                   key={index}
                   rating={review.review_rating}
+                  title={review.review_title}
                   comment={review.review_content}
                   date={formatDate(review.createdAt)}
+                  image={review.reviewImage}
                 />
               ))}
             </div>

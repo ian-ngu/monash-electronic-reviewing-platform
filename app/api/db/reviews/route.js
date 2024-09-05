@@ -52,21 +52,37 @@ export async function POST(request) {
       reviewContent,
       reviewRating,
       business_id,
+      reviewImage,
     } = jsonBody;
-    console.log(jsonBody);
     // Connect to the MongoDB database
     mongoose.connect(url);
     const review_title = reviewTitle;
     const review_content = reviewContent;
     const review_rating = reviewRating;
-    //create a new review
-    const review = await Review.create({
-      customer_id,
-      business_id,
-      review_title,
-      review_content,
-      review_rating,
-    });
+
+    let review;
+    if (reviewImage !== null) {
+      // Create a new review with an image
+      review = await Review.create({
+        customer_id,
+        business_id,
+        review_title,
+        review_content,
+        review_rating,
+        reviewImage,
+      });
+    } else {
+      // Create a new review without an image
+      review = await Review.create({
+        customer_id,
+        business_id,
+        review_title,
+        review_content,
+        review_rating,
+      });
+    }
+    console.log(review);
+
     // Return a successful response with the created review
     return new Response(JSON.stringify(review), {
       status: 201,
@@ -85,6 +101,7 @@ export async function POST(request) {
   }
 }
 
+// Aggregate business reviews
 async function aggregateBusinessReviews(db, businessId) {
   const objectId = new ObjectId(businessId);
   const aggregationPipeline = [
