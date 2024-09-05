@@ -28,7 +28,7 @@ export async function GET(request) {
         if (key === "sortingOrder") {
           return;
         }
-        if (key === "rating" && starRating == 6) {
+        if (key === "rating" && starRating == "6") {
           return;
         }
         if (key.includes("_id")) {

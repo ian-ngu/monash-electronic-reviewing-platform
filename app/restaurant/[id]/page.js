@@ -17,7 +17,7 @@ export default function Restaurant({ params }) {
   // review data
   const [reviewOpen, setOpen] = React.useState(false);
   const [reviewOrder, setReviewOrder] = useState(true); // true for descending order
-  const [starRating, setStarRating] = useState(6)
+  const [starRating, setStarRating] = useState("6");
   const [reviews, setReviews] = useState([]);
 
   // business data
@@ -257,15 +257,15 @@ export default function Restaurant({ params }) {
               </button>
               <DropDown
                 selectOptions={[
-                  { desc: "All ratings", itemValue: 6 },
-                  { desc: "5 Stars", itemValue: 5 },
-                  { desc: "4 Stars", itemValue: 4 },
-                  { desc: "3 Stars", itemValue: 3 },
-                  { desc: "2 Stars", itemValue: 2 },
-                  { desc: "1 Stars", itemValue: 1 },
-                  { desc: "0 Stars", itemValue: 0 }
+                  { desc: "All ratings", itemValue: "6" },
+                  { desc: "5 Stars", itemValue: "5" },
+                  { desc: "4 Stars", itemValue: "4" },
+                  { desc: "3 Stars", itemValue: "3" },
+                  { desc: "2 Stars", itemValue: "2" },
+                  { desc: "1 Stars", itemValue: "1" },
+                  { desc: "0 Stars", itemValue: "0" }
                 ]}
-                onRatingChange={handleRatingViewChange}
+                onItemChange={handleRatingViewChange}
               />
             </div>
             <div className="mt-6 space-y-4">

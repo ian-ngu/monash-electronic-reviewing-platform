@@ -2,18 +2,18 @@
 import { React, useState } from 'react';
 
 // drop down menum, pass in a list of strings of the options you want the user to choose from
-const DropDown = ({ selectOptions: selectMenuOptions, onRatingChange }) => {
+const DropDown = ({ selectOptions: selectMenuOptions, onItemChange }) => {
     const [menuItem, setMenuItem] = useState({
-        desc: "", itemValue: 6
+        desc: "", itemValue: "6"
     });
     const handleChange = (event) => {
         // Get the selected value (ratingValue) from the event
-        const selectedValue = parseInt(event.target.value);
+        const selectedValue = event.target.value;
         // Find the selected item based on the rating value
         const selectedItem = selectMenuOptions.find(item => item.itemValue === selectedValue);
         // Update state and pass rating value to the callback
         setMenuItem(selectedItem);
-        onRatingChange(selectedItem.itemValue);
+        onItemChange(selectedItem.itemValue);
     };
 
     return (
@@ -25,7 +25,7 @@ const DropDown = ({ selectOptions: selectMenuOptions, onRatingChange }) => {
         >
             {
                 selectMenuOptions.map((item, index) => (
-                    <option key={index} value={item.itemValue}>{item.desc}</option>
+                    <option className=" text-base font-light bg-white text-black hover:bg-gray-100 md:text-2xl " key={index} value={item.itemValue}>{item.desc}</option>
                 ))
             }
         </select>

@@ -7,8 +7,8 @@ export async function GET(request) {
 
     const { searchParams } = new URL(request.url);
 
-    if (searchParams.has("query")){
-    // Fetch businesses matching the query
+    if (searchParams.has("query")) {
+      // Fetch businesses matching the query
       const query = {};
 
       // Handle search by business name
@@ -27,7 +27,7 @@ export async function GET(request) {
 
       // Calculate the number of documents to skip
       const skip = (page - 1) * limit;
-      
+
       // Fetch the total number of businesses that match the query
       const totalBusinesses = await db.collection("businesses").countDocuments(query);
 
@@ -44,7 +44,8 @@ export async function GET(request) {
       return new Response(
         JSON.stringify({ status: 200, data: businesses, totalPages }),
         { status: 200, headers: { "Content-Type": "application/json" } }
-    )} else if(searchParams.has("id")) {
+      )
+    } else if (searchParams.has("id")) {
       // Fetch a single business by id
       const id = searchParams.get("id");
       const ObjectId = require("mongodb").ObjectId;
