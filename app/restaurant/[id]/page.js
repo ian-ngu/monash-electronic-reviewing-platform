@@ -85,6 +85,7 @@ export default function Restaurant({ params }) {
         <LoadingSpinner/>
       </div>
     );
+  
   return (
     <div className="min-h-screen bg-white">
       <Review
@@ -99,41 +100,57 @@ export default function Restaurant({ params }) {
             {merchantData.campus + " > " + merchantData.name}
           </div>
         </div>
-        <div className="mb-4 ml-8 flex flex-col md:flex-row justify-between">
-          <div className="text-5xl font-bold text-black">
-            {merchantData.name}
-          </div>
-          <button
-            className="mr-8 rounded-full border border-black px-4 py-2 text-2xl text-black shadow-md transition-shadow hover:shadow-lg"
-            onClick={handleClickOpen}
-          >
-            ✎ Write a review
-          </button>
-        </div>
-        <div className="mb-4 ml-8 flex">
-          <Rating
-            size="large"
-            className="mr-3"
-            name="read-only"
-            value={rating}
-            precision={0.01}
-            readOnly
-            sx={{
-              "& .MuiRating-iconEmpty": {
-                color: "gray", // Inline style for empty stars
-              },
-              "& .MuiRating-iconFilled": {
-                color: "black", // Inline style for filled stars
-              },
-            }}
+        {/* Top section - business details*/}
+        <div className="flex flex-col md:flex-row items-start md:items-center md:space-x-8 h-auto p-4">
+        {/* Business Image */}
+        <div className="w-60">
+          <img
+            src={merchantData.image_url}
+            alt={merchantData.name}
+            className="w-full h-full object-contain rounded-lg shadow-md"
           />
-          <div className="text-xl text-black">{numReview}&nbsp;Reviews</div>
         </div>
-        <div className="ml-8">
-          <div className="text-xl font-light text-black">
+
+        {/* Business Details */}
+        <div className="flex-1 mt-4 md:mt-0">
+          {/* Business Name and Write a Review Button */}
+          <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between">
+            <h1 className="text-4xl font-bold text-black">
+              {merchantData.name}
+            </h1>
+            <button
+              className="mt-4 md:mt-0 rounded-full border border-black px-4 py-2 text-xl text-black shadow-md transition-shadow hover:shadow-lg"
+              onClick={handleClickOpen}
+            >
+              ✎ Write a review
+            </button>
+          </div>
+
+          {/* Rating and Number of Reviews */}
+          <div className="mb-4 flex items-center space-x-4">
+            <Rating
+              size="large"
+              name="read-only"
+              value={rating}
+              precision={0.01}
+              readOnly
+              sx={{
+                "& .MuiRating-iconEmpty": { color: "gray" },
+                "& .MuiRating-iconFilled": { color: "black" },
+              }}
+            />
+            <div className="text-xl text-black">
+              {numReview} &nbsp;{numReview === 1 ? "Review" : "Reviews"}
+            </div>
+          </div>
+
+          {/* Address */}
+          <div className="text-xl text-gray-700">
             ⚲ &nbsp;{merchantData.address}
           </div>
         </div>
+      </div>
+        {/* Review section */}
         <div className="flex flex-col md:flex-row">
           <div className="ml-8 mt-14">
             {/* review breakdown */}
@@ -210,7 +227,7 @@ export default function Restaurant({ params }) {
             {/* drop down with comments */}
             <div className="flex-2"></div>
           </div>
-          <div className="ml-16 mt-16 flex-1">
+          <div className="p-4 md:ml-16 mt-16 flex-1">
             <div className="flex-row">
               <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
                 Most Recent ↓
@@ -219,7 +236,7 @@ export default function Restaurant({ params }) {
                 All ratings ↓
               </button>
             </div>
-            <div className="mt-6 space-y-4 p-4 rounded-3xl border border-[#A3A8B1]">
+            <div className="mt-6 space-y-4 p-6 rounded-3xl border border-[#A3A8B1]">
               {reviews.map((review, index) => (
                 <ReviewTile
                   key={index}

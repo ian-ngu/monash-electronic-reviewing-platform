@@ -1,45 +1,56 @@
 import Rating from '@mui/material/Rating';
+import ReviewReply from './ReviewReplyTile';
 
 export default function ReviewTile({ rating, title, comment, date, image }) {
+  const ownerReply = {
+    reply: "Thank you for your feedback! We're glad you enjoyed your experience.",
+    replyDate: "Sept 6, 2024",
+  };
+  
+
   return (
-    <div className="p-2">
-      <div className="flex mb-1">
+    <div className="p-4 bg-white shadow-lg rounded-lg border border-gray-200">
+      <div className="flex items-center mb-2">
+        {/* Rating */}
         <Rating 
-            size="large"
-            className="mr-3"
-            name="read-only"
-            precision={0.01}
-            readOnly
-            sx={{
-              "& .MuiRating-iconEmpty": {
-                color: "gray", // Inline style for empty stars
-              },
-              "& .MuiRating-iconFilled": {
-                color: "black", // Inline style for filled stars
-              },
-            }}
+          size="large"
+          name="read-only"
+          precision={0.01}
+          readOnly
+          sx={{
+            "& .MuiRating-iconEmpty": { color: "lightgray" },
+            "& .MuiRating-iconFilled": { color: "#fbbf24" }, // Yellow color for filled stars
+          }}
           value={rating}
         />
       </div>
-      {/* title */}
-      <h2 className="text-xl font-semibold text-gray-800 mb-2">{title}</h2>
-      {/* comment */}
-      <div className="text-lg text-gray-800 mb-2">{comment}</div>
-      {/* image */}
+      {/* Title */}
+      <h2 className="text-2xl font-bold text-gray-800 mb-2 leading-tight">{title}</h2>
+      {/* Comment */}
+      <div className="text-base text-gray-700 mb-2 leading-relaxed">{comment}</div>
+      {/* Image */}
       {image && (
-        <div className="mb-2">
+        <div className="mb-4">
           <img
             src={image}
             alt="Review"
-            className="max-w-full h-32 rounded-md"
+            className="max-w-full h-32 rounded-lg object-cover shadow-md"
           />
         </div>
       )}
-      {/* date */}
-      <div className="text-sm text-gray-500">
-        {date}
+      {/* Date */}
+      <div className="text-xs text-gray-500 mb-4">
+        <span className="font-semibold">Reviewed on:</span> {date}
       </div>
-      <hr className='mt-2'/>
+      <hr className="border-t border-gray-300 mb-4" />
+
+      {/* Display owner reply if available */}
+      {ownerReply && (
+        <ReviewReply
+          reply={ownerReply.reply}
+          replyDate={ownerReply.replyDate}
+        />
+      )}
     </div>
   );
 }

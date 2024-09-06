@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import {
   TextField,
@@ -19,7 +19,15 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewContent, setReviewContent] = useState("");
   const [reviewImage, setReviewImage] = useState(null);
-  const [isSubmitDisabled, setSubmitDisabled] = useState(false);
+  const [isSubmitDisabled, setSubmitDisabled] = useState(true);
+
+  useEffect(() => {
+    if (reviewRating > 0 && reviewTitle.length > 0 && reviewContent.length > 0) {
+      setSubmitDisabled(false);
+    } else {
+      setSubmitDisabled(true);
+    }
+  }, [reviewRating, reviewTitle, reviewContent]);
 
   const { data: session } = useSession();
 
@@ -72,14 +80,14 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
       maxWidth="md"
       sx={{
         "& .MuiDialog-paper": {
-          height: "700px",
+          height: "auto",
           maxHeight: "vh",
           border: "1px solid black",
           borderRadius: "20px",
         },
       }}
     >
-      <div className="overflow-auto bg-white p-10 text-black">
+      <div className="overflow-auto bg-white h-auto p-6 md:p-10 text-black">
         <div className="mb-3" style={{ display: "flex", alignItems: "center" }}>
           <h2 className="items-center text-3xl font-bold">
             How was {merchantName}?
@@ -153,7 +161,6 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
             onUploadComplete={handleUploadComplete}
           />
         </div>
-        {/* potentially add the pictures uploaded here */}
         <div></div>
         <div style={{ textAlign: "right" }}>
           <button
