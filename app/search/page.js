@@ -77,16 +77,15 @@ export default function Search() {
           </div>
           {/* Buttons */}
           <div className="flex">
-
             <MultiSelectDropDown selectOptions={[
-              { desc: "All ratings", itemValue: "6" },
+              // { desc: "All ratings", itemValue: "6" },
               { desc: "5 Stars ★", itemValue: "5" },
               { desc: "4 Stars ★", itemValue: "4" },
               { desc: "3 Stars ★", itemValue: "3" },
               { desc: "2 Stars ★", itemValue: "2" },
               { desc: "1 Star ★", itemValue: "1" },
               { desc: "0 Star ★", itemValue: "0" }
-            ]} onItemChange={handleStarRatingChange}></MultiSelectDropDown>
+            ]}></MultiSelectDropDown>
             {/* <button className="mr-1 md:mr-4 rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl">
               Above 3 ★ ↓
             </button> */}

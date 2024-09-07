@@ -1,55 +1,67 @@
-"use client";
 import React, { useState } from 'react';
+import { Inter } from "next/font/google";
 import OutlinedInput from '@mui/material/OutlinedInput';
+import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
+import FormControl from '@mui/material/FormControl';
 import ListItemText from '@mui/material/ListItemText';
 import Select from '@mui/material/Select';
 import Checkbox from '@mui/material/Checkbox';
 
-const formatOptions = (options) => options.map(option => ({
-    value: option.itemValue,
-    label: option.desc
-}));
+const inter = Inter({ subsets: ["latin"] });
 
-const MultiSelectDropDown = ({ selectOptions: selectMenuOptions, onItemChange }) => {
-    // Initialize with an empty array or predefined values if needed
-    const [selectedItems, setSelectedItems] = useState([selectMenuOptions[0].desc]);
+const CustomCaretIcon = () => (
+    <div className="custom-caret mr-4"></div>
+);
+
+const MultiSelectDropDown = ({ selectOptions }) => {
+    // Correctly initialize state to handle multiple values
+    const [menuItem, setMenuItem] = useState([]);
 
     const handleChange = (event) => {
-        const selectedValues = event.target.value; // Get selected values as an array
-        setSelectedItems(selectedValues); // Update state
-        onItemChange(selectedValues); // Call the callback with new selected values
+        const {
+            target: { value },
+        } = event;
+        // Update the state with selected values
+        setMenuItem(
+            typeof value === 'string' ? value.split(',') : value
+        );
     };
 
     return (
-        <Select
-            className="mr-8 rounded-full px-4 py-2 md:text-2xl max-h-14 font-sans text-base md:text-2xl"
-            multiple
-            sx={{ '.MuiOutlinedInput-notchedOutline': { border: '1px solid black' } }}
-            value={selectedItems}
-            onChange={handleChange}
-            renderValue={(selected) => selected.join(', ')}
+        <FormControl sx={{ width: 300 }} size="small" >
+            <InputLabel className={`${inter.className} font-light text-2xl`}>Filter</InputLabel>
+            <Select
+                multiple
+                value={menuItem}
+                IconComponent={CustomCaretIcon}
+                onChange={handleChange}
+                label="Filter "
+                input={<OutlinedInput label="Filter" sx={{
+                    '& .MuiOutlinedInput-notchedOutline': {
+                        borderColor: 'black', // Set the default border color to black
+                    },
+                    '&:hover .MuiOutlinedInput-notchedOutline': {
+                        borderColor: 'black', // Keep border black on hover
+                    },
+                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                        borderColor: 'black', // Keep border black when focused
+                    },
 
-        >
-            {selectMenuOptions.map((item) => (
-                <MenuItem
-                    key={item.itemValue}
-                    value={item.itemValue}
-                    className="text-base font-light bg-white text-black hover:bg-gray-100 md:text-2xl"
-                // style={{ borderBottom: '1px solid #e5e7eb' }} // Border for menu items
-                >
-                    <Checkbox checked={selectedItems.indexOf(item.itemValue) > -1} />
-                    <ListItemText primary={item.desc} />
-                </MenuItem>
-            ))}
-        </Select>
-
+                }}
+                />}
+                renderValue={(selected) => selected.join(', ')}
+                className={`${inter.className} rounded-full mr-1 md:mr-4 shadow-md transition-shadow hover:shadow-lg text-2xl font-light`}
+            >
+                {selectOptions.map((item) => (
+                    <MenuItem key={item.itemValue} value={item.desc} >
+                        <Checkbox checked={menuItem.includes(item.desc)} />
+                        <ListItemText primary={item.desc} />
+                    </MenuItem>
+                ))}
+            </Select>
+        </FormControl>
     );
 };
 
 export default MultiSelectDropDown;
-
-// className="text-black shadow-md transition-shadow hover:shadow-lg "
-
-
-
