@@ -1,12 +1,22 @@
 import Rating from '@mui/material/Rating';
 import ReviewReply from './ReviewReplyTile';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 
-export default function ReviewTile({ rating, title, comment, date, image }) {
-  const ownerReply = {
-    reply: "Thank you for your feedback! We're glad you enjoyed your experience.",
-    replyDate: "Sept 6, 2024",
-  };
+export default function ReviewTile({ rating, title, comment, date, image, reviewId }) {
   
+  const [ownerReply, setOwnerReply] = useState(null);
+
+  useEffect(() => {
+    axios
+      .get(`/api/db/replies/?reviewId=${reviewId}`)
+      .then((response) => {
+        setOwnerReply(response.data.data);
+      })
+      .catch((error) => {
+    
+      });
+  }, []);
 
   return (
     <div className="p-4 bg-white shadow-lg rounded-lg border border-gray-200">
@@ -47,8 +57,8 @@ export default function ReviewTile({ rating, title, comment, date, image }) {
       {/* Display owner reply if available */}
       {ownerReply && (
         <ReviewReply
-          reply={ownerReply.reply}
-          replyDate={ownerReply.replyDate}
+          reply={ownerReply.replyContent}
+          replyDate={ownerReply.createdAt}
         />
       )}
     </div>

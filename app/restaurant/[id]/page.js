@@ -227,7 +227,7 @@ export default function Restaurant({ params }) {
             {/* drop down with comments */}
             <div className="flex-2"></div>
           </div>
-          <div className="p-4 md:ml-16 mt-16 flex-1">
+          <div className="p-4 md:ml-16 mt-16 mb-10 flex-1">
             <div className="flex-row">
               <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
                 Most Recent ↓
@@ -236,7 +236,10 @@ export default function Restaurant({ params }) {
                 All ratings ↓
               </button>
             </div>
-            <div className="mt-6 space-y-4 p-6 rounded-3xl border border-[#A3A8B1]">
+
+            <div 
+              className="mt-6 space-y-4 p-6 rounded-3xl border border-[#A3A8B1] max-h-[80vh] overflow-y-auto"
+            >
               {reviews.map((review, index) => (
                 <ReviewTile
                   key={index}
@@ -245,6 +248,7 @@ export default function Restaurant({ params }) {
                   comment={review.review_content}
                   date={formatDate(review.createdAt)}
                   image={review.reviewImage}
+                  reviewId={review._id}
                 />
               ))}
             </div>
