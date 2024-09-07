@@ -28,7 +28,6 @@ export default function Search() {
   const handleStarRatingChange = (newValues) => {
 
     setNumberOfStars(newValues);
-    console.log(numberOfStars);
   }
 
 
@@ -79,7 +78,6 @@ export default function Search() {
       if (numberOfStars.length === 0) {
         setBusinesses(allBusinesses);
       } else {
-
         for (const business of allBusinesses) {
           try {
             const businessData = await fetchAggregatedBusinessReviews(business._id);
@@ -97,8 +95,6 @@ export default function Search() {
 
 
     fetchAndFilterBusinesses();
-    console.log(allBusinesses);
-    console.log(numberOfStars)
   }, [numberOfStars]);
 
 
