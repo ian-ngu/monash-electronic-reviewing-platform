@@ -14,48 +14,50 @@ const CustomCaretIcon = () => (
     <div className="custom-caret mr-4"></div>
 );
 
-const MultiSelectDropDown = ({ selectOptions }) => {
-    // Correctly initialize state to handle multiple values
+const MultiSelectDropDown = ({ selectOptions, onItemChange }) => {
     const [menuItem, setMenuItem] = useState([]);
 
     const handleChange = (event) => {
-        const {
-            target: { value },
-        } = event;
-        // Update the state with selected values
-        setMenuItem(
-            typeof value === 'string' ? value.split(',') : value
-        );
+        const { target: { value } } = event;
+        const newValues = typeof value === 'string' ? value.split(',') : value;
+        setMenuItem(newValues);
+        onItemChange(newValues);
+    };
+
+    // Map item.values to item.desc for selected values
+    const getSelectedDesc = (selectedValues) => {
+        return selectOptions
+            .filter(option => selectedValues.includes(option.itemValue))
+            .map(option => option.desc)
+            .join(', ');
     };
 
     return (
-        <FormControl sx={{ width: 300 }} size="small" >
+        <FormControl sx={{ width: 300 }} size="small">
             <InputLabel className={`${inter.className} font-light text-2xl`}>Filter</InputLabel>
             <Select
                 multiple
                 value={menuItem}
                 IconComponent={CustomCaretIcon}
                 onChange={handleChange}
-                label="Filter "
+                label="Filter"
                 input={<OutlinedInput label="Filter" sx={{
                     '& .MuiOutlinedInput-notchedOutline': {
-                        borderColor: 'black', // Set the default border color to black
+                        borderColor: 'black',
                     },
                     '&:hover .MuiOutlinedInput-notchedOutline': {
-                        borderColor: 'black', // Keep border black on hover
+                        borderColor: 'black',
                     },
                     '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                        borderColor: 'black', // Keep border black when focused
+                        borderColor: 'black',
                     },
-
-                }}
-                />}
-                renderValue={(selected) => selected.join(', ')}
+                }} />}
+                renderValue={(selected) => getSelectedDesc(selected)}
                 className={`${inter.className} rounded-full mr-1 md:mr-4 shadow-md transition-shadow hover:shadow-lg text-2xl font-light`}
             >
                 {selectOptions.map((item) => (
-                    <MenuItem key={item.itemValue} value={item.desc} >
-                        <Checkbox checked={menuItem.includes(item.desc)} />
+                    <MenuItem key={item.itemValue} value={item.itemValue}>
+                        <Checkbox checked={menuItem.includes(item.itemValue)} />
                         <ListItemText primary={item.desc} />
                     </MenuItem>
                 ))}

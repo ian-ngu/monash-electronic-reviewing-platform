@@ -1,4 +1,5 @@
 import clientPromise from "@/app/api/lib/mongodb";
+import { fetchAggregatedBusinessReviews } from "../../lib/data";
 
 export async function GET(request) {
   try {
@@ -16,7 +17,7 @@ export async function GET(request) {
 
       // Handle additional query parameters if needed
       searchParams.forEach((value, key) => {
-        if (key !== 'query' && key !== 'limit' && key !== 'page') {
+        if (key !== 'query' && key !== 'limit' && key !== 'page' && key !== 'stars') {
           query[key] = value;
         }
       });
@@ -45,6 +46,7 @@ export async function GET(request) {
         JSON.stringify({ status: 200, data: businesses, totalPages }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       )
+
     } else if (searchParams.has("id")) {
       // Fetch a single business by id
       const id = searchParams.get("id");
