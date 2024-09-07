@@ -5,7 +5,7 @@ import monash_logo from "@/assets/monash_logo.png";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { useState } from "react";
 import SearchBar from "./SearchBar";
-import { useSession, signOut } from "next-auth/react";
+import { useSession, signOut, getSession } from "next-auth/react";
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
 export default function Navbar() {
@@ -191,4 +191,22 @@ export default function Navbar() {
       </nav>
     </div>
   );
+}
+
+
+/*
+  This function get the session data from the server side and pass it to the client side as props
+  used to fix bug when user data is not loaded sometime causing user profile image not to show
+*/
+export async function getServerSideProps(ctx) {
+  const session = await getSession(ctx)
+  if (!session) {
+    return {
+      props: {}
+    }
+  }
+  const { user } = session;
+  return {
+    props: { user },
+  }
 }
