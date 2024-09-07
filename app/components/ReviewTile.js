@@ -1,5 +1,6 @@
 import Rating from '@mui/material/Rating';
 import ReviewReply from './ReviewReplyTile';
+import ReviewImage from './ReviewImage';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -41,11 +42,7 @@ export default function ReviewTile({ rating, title, comment, date, image, review
       {/* Image */}
       {image && (
         <div className="mb-4">
-          <img
-            src={image}
-            alt="Review"
-            className="max-w-full h-32 rounded-lg object-cover shadow-md"
-          />
+          <ReviewImage src={image} alt="Review Image" />
         </div>
       )}
       {/* Date */}
