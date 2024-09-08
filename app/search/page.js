@@ -81,7 +81,7 @@ export default function Search() {
         for (const business of allBusinesses) {
           try {
             const businessData = await fetchAggregatedBusinessReviews(business._id);
-            if (numberOfStars.includes(businessData.averageRating.toString())) {
+            if (numberOfStars.includes(Math.floor(businessData.averageRating).toString())) {
               filteredBusinesses.push(business);
             }
           } catch (error) {
