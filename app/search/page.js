@@ -92,11 +92,22 @@ export default function Search() {
         setBusinesses(filteredBusinesses);
       }
     };
-
-
     fetchAndFilterBusinesses();
   }, [numberOfStars]);
 
+  // useEffect(() => {
+  //   console.log(numberOfStars);
+  //   axios
+  //     .get(`/api/db/businesses/?query=${query}&limit=${limit}&page=${currentPage}&campus=${campus}&stars=${numberOfStars}`)
+  //     .then((response) => {
+  //       setBusinesses(response.data.data);
+  //       setTotalPages(response.data.totalPages);
+  //       setIsLoading(false);
+  //     })
+  //     .catch((error) => {
+  //       console.log(error);
+  //     });
+  // }, [numberOfStars]);
 
   return (
     <div>

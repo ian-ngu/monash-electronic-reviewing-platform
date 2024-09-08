@@ -22,6 +22,8 @@ export async function GET(request) {
         }
       });
 
+      console.log(query);
+
       // Get the limit and page from the searchParams
       const limit = parseInt(searchParams.get('limit')) || 5; // Default limit is 10
       const page = parseInt(searchParams.get('page')) || 1; // Default page is 1
@@ -41,6 +43,28 @@ export async function GET(request) {
         .skip(skip)
         .limit(limit)
         .toArray();
+
+      // if (searchParams.has("stars")) {
+      //   const filteredBusinesses = [];
+      //   const starRatings = searchParams.get("stars").split(',').map(Number);
+
+      //   for (const business of businesses) {
+      //     try {
+      //       const businessData = await fetchAggregatedBusinessReviews(business._id);
+      //       if (starRatings.includes(businessData.averageRating.toString())) {
+      //         filteredBusinesses.push(business);
+      //       }
+      //     } catch (error) {
+      //       console.error('Error fetching review data:', error);
+      //     }
+      //   }
+
+      //   return new Response(
+      //     JSON.stringify({ status: 200, data: filteredBusinesses, totalPages }),
+      //     { status: 200, headers: { "Content-Type": "application/json" } }
+      //   )
+
+      // }
 
       return new Response(
         JSON.stringify({ status: 200, data: businesses, totalPages }),
