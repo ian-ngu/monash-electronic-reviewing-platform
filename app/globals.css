@@ -33,9 +33,9 @@
 }
 
 .custom-caret {
-  width: 0.70rem;
+  width: 0.55rem;
   /* Adjust size as needed */
-  height: 0.5rem;
+  height: 0.55rem;
   border-width: 3px;
   /* Match the border width of Tailwind's caret */
   border-color: black;
