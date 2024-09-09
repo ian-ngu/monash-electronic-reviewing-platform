@@ -114,19 +114,19 @@ async function aggregateBusinessReviews(db, businessId) {
         averageRating: { $avg: "$review_rating" }, // Calculate average rating
         numReviews: { $sum: 1 }, // Count total number of reviews
         oneStar: {
-          $sum: { $cond: [{ $eq: ["$review_rating", 1] }, 1, 0] },
+          $sum: { $cond: [{ $eq: [{ $floor: "$review_rating" }, 1] }, 1, 0] },
         },
         twoStars: {
-          $sum: { $cond: [{ $eq: ["$review_rating", 2] }, 1, 0] },
+          $sum: { $cond: [{ $eq: [{ $floor: "$review_rating" }, 2] }, 1, 0] },
         },
         threeStars: {
-          $sum: { $cond: [{ $eq: ["$review_rating", 3] }, 1, 0] },
+          $sum: { $cond: [{ $eq: [{ $floor: "$review_rating" }, 3] }, 1, 0] },
         },
         fourStars: {
-          $sum: { $cond: [{ $eq: ["$review_rating", 4] }, 1, 0] },
+          $sum: { $cond: [{ $eq: [{ $floor: "$review_rating" }, 4] }, 1, 0] },
         },
         fiveStars: {
-          $sum: { $cond: [{ $eq: ["$review_rating", 5] }, 1, 0] },
+          $sum: { $cond: [{ $eq: [{ $floor: "$review_rating" }, 5] }, 1, 0] },
         },
       },
     },
