@@ -244,20 +244,24 @@ export default function Restaurant({ params }) {
               /> */}
             </div>
 
-            <div
-              className="mt-6 space-y-4 p-6 rounded-3xl border border-[#A3A8B1] max-h-[80vh] overflow-y-auto"
-            >
-              {reviews.map((review, index) => (
-                <ReviewTile
-                  key={index}
-                  rating={review.review_rating}
-                  title={review.review_title}
-                  comment={review.review_content}
-                  date={formatDate(review.createdAt)}
-                  image={review.reviewImage}
-                  reviewId={review._id}
-                />
-              ))}
+            <div className="mt-6 max-h-[80vh] space-y-4 overflow-y-auto rounded-3xl border border-[#A3A8B1] p-6">
+              {reviews.length === 0 ? (
+                <h1 className="text-2xl font-semibold text-gray-700">
+                  Be the first to post a review for this restaurant.
+                </h1>
+              ) : (
+                reviews.map((review, index) => (
+                  <ReviewTile
+                    key={index}
+                    rating={review.review_rating}
+                    title={review.review_title}
+                    comment={review.review_content}
+                    date={formatDate(review.createdAt)}
+                    image={review.reviewImage}
+                    reviewId={review._id}
+                  />
+                ))
+              )}
             </div>
           </div>
         </div>
