@@ -63,7 +63,7 @@ export default function Restaurant({ params }) {
   // fetching the aggretated review data
   useEffect(() => {
     try {
-      fetchAggregatedBusinessReviews(params.id).then(result => {
+      fetchAggregatedBusinessReviews(params.id).then((result) => {
         const {
           averageRating,
           numReviews,
@@ -75,8 +75,14 @@ export default function Restaurant({ params }) {
         } = result;
         setNumReview(numReviews);
         setRating(averageRating);
-        setReviewCounts({ oneStar, twoStars, threeStars, fourStars, fiveStars });
-      })
+        setReviewCounts({
+          oneStar,
+          twoStars,
+          threeStars,
+          fourStars,
+          fiveStars,
+        });
+      });
     } catch (error) {
       console.log(error);
     }
@@ -86,9 +92,9 @@ export default function Restaurant({ params }) {
   // fetching all the review data
   useEffect(() => {
     try {
-      fetchReviewsByBusinessId(params.id).then(result => {
+      fetchReviewsByBusinessId(params.id).then((result) => {
         setReviews(result);
-      })
+      });
       console.log(reviews);
     } catch (error) {
       console.log(error);
@@ -123,8 +129,8 @@ export default function Restaurant({ params }) {
         merchantName={merchantData.name}
         businessId={params.id}
       />
-      <div className="md:ml-16 md:mr-16">
-        <div className="ml-2 p-6">
+      <div className="md:mx-36">
+        <div className="p-4 py-4 md:p-0 md:py-6">
           <div className="text-xl font-light text-black">
             {merchantData.campus + " > " + merchantData.name}
           </div>
@@ -180,8 +186,8 @@ export default function Restaurant({ params }) {
           </div>
         </div>
         {/* Review section */}
-        <div className="flex flex-col md:flex-row">
-          <div className="ml-8 mt-14">
+        <div className="flex flex-col md:mt-16 md:flex-row md:gap-16">
+          <div className="p-4 md:p-0">
             {/* review breakdown */}
             <div className="flex-1">
               <div className="mb-3 text-4xl font-bold text-black">Reviews</div>
@@ -210,48 +216,8 @@ export default function Restaurant({ params }) {
                   {numReview}&nbsp;Reviews
                 </div>
               </div>
-              {/* 5 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">5 Stars</div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.fiveStars}
-                ></ProgressBarClient>
-              </div>
-              {/* 4 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">4 Stars</div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.fourStars}
-                ></ProgressBarClient>
-              </div>
-              {/* 3 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">3 Stars</div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.threeStars}
-                ></ProgressBarClient>
-              </div>
-              {/* 2 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">2 Stars</div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.twoStars}
-                ></ProgressBarClient>
-              </div>
-              {/* 1 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">
-                  1 Star&nbsp;&nbsp;&nbsp;
-                </div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.oneStar}
-                ></ProgressBarClient>
-              </div>
+              {/* Progress bar for all stars */}
+              <ProgressBarStar _total={numReview} _count={reviewCounts} />
             </div>
             {/* drop down with comments */}
             <div className="flex-2"></div>
