@@ -44,8 +44,8 @@ export default function Campus({ params }) {
   return (
     <div className="min-h-screen bg-white">
       <Review />
-      <div className="container mx-auto p-4">
-        <div className="ml-4 p-4">
+      <div className="flex flex-col items-center justify-center">
+        <div className="my-3">
           <div className="text-3xl font-bold text-black">
             {params.id} Merchants
           </div>
@@ -56,28 +56,26 @@ export default function Campus({ params }) {
             <LoadingSpinner />
           </div>
         ) : (
-          <div className="flex flex-wrap">
-            <div className="flex flex-wrap gap-4">
-              {businessData.map((merchant, index) => {
-                const rating = getBusinessRating(reviewData, merchant._id);
-                const reviews = getNumberOfBusinessReviews(
-                  reviewData,
-                  merchant._id,
-                );
-                console.log(reviews);
-                return (
-                  <div key={index} className="w-fit p-4">
-                    <MerchantTile
-                      imageUrl={merchant.image_url}
-                      name={merchant.name}
-                      rating={rating}
-                      reviews={reviews}
-                      businessId={merchant._id}
-                    />
-                  </div>
-                );
-              })}
-            </div>
+          <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-14">
+            {businessData.map((merchant, index) => {
+              const rating = getBusinessRating(reviewData, merchant._id);
+              const reviews = getNumberOfBusinessReviews(
+                reviewData,
+                merchant._id,
+              );
+              console.log(reviews);
+              return (
+                <div key={index} className="w-[179px] md:w-48">
+                  <MerchantTile
+                    imageUrl={merchant.image_url}
+                    name={merchant.name}
+                    rating={rating}
+                    reviews={reviews}
+                    businessId={merchant._id}
+                  />
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

@@ -16,17 +16,17 @@ const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
   };
 
   return (
-    <div className="w-48 rounded-3xl border border-black bg-white p-4 text-black transition-transform duration-200 hover:scale-105">
+    <div className="flex w-[179px] flex-col rounded-3xl border border-black bg-white p-4 text-black transition-transform duration-200 hover:scale-105 md:w-48">
       <div
         onClick={() => {
           window.location.href = "/restaurant/" + businessId;
         }}
       >
-        <div className="mb-2 h-40 w-40 rounded-lg bg-white flex items-center justify-center">
+        <div className="mb-2 flex h-40 items-center justify-center rounded-lg bg-white">
           <img
             src={imageUrl}
             alt={name}
-            className="max-w-full max-h-full rounded"
+            className="max-h-full max-w-full rounded"
           />
         </div>
         <h2 className="mb-1 items-center truncate text-lg font-bold">{name}</h2>
