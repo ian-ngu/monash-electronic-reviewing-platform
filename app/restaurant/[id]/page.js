@@ -7,9 +7,9 @@ import ProgressBarClient from "@/app/components/ProgressBar";
 import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
-import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByFilter, fetchReviewsByStars } from "@/app/api/lib/data";
+import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByFilter } from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
-import DropDown from "@/app/components/DropDown";
+import MultiSelectDropDown from "@/app/components/MultiSelectDropDown";
 
 export default function Restaurant({ params }) {
   const [isLoading, setLoading] = useState(true);
@@ -17,7 +17,7 @@ export default function Restaurant({ params }) {
   // review data
   const [reviewOpen, setOpen] = React.useState(false);
   const [reviewOrder, setReviewOrder] = useState(true); // true for descending order
-  const [starRating, setStarRating] = useState("6");
+  const [numberOfStars, setNumberOfStars] = useState([]);
   const [reviews, setReviews] = useState([]);
 
   // business data
@@ -33,14 +33,15 @@ export default function Restaurant({ params }) {
   });
 
 
+  const handleStarRatingChange = (newValues) => {
+
+    setNumberOfStars(newValues);
+  }
+
   const HandleReviewOrderChange = () => {
     const newOrder = reviewOrder === true ? false : true;
     setReviewOrder(newOrder);
   }
-
-  const handleRatingViewChange = (rating) => {
-    setStarRating(rating);
-  };
 
   const handleClickOpen = () => setOpen(true);
 
@@ -86,6 +87,7 @@ export default function Restaurant({ params }) {
   useEffect(() => {
     try {
       fetchReviewsByBusinessId(params.id).then(result => {
+        setAllReviews(result);
         setReviews(result);
       })
 
@@ -97,25 +99,13 @@ export default function Restaurant({ params }) {
   // refetching the reviews by filter
   useEffect(() => {
     try {
-      fetchReviewsByFilter(params.id, reviewOrder, starRating).then(result => {
+      fetchReviewsByFilter(params.id, reviewOrder, numberOfStars).then(result => {
         setReviews(result);
       })
     } catch (error) {
       console.log(error);
     }
-  }, [reviewOrder, starRating]);
-
-
-  // sorting by star rating
-  // useEffect(() => {
-  //   try {
-  //     fetchReviewsByStars(params.id, starRating).then((result) => {
-  //       setReviews(result);
-  //     });
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // }, [starRating]);
+  }, [reviewOrder, numberOfStars]);
 
 
   if (isLoading)
@@ -251,11 +241,14 @@ export default function Restaurant({ params }) {
             <div className="flex-2"></div>
           </div>
           <div className="ml-16 mt-16 flex-1">
-            <div className="flex-row">
-              <button className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg" onClick={HandleReviewOrderChange}>
-                {reviewOrder === true ? "Newest ↓" : "Oldest ↓"}
+            <div className="flex flex-row items-center space-x-4">
+              <button
+                className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg"
+                onClick={HandleReviewOrderChange}
+              >
+                {reviewOrder ? "Newest ↓" : "Oldest ↓"}
               </button>
-              <DropDown
+              <MultiSelectDropDown
                 selectOptions={[
                   { desc: "All ratings", itemValue: "6" },
                   { desc: "5 Stars", itemValue: "5" },
@@ -263,11 +256,12 @@ export default function Restaurant({ params }) {
                   { desc: "3 Stars", itemValue: "3" },
                   { desc: "2 Stars", itemValue: "2" },
                   { desc: "1 Stars", itemValue: "1" },
-                  { desc: "0 Stars", itemValue: "0" }
+                  { desc: "0 Stars", itemValue: "0" },
                 ]}
-                onItemChange={handleRatingViewChange}
+                onItemChange={handleStarRatingChange}
               />
             </div>
+
             <div className="mt-6 space-y-4">
               {reviews.map((review, index) => (
                 <ReviewTile

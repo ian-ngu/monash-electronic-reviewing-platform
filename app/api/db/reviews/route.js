@@ -28,13 +28,17 @@ export async function GET(request) {
         if (key === "sortingOrder") {
           return;
         }
-        if (key === "rating" && starRating == "6") {
+        if (key === "rating" && starRating == []) {
           return;
         }
         if (key.includes("_id")) {
           query[key] = new ObjectId(value);
         } else if (key === "rating" && starRating) {
-          query["review_rating"] = parseInt(starRating, 10); // Add rating filter
+          // Convert the starRating to an array of integers
+          const ratingArray = starRating.split(',').map(Number);
+          // Apply the filter using $expr to round down review_rating before matching
+          query["$expr"] = { $in: [{ $floor: "$review_rating" }, ratingArray] };
+
         } else {
           query[key] = value;
         }

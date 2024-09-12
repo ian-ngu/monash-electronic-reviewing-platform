@@ -4,7 +4,7 @@ import 'primereact/resources/themes/saga-blue/theme.css';  // Choose a theme
 import 'primereact/resources/primereact.min.css';         // Core PrimeReact CSS
 import 'primeicons/primeicons.css';                       // Icons CSS
 
-export default function TestDropDown({ selectOptions, onItemChange }) {
+export default function MultiSelectDropDown({ selectOptions, onItemChange }) {
     const [menuItems, setMenuItems] = useState();
 
     const handleChange = (event) => {
