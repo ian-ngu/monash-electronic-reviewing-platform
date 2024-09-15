@@ -22,7 +22,7 @@ export default function Search() {
   const [businesses, setBusinesses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [totalPages, setTotalPages] = useState(0);
-  const [campus, setCampus] = useState("Clayton");
+  const [campus, setCampus] = useState("");
   const [numberOfStars, setNumberOfStars] = useState([]); // set default to be all restaurants
 
   const handleStarRatingChange = (newValues) => {
@@ -38,6 +38,7 @@ export default function Search() {
   };
 
   const handleCampusChange = (campus) => {
+    setIsLoading(true);
     setCampus(campus);
   };
 
@@ -45,7 +46,7 @@ export default function Search() {
   // Fetch businesses based on the search query
   useEffect(() => {
     axios
-      .get(`/api/db/businesses/?query=${query}&limit=${limit}&page=${currentPage}`)
+      .get(`/api/db/businesses/?query=${query}&limit=${limit}&page=${currentPage}&campus=${campus}`)
       .then((response) => {
         setAllBusinesses(response.data.data);
         setBusinesses(response.data.data);
@@ -55,21 +56,21 @@ export default function Search() {
       .catch((error) => {
         console.log(error);
       });
-  }, [query, currentPage]);
+  }, [query, currentPage, campus]);
 
 
-  useEffect(() => {
-    axios
-      .get(`/api/db/businesses/?query=${query}&limit=${limit}&page=${currentPage}&campus=${campus}`)
-      .then((response) => {
-        setBusinesses(response.data.data);
-        setTotalPages(response.data.totalPages);
-        setIsLoading(false);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  }, [campus]);
+  // useEffect(() => {
+  //   axios
+  //     .get(`/api/db/businesses/?query=${query}&limit=${limit}&page=${currentPage}&campus=${campus}`)
+  //     .then((response) => {
+  //       setBusinesses(response.data.data);
+  //       setTotalPages(response.data.totalPages);
+  //       setIsLoading(false);
+  //     })
+  //     .catch((error) => {
+  //       console.log(error);
+  //     });
+  // }, [campus]);
 
   useEffect(() => {
     const fetchAndFilterBusinesses = async () => {
@@ -131,6 +132,7 @@ export default function Search() {
               { desc: "0 Star ★", itemValue: "0" }
             ]} onItemChange={handleStarRatingChange}></MultiSelectDropDown>
             <DropDown selectOptions={[
+              { desc: "All Campus", itemValue: "" },
               { desc: "Clayton", itemValue: "Clayton" },
               { desc: "Caulfield", itemValue: "Caulfield" },
               { desc: "Peninsula", itemValue: "Peninsula" },

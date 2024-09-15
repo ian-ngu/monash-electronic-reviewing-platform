@@ -262,9 +262,9 @@ export default function Restaurant({ params }) {
                 className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg"
                 onClick={HandleReviewOrderChange}
               >
-                {reviewOrder ? "Newest ↓" : "Oldest ↓"}
+                {reviewOrder ? "Newest ↓" : "Oldest ↑"}
               </button>
-              <MultiSelectDropDown
+              {/* <MultiSelectDropDown
                 selectOptions={[
                   { desc: "All ratings", itemValue: "6" },
                   { desc: "5 Stars", itemValue: "5" },
@@ -275,7 +275,7 @@ export default function Restaurant({ params }) {
                   { desc: "0 Stars", itemValue: "0" },
                 ]}
                 onItemChange={handleStarRatingChange}
-              />
+              /> */}
             </div>
 
             <div

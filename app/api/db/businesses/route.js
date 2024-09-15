@@ -17,7 +17,7 @@ export async function GET(request) {
 
       // Handle additional query parameters if needed
       searchParams.forEach((value, key) => {
-        if (key !== 'query' && key !== 'limit' && key !== 'page' && key !== 'stars') {
+        if (key !== 'query' && key !== 'limit' && key !== 'page' && key !== 'stars' && value !== '') {
           query[key] = value;
         }
       });
