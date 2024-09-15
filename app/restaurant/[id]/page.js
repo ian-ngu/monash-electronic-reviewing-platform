@@ -10,6 +10,7 @@ import LoadingSpinner from "@/app/components/LoadingSpinner";
 import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByFilter } from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
 import MultiSelectDropDown from "@/app/components/MultiSelectDropDown";
+import ProgressBarStar from "@/app/components/ProgressBarStar";
 
 export default function Restaurant({ params }) {
   const [isLoading, setLoading] = useState(true);
@@ -222,7 +223,7 @@ export default function Restaurant({ params }) {
             {/* drop down with comments */}
             <div className="flex-2"></div>
           </div>
-          <div className="p-4 md:ml-16 mt-16 mb-10 flex-1">
+          <div className="p-4 md:ml-16 mb-10 flex-1">
             <div className="flex flex-row items-center space-x-4">
               <button
                 className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg"
