@@ -10,6 +10,7 @@ import LoadingSpinner from "@/app/components/LoadingSpinner";
 import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByFilter } from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
 import MultiSelectDropDown from "@/app/components/MultiSelectDropDown";
+import ProgressBarStar from "@/app/components/ProgressBarStar";
 
 export default function Restaurant({ params }) {
   const [isLoading, setLoading] = useState(true);
@@ -63,7 +64,7 @@ export default function Restaurant({ params }) {
   // fetching the aggretated review data
   useEffect(() => {
     try {
-      fetchAggregatedBusinessReviews(params.id).then(result => {
+      fetchAggregatedBusinessReviews(params.id).then((result) => {
         const {
           averageRating,
           numReviews,
@@ -75,8 +76,14 @@ export default function Restaurant({ params }) {
         } = result;
         setNumReview(numReviews);
         setRating(averageRating);
-        setReviewCounts({ oneStar, twoStars, threeStars, fourStars, fiveStars });
-      })
+        setReviewCounts({
+          oneStar,
+          twoStars,
+          threeStars,
+          fourStars,
+          fiveStars,
+        });
+      });
     } catch (error) {
       console.log(error);
     }
@@ -86,9 +93,9 @@ export default function Restaurant({ params }) {
   // fetching all the review data
   useEffect(() => {
     try {
-      fetchReviewsByBusinessId(params.id).then(result => {
+      fetchReviewsByBusinessId(params.id).then((result) => {
         setReviews(result);
-      })
+      });
       console.log(reviews);
     } catch (error) {
       console.log(error);
@@ -123,8 +130,8 @@ export default function Restaurant({ params }) {
         merchantName={merchantData.name}
         businessId={params.id}
       />
-      <div className="md:ml-16 md:mr-16">
-        <div className="ml-2 p-6">
+      <div className="md:mx-36">
+        <div className="p-4 py-4 md:p-0 md:py-6">
           <div className="text-xl font-light text-black">
             {merchantData.campus + " > " + merchantData.name}
           </div>
@@ -180,8 +187,8 @@ export default function Restaurant({ params }) {
           </div>
         </div>
         {/* Review section */}
-        <div className="flex flex-col md:flex-row">
-          <div className="ml-8 mt-14">
+        <div className="flex flex-col md:mt-16 md:flex-row md:gap-16">
+          <div className="p-4 md:p-0">
             {/* review breakdown */}
             <div className="flex-1">
               <div className="mb-3 text-4xl font-bold text-black">Reviews</div>
@@ -210,53 +217,13 @@ export default function Restaurant({ params }) {
                   {numReview}&nbsp;Reviews
                 </div>
               </div>
-              {/* 5 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">5 Stars</div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.fiveStars}
-                ></ProgressBarClient>
-              </div>
-              {/* 4 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">4 Stars</div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.fourStars}
-                ></ProgressBarClient>
-              </div>
-              {/* 3 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">3 Stars</div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.threeStars}
-                ></ProgressBarClient>
-              </div>
-              {/* 2 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">2 Stars</div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.twoStars}
-                ></ProgressBarClient>
-              </div>
-              {/* 1 star ratings */}
-              <div className="mb-2 flex">
-                <div className="text-xl font-light text-black">
-                  1 Star&nbsp;&nbsp;&nbsp;
-                </div>
-                <ProgressBarClient
-                  total={numReview}
-                  count={reviewCounts.oneStar}
-                ></ProgressBarClient>
-              </div>
+              {/* Progress bar for all stars */}
+              <ProgressBarStar _total={numReview} _count={reviewCounts} />
             </div>
             {/* drop down with comments */}
             <div className="flex-2"></div>
           </div>
-          <div className="p-4 md:ml-16 mt-16 mb-10 flex-1">
+          <div className="p-4 md:ml-16 mb-10 flex-1">
             <div className="flex flex-row items-center space-x-4">
               <button
                 className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg"
@@ -278,20 +245,24 @@ export default function Restaurant({ params }) {
               /> */}
             </div>
 
-            <div
-              className="mt-6 space-y-4 p-6 rounded-3xl border border-[#A3A8B1] max-h-[80vh] overflow-y-auto"
-            >
-              {reviews.map((review, index) => (
-                <ReviewTile
-                  key={index}
-                  rating={review.review_rating}
-                  title={review.review_title}
-                  comment={review.review_content}
-                  date={formatDate(review.createdAt)}
-                  image={review.reviewImage}
-                  reviewId={review._id}
-                />
-              ))}
+            <div className="mt-6 max-h-[80vh] space-y-4 overflow-y-auto rounded-3xl border border-[#A3A8B1] p-6">
+              {reviews.length === 0 ? (
+                <h1 className="text-2xl font-semibold text-gray-700">
+                  Be the first to post a review for this restaurant.
+                </h1>
+              ) : (
+                reviews.map((review, index) => (
+                  <ReviewTile
+                    key={index}
+                    rating={review.review_rating}
+                    title={review.review_title}
+                    comment={review.review_content}
+                    date={formatDate(review.createdAt)}
+                    image={review.reviewImage}
+                    reviewId={review._id}
+                  />
+                ))
+              )}
             </div>
           </div>
         </div>
