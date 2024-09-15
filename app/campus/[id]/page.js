@@ -23,29 +23,38 @@ export default function Campus({ params }) {
   useEffect(() => {
     try {
       fetchBusinessesByCampus(params.id).then(
-        (result) => (setBusinessData(result), setLoading(false)),
+        (result) => (setBusinessData(result),  fetchReviews(result)),
       );
     } catch (error) {
       setError(error);
     }
   }, []);
 
-  useEffect(() => {
-    try {
-      businessData.forEach(async (business) => {
-        const reviews = await fetchReviewsByBusinessId(business._id);
-        setReviewData((currentReviews) => [...currentReviews, ...reviews]);
-      });
-    } catch (error) {
-      setError(error);
-    }
-  }, [businessData]);
+  // Fetch reviews for each business
+  function fetchReviews(resultData) {
+    resultData.forEach(async (business) => {
+      const reviews = await fetchReviewsByBusinessId(business._id);
+      setReviewData((currentReviews) => [...currentReviews, ...reviews]);
+    });
+    setLoading(false)
+  }
+
+  // useEffect(() => {
+  //   try {
+  //     businessData.forEach(async (business) => {
+  //       const reviews = await fetchReviewsByBusinessId(business._id);
+  //       setReviewData((currentReviews) => [...currentReviews, ...reviews]);
+  //     });
+  //   } catch (error) {
+  //     setError(error);
+  //   }
+  // }, [businessData]);
 
   return (
     <div className="min-h-screen bg-white">
       <Review />
       <div className="flex flex-col items-center justify-center">
-        <div className="my-3">
+        <div className="my-6">
           <div className="text-3xl font-bold text-black">
             {params.id} Merchants
           </div>
