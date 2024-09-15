@@ -54,7 +54,7 @@ export default function ReviewTile({ rating, title, comment, date, image, review
       {/* Display owner reply if available */}
       {ownerReply && (
         <ReviewReply
-          reply={ownerReply.replyContent}
+          reply={ownerReply.reply_content}
           replyDate={ownerReply.createdAt}
         />
       )}

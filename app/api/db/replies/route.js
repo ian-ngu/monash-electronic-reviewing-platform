@@ -14,7 +14,7 @@ export async function GET(request) {
         const ObjectId = require("mongodb").ObjectId;
         const reply = await db
             .collection("replies")
-            .findOne({ reviewId: new ObjectId(reviewId) });
+            .findOne({ review_id: new ObjectId(reviewId) });
     
         return new Response(
             JSON.stringify({ status: 200, data: reply }),
