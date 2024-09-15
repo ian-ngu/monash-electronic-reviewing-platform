@@ -58,5 +58,23 @@ div::-webkit-scrollbar-thumb {
 
 /* set button(top and bottom of the scrollbar) */
 div::-webkit-scrollbar-button {
-  display:none;
+  display: none;
+}
+
+.custom-caret {
+  width: 0.55rem;
+  /* Adjust size as needed */
+  height: 0.55rem;
+  border-width: 3px;
+  /* Match the border width of Tailwind's caret */
+  border-color: black;
+  /* Tailwind's black color */
+  border-style: solid;
+  /* Tailwind's solid style */
+  border-left: none;
+  /* Remove the left border to create the caret effect */
+  border-top: none;
+  /* Remove the top border to create the caret effect */
+  transform: rotate(45deg);
+  /* Rotate to make the caret */
 }

@@ -41,7 +41,7 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
 
   const handleUploadComplete = (url) => {
     // Store the image URL in state
-    setReviewImage(url); 
+    setReviewImage(url);
   };
 
   function handlePostReview() {
@@ -58,6 +58,7 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
         reviewTitle,
         reviewContent,
         reviewRating,
+        reviewImages,
         business_id,
         reviewImage
       });

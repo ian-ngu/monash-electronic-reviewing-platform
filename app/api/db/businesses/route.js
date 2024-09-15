@@ -1,4 +1,5 @@
 import clientPromise from "@/app/api/lib/mongodb";
+import { fetchAggregatedBusinessReviews } from "../../lib/data";
 
 export async function GET(request) {
   try {
@@ -7,8 +8,8 @@ export async function GET(request) {
 
     const { searchParams } = new URL(request.url);
 
-    if (searchParams.has("query")){
-    // Fetch businesses matching the query
+    if (searchParams.has("query")) {
+      // Fetch businesses matching the query
       const query = {};
 
       // Handle search by business name
@@ -16,10 +17,12 @@ export async function GET(request) {
 
       // Handle additional query parameters if needed
       searchParams.forEach((value, key) => {
-        if (key !== 'query' && key !== 'limit' && key !== 'page') {
+        if (key !== 'query' && key !== 'limit' && key !== 'page' && key !== 'stars' && value !== '') {
           query[key] = value;
         }
       });
+
+      console.log(query);
 
       // Get the limit and page from the searchParams
       const limit = parseInt(searchParams.get('limit')) || 5; // Default limit is 10
@@ -27,7 +30,7 @@ export async function GET(request) {
 
       // Calculate the number of documents to skip
       const skip = (page - 1) * limit;
-      
+
       // Fetch the total number of businesses that match the query
       const totalBusinesses = await db.collection("businesses").countDocuments(query);
 
@@ -41,10 +44,34 @@ export async function GET(request) {
         .limit(limit)
         .toArray();
 
+      // if (searchParams.has("stars")) {
+      //   const filteredBusinesses = [];
+      //   const starRatings = searchParams.get("stars").split(',').map(Number);
+
+      //   for (const business of businesses) {
+      //     try {
+      //       const businessData = await fetchAggregatedBusinessReviews(business._id);
+      //       if (starRatings.includes(businessData.averageRating.toString())) {
+      //         filteredBusinesses.push(business);
+      //       }
+      //     } catch (error) {
+      //       console.error('Error fetching review data:', error);
+      //     }
+      //   }
+
+      //   return new Response(
+      //     JSON.stringify({ status: 200, data: filteredBusinesses, totalPages }),
+      //     { status: 200, headers: { "Content-Type": "application/json" } }
+      //   )
+
+      // }
+
       return new Response(
         JSON.stringify({ status: 200, data: businesses, totalPages }),
         { status: 200, headers: { "Content-Type": "application/json" } }
-    )} else if(searchParams.has("id")) {
+      )
+
+    } else if (searchParams.has("id")) {
       // Fetch a single business by id
       const id = searchParams.get("id");
       const ObjectId = require("mongodb").ObjectId;

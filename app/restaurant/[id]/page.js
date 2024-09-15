@@ -7,20 +7,18 @@ import ProgressBarClient from "@/app/components/ProgressBar";
 import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
-import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId } from "@/app/api/lib/data";
+import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByFilter } from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
+import MultiSelectDropDown from "@/app/components/MultiSelectDropDown";
 
 export default function Restaurant({ params }) {
-  const [reviewOpen, setOpen] = React.useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
   const [isLoading, setLoading] = useState(true);
+
+  // review data
+  const [reviewOpen, setOpen] = React.useState(false);
+  const [reviewOrder, setReviewOrder] = useState(true); // true for descending order
+  const [numberOfStars, setNumberOfStars] = useState([]);
+  const [reviews, setReviews] = useState([]);
 
   // business data
   const [merchantData, setMerchantData] = useState([]);
@@ -33,8 +31,23 @@ export default function Restaurant({ params }) {
     fourStars: 0,
     fiveStars: 0,
   });
-  const [reviews, setReviews] = useState([]);
 
+
+  const handleStarRatingChange = (newValues) => {
+
+    setNumberOfStars(newValues);
+  }
+
+  const HandleReviewOrderChange = () => {
+    const newOrder = reviewOrder === true ? false : true;
+    setReviewOrder(newOrder);
+  }
+
+  const handleClickOpen = () => setOpen(true);
+
+  const handleClose = () => setOpen(false);
+
+  // fetching the merchants data
   useEffect(() => {
     axios
       .get(`/api/db/businesses/?id=${params.id}`)
@@ -47,6 +60,7 @@ export default function Restaurant({ params }) {
       });
   }, [params.id]);
 
+  // fetching the aggretated review data
   useEffect(() => {
     try {
       fetchAggregatedBusinessReviews(params.id).then(result => {
@@ -68,6 +82,8 @@ export default function Restaurant({ params }) {
     }
   }, [params.id]);
 
+
+  // fetching all the review data
   useEffect(() => {
     try {
       fetchReviewsByBusinessId(params.id).then(result => {
@@ -79,14 +95,27 @@ export default function Restaurant({ params }) {
     }
   }, [params.id]);
 
+  // refetching the reviews by filter
+  useEffect(() => {
+    try {
+      fetchReviewsByFilter(params.id, reviewOrder, numberOfStars).then(result => {
+        setReviews(result);
+      })
+    } catch (error) {
+      console.log(error);
+    }
+  }, [reviewOrder, numberOfStars]);
+
+
   if (isLoading)
     return (
       <div className="flex h-screen flex-col items-center justify-center">
-        <LoadingSpinner/>
+        <LoadingSpinner />
       </div>
     );
-  
+
   return (
+
     <div className="min-h-screen bg-white">
       <Review
         reviewOpen={reviewOpen}
@@ -102,54 +131,54 @@ export default function Restaurant({ params }) {
         </div>
         {/* Top section - business details*/}
         <div className="flex flex-col md:flex-row items-start md:items-center md:space-x-8 h-auto p-4">
-        {/* Business Image */}
-        <div className="w-60">
-          <img
-            src={merchantData.image_url}
-            alt={merchantData.name}
-            className="w-full h-full object-contain rounded-lg shadow-md"
-          />
-        </div>
-
-        {/* Business Details */}
-        <div className="flex-1 mt-4 md:mt-0">
-          {/* Business Name and Write a Review Button */}
-          <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between">
-            <h1 className="text-4xl font-bold text-black">
-              {merchantData.name}
-            </h1>
-            <button
-              className="mt-4 md:mt-0 rounded-full border border-black px-4 py-2 text-xl text-black shadow-md transition-shadow hover:shadow-lg"
-              onClick={handleClickOpen}
-            >
-              ✎ Write a review
-            </button>
+          {/* Business Image */}
+          <div className="w-60">
+            <img
+              src={merchantData.image_url}
+              alt={merchantData.name}
+              className="w-full h-full object-contain rounded-lg shadow-md"
+            />
           </div>
 
-          {/* Rating and Number of Reviews */}
-          <div className="mb-4 flex items-center space-x-4">
-            <Rating
-              size="large"
-              name="read-only"
-              value={rating}
-              precision={0.01}
-              readOnly
-              sx={{
-                "& .MuiRating-iconEmpty": { color: "gray" },
-                "& .MuiRating-iconFilled": { color: "black" },
-              }}
-            />
-            <div className="text-xl text-black">
-              {numReview} &nbsp;{numReview === 1 ? "Review" : "Reviews"}
+          {/* Business Details */}
+          <div className="flex-1 mt-4 md:mt-0">
+            {/* Business Name and Write a Review Button */}
+            <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between">
+              <h1 className="text-4xl font-bold text-black">
+                {merchantData.name}
+              </h1>
+              <button
+                className="mt-4 md:mt-0 rounded-full border border-black px-4 py-2 text-xl text-black shadow-md transition-shadow hover:shadow-lg"
+                onClick={handleClickOpen}
+              >
+                ✎ Write a review
+              </button>
+            </div>
+
+            {/* Rating and Number of Reviews */}
+            <div className="mb-4 flex items-center space-x-4">
+              <Rating
+                size="large"
+                name="read-only"
+                value={rating}
+                precision={0.01}
+                readOnly
+                sx={{
+                  "& .MuiRating-iconEmpty": { color: "gray" },
+                  "& .MuiRating-iconFilled": { color: "black" },
+                }}
+              />
+              <div className="text-xl text-black">
+                {numReview} &nbsp;{numReview === 1 ? "Review" : "Reviews"}
+              </div>
+            </div>
+
+            {/* Address */}
+            <div className="text-xl text-gray-700">
+              ⚲ &nbsp;{merchantData.address}
             </div>
           </div>
-
-          {/* Address */}
-          <div className="text-xl text-gray-700">
-            ⚲ &nbsp;{merchantData.address}
-          </div>
         </div>
-      </div>
         {/* Review section */}
         <div className="flex flex-col md:flex-row">
           <div className="ml-8 mt-14">
@@ -228,16 +257,28 @@ export default function Restaurant({ params }) {
             <div className="flex-2"></div>
           </div>
           <div className="p-4 md:ml-16 mt-16 mb-10 flex-1">
-            <div className="flex-row">
-              <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
-                Most Recent ↓
+            <div className="flex flex-row items-center space-x-4">
+              <button
+                className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg"
+                onClick={HandleReviewOrderChange}
+              >
+                {reviewOrder ? "Newest ↓" : "Oldest ↑"}
               </button>
-              <button className="mr-8 rounded-full border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg">
-                All ratings ↓
-              </button>
+              {/* <MultiSelectDropDown
+                selectOptions={[
+                  { desc: "All ratings", itemValue: "6" },
+                  { desc: "5 Stars", itemValue: "5" },
+                  { desc: "4 Stars", itemValue: "4" },
+                  { desc: "3 Stars", itemValue: "3" },
+                  { desc: "2 Stars", itemValue: "2" },
+                  { desc: "1 Stars", itemValue: "1" },
+                  { desc: "0 Stars", itemValue: "0" },
+                ]}
+                onItemChange={handleStarRatingChange}
+              /> */}
             </div>
 
-            <div 
+            <div
               className="mt-6 space-y-4 p-6 rounded-3xl border border-[#A3A8B1] max-h-[80vh] overflow-y-auto"
             >
               {reviews.map((review, index) => (
