@@ -22,11 +22,11 @@ const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
           window.location.href = "/restaurant/" + businessId;
         }}
       >
-        <div className="mb-2 h-40 w-40 overflow-hidden rounded-lg bg-white">
+        <div className="mb-2 h-40 w-40 rounded-lg bg-white flex items-center justify-center">
           <img
             src={imageUrl}
             alt={name}
-            className="h-full w-full object-contain"
+            className="max-w-full max-h-full rounded"
           />
         </div>
         <h2 className="mb-1 items-center truncate text-lg font-bold">{name}</h2>

@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import {
   TextField,
@@ -12,12 +12,22 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import ImageDrop from "./ImageDrop";
 import axios from "axios";
+import ImageUpload from "./ImageUpload";
 
 const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewContent, setReviewContent] = useState("");
-  const [reviewImages, setReviewImages] = useState([]);
+  const [reviewImage, setReviewImage] = useState(null);
+  const [isSubmitDisabled, setSubmitDisabled] = useState(true);
+
+  useEffect(() => {
+    if (reviewRating > 0 && reviewTitle.length > 0 && reviewContent.length > 0) {
+      setSubmitDisabled(false);
+    } else {
+      setSubmitDisabled(true);
+    }
+  }, [reviewRating, reviewTitle, reviewContent]);
 
   const { data: session } = useSession();
 
@@ -25,8 +35,13 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
     setReviewRating(newValue);
   };
 
-  const handleImageDrop = (images) => {
-    setReviewImages(images);
+  const handleOnUpload = (isUploading) => {
+    setSubmitDisabled(isUploading);
+  }
+
+  const handleUploadComplete = (url) => {
+    // Store the image URL in state
+    setReviewImage(url);
   };
 
   function handlePostReview() {
@@ -45,12 +60,13 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
         reviewRating,
         reviewImages,
         business_id,
+        reviewImage
       });
       // clear the review fields
       setReviewRating(0);
       setReviewTitle("");
       setReviewContent("");
-      setReviewImages([]);
+      setReviewImage(null);
       // close the review dialog and refresh
       handleClose();
       window.location.reload();
@@ -65,14 +81,14 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
       maxWidth="md"
       sx={{
         "& .MuiDialog-paper": {
-          height: "700px",
-          maxHeight: "700px",
+          height: "auto",
+          maxHeight: "vh",
           border: "1px solid black",
           borderRadius: "20px",
         },
       }}
     >
-      <div className="overflow-auto bg-white p-10 text-black">
+      <div className="overflow-auto bg-white h-auto p-6 md:p-10 text-black">
         <div className="mb-3" style={{ display: "flex", alignItems: "center" }}>
           <h2 className="items-center text-3xl font-bold">
             How was {merchantName}?
@@ -140,15 +156,19 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
         </div>
 
         <div className="mb-4">
-          <ImageDrop onImagesDrop={handleImageDrop}></ImageDrop>
+          {/* <ImageDrop></ImageDrop> */}
+          <ImageUpload
+            onUploading={handleOnUpload}
+            onUploadComplete={handleUploadComplete}
+          />
         </div>
-        {/* potentially add the pictures uploaded here */}
         <div></div>
         <div style={{ textAlign: "right" }}>
           <button
-            className="font-Semi-bold rounded-full px-3 py-1 hover:bg-gray-200"
+            className={`font-Semi-bold rounded-full px-3 py-1 border-2 ${isSubmitDisabled ? 'bg-gray-300 text-gray-600 border-gray-400 cursor-not-allowed' : 'hover:bg-gray-200'}`}
             style={{ border: "2px solid #8d8b8b" }}
             onClick={handlePostReview}
+            disabled={isSubmitDisabled}
           >
             Submit Review
           </button>

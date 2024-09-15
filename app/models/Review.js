@@ -37,11 +37,10 @@ const reviewSchema = new Schema({
         maximum: 5,
         required: true
     },
-    // reviewImage: {
-    //     description: "The image posted with the review",
-    //     type: "string",  // Changed to string to represent the image URL or path
-    //     format: "uri"    // Added format to indicate this should be a URI string
-    // }
+    reviewImage: {
+        description: "The image posted with the review",
+        type: "string"
+    }
 }, {
     timestamps: true
 });

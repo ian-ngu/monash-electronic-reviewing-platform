@@ -106,7 +106,7 @@ const BusinessTile = ({ business }) => {
                 <ShortReviewTile
                   key={index}
                   rating={review.review_rating}
-                  comment={review.review_content}
+                  title={review.review_title}
                   date={formatDate(review.createdAt)}
                 />
               ))}
