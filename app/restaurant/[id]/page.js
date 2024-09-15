@@ -87,7 +87,6 @@ export default function Restaurant({ params }) {
   useEffect(() => {
     try {
       fetchReviewsByBusinessId(params.id).then(result => {
-        setAllReviews(result);
         setReviews(result);
       })
 
