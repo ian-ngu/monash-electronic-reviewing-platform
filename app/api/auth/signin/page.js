@@ -16,11 +16,13 @@ export default function Login() {
     return (
       <div className="flex h-[80vh] justify-center">
         <div className="flex items-center p-6">
-          <div className="rounded-[30px] border border-black lg:w-[575px]">
+          <div className="rounded-[30px] border border-gray-300 shadow-lg lg:w-[575px]">
             {/* Title */}
             <div className="p-10 md:px-14">
               <div className="flex items-center justify-between">
-                <h1 className="text-2xl">You're already signed in</h1>
+                <h1 className="text-2xl text-gray-700">
+                  You're already signed in
+                </h1>
                 <Image
                   src={monash_logo}
                   alt="Monash Uni Logo"
@@ -29,7 +31,10 @@ export default function Login() {
                 ></Image>
               </div>
               <a className="pt-2 text-lg">
-                as <strong className="italic">{session.user.name}</strong>
+                as{" "}
+                <strong className="italic text-gray-700">
+                  {session.user.name}
+                </strong>
               </a>
             </div>
 
@@ -59,11 +64,11 @@ export default function Login() {
     // Sign in card
     <div className="flex h-[80vh] justify-center">
       <section className="flex items-center p-6">
-        <div className="rounded-[30px] border border-black lg:w-[575px]">
+        <div className="rounded-[30px] border border-gray-400 shadow-lg lg:w-[575px]">
           {/* Title */}
           <div className="p-10 md:px-14">
             <div className="flex justify-between">
-              <h1 className="text-3xl font-medium">Sign In</h1>
+              <h1 className="text-3xl font-semibold text-gray-700">Sign In</h1>
               <Image
                 src={monash_logo}
                 alt="Monash Uni Logo"
@@ -71,7 +76,7 @@ export default function Login() {
                 height={40}
               ></Image>
             </div>
-            <h1 className="pt-2 text-lg">
+            <h1 className="pt-2 text-lg text-gray-700">
               to Monash's best reviewing platform
             </h1>
           </div>
