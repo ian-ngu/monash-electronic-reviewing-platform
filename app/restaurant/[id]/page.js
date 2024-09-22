@@ -3,13 +3,16 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import React from "react";
 import Rating from "@mui/material/Rating";
-import ProgressBarClient from "@/app/components/ProgressBar";
+import PlaceIcon from "@mui/icons-material/Place";
 import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
-import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByFilter } from "@/app/api/lib/data";
+import {
+  fetchAggregatedBusinessReviews,
+  fetchReviewsByBusinessId,
+  fetchReviewsByFilter,
+} from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
-import MultiSelectDropDown from "@/app/components/MultiSelectDropDown";
 import ProgressBarStar from "@/app/components/ProgressBarStar";
 
 export default function Restaurant({ params }) {
@@ -33,16 +36,14 @@ export default function Restaurant({ params }) {
     fiveStars: 0,
   });
 
-
   const handleStarRatingChange = (newValues) => {
-
     setNumberOfStars(newValues);
-  }
+  };
 
   const HandleReviewOrderChange = () => {
     const newOrder = reviewOrder === true ? false : true;
     setReviewOrder(newOrder);
-  }
+  };
 
   const handleClickOpen = () => setOpen(true);
 
@@ -89,7 +90,6 @@ export default function Restaurant({ params }) {
     }
   }, [params.id]);
 
-
   // fetching all the review data
   useEffect(() => {
     try {
@@ -105,14 +105,15 @@ export default function Restaurant({ params }) {
   // refetching the reviews by filter
   useEffect(() => {
     try {
-      fetchReviewsByFilter(params.id, reviewOrder, numberOfStars).then(result => {
-        setReviews(result);
-      })
+      fetchReviewsByFilter(params.id, reviewOrder, numberOfStars).then(
+        (result) => {
+          setReviews(result);
+        },
+      );
     } catch (error) {
       console.log(error);
     }
   }, [reviewOrder, numberOfStars]);
-
 
   if (isLoading)
     return (
@@ -122,7 +123,6 @@ export default function Restaurant({ params }) {
     );
 
   return (
-
     <div className="min-h-screen bg-white">
       <Review
         reviewOpen={reviewOpen}
@@ -137,25 +137,25 @@ export default function Restaurant({ params }) {
           </div>
         </div>
         {/* Top section - business details*/}
-        <div className="flex flex-col md:flex-row items-start md:items-center md:space-x-8 h-auto p-4">
+        <div className="flex h-auto flex-col items-start p-4 md:flex-row md:items-center md:space-x-8">
           {/* Business Image */}
           <div className="w-60">
             <img
               src={merchantData.image_url}
               alt={merchantData.name}
-              className="w-full h-full object-contain rounded-lg shadow-md"
+              className="h-full w-full rounded-lg object-contain shadow-md"
             />
           </div>
 
           {/* Business Details */}
-          <div className="flex-1 mt-4 md:mt-0">
+          <div className="mt-4 flex-1 md:mt-0">
             {/* Business Name and Write a Review Button */}
-            <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between">
+            <div className="mb-6 flex flex-col justify-between md:flex-row md:items-center">
               <h1 className="text-4xl font-bold text-black">
                 {merchantData.name}
               </h1>
               <button
-                className="mt-4 md:mt-0 rounded-full border border-black px-4 py-2 text-xl text-black shadow-md transition-shadow hover:shadow-lg"
+                className="mt-4 rounded-full border border-black px-4 py-2 text-xl text-black shadow-md transition-shadow hover:shadow-lg md:mt-0"
                 onClick={handleClickOpen}
               >
                 ✎ Write a review
@@ -181,8 +181,9 @@ export default function Restaurant({ params }) {
             </div>
 
             {/* Address */}
-            <div className="text-xl text-gray-700">
-              ⚲ &nbsp;{merchantData.address}
+            <div className="flex gap-2 text-xl text-gray-700">
+              <PlaceIcon />
+              <span>{merchantData.address}</span>
             </div>
           </div>
         </div>
@@ -223,10 +224,10 @@ export default function Restaurant({ params }) {
             {/* drop down with comments */}
             <div className="flex-2"></div>
           </div>
-          <div className="p-4 md:ml-16 mb-10 flex-1">
+          <div className="mb-10 flex-1 p-4 md:ml-16">
             <div className="flex flex-row items-center space-x-4">
               <button
-                className="mr-8 rounded-full w-[150px] border border-black px-4 py-2 text-base md:text-2xl font-light text-black shadow-md transition-shadow hover:shadow-lg"
+                className="mr-8 w-[150px] rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl"
                 onClick={HandleReviewOrderChange}
               >
                 {reviewOrder ? "Newest ↓" : "Oldest ↑"}
