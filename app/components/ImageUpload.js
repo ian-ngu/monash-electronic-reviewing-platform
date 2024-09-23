@@ -3,9 +3,15 @@ import { useState } from "react";
 import { Box, IconButton } from '@mui/material';
 import { UploadButton } from "../utils/uploadthing";
 import CloseIcon from '@mui/icons-material/Close';
+import { useEffect } from "react";
 
-const ImageUpload = ({ onUploading, onUploadComplete }) => {
+const ImageUpload = ({ onUploading, onUploadComplete, imageUrl }) => {
   const [imgUrl, setImgUrl] = useState(null);
+
+  useEffect(() => {
+    setImgUrl(imageUrl);
+  }
+  , [imageUrl]);
 
   const handleUploadComplete = (res) => {
     const url = res[0].url;

@@ -11,6 +11,7 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
 
     const businessId = searchParams.get("business_id");
+    const userID = searchParams.get("user_id");
     const aggregate = searchParams.get("aggregate") === "true";
     const starRating = searchParams.get("rating");
 
@@ -24,28 +25,37 @@ export async function GET(request) {
     } else {
       const query = {};
 
-      searchParams.forEach((value, key) => {
-        if (key === "sortingOrder") {
-          return;
-        }
-        if (key === "rating" && starRating == []) {
-          return;
-        }
-        if (key.includes("_id")) {
-          query[key] = new ObjectId(value);
-        } else if (key === "rating" && starRating) {
-          // Convert the starRating to an array of integers
-          const ratingArray = starRating.split(',').map(Number);
-          // Apply the filter using $expr to round down review_rating before matching
-          query["$expr"] = { $in: [{ $floor: "$review_rating" }, ratingArray] };
-
-        } else {
-          query[key] = value;
-        }
-      });
+      if (userID) {
+        query["customer_id"] = new ObjectId(userID);
+      } else {
+        searchParams.forEach((value, key) => {
+          if (key === "sortingOrder") {
+            return;
+          }
+          if (key === "rating" && starRating == []) {
+            return;
+          }
+          if (key.includes("_id")) {
+            query[key] = new ObjectId(value);
+          } else if (key === "rating" && starRating) {
+            // Convert the starRating to an array of integers
+            const ratingArray = starRating.split(",").map(Number);
+            // Apply the filter using $expr to round down review_rating before matching
+            query["$expr"] = {
+              $in: [{ $floor: "$review_rating" }, ratingArray],
+            };
+          } else {
+            query[key] = value;
+          }
+        });
+      }
 
       // -1 is descending, 1 is ascending
-      const reviews = await db.collection("reviews").find(query).sort({ createdAt: reviewOrderParam }).toArray();
+      const reviews = await db
+        .collection("reviews")
+        .find(query)
+        .sort({ createdAt: reviewOrderParam })
+        .toArray();
 
       return new Response(JSON.stringify({ status: 200, data: reviews }), {
         status: 200,
@@ -118,6 +128,66 @@ export async function POST(request) {
         "Content-Type": "application/json",
       },
     });
+  }
+}
+
+export async function PUT(request) {
+  try {
+    // Parse the request body
+    const jsonBody = await request.json();
+    const { review_id, reviewTitle, reviewContent, reviewRating, reviewImage } = jsonBody;
+
+    // Connect to MongoDB
+    const client = await clientPromise;
+    const db = client.db("electronicReviewingPlatformDB");
+
+    // Connect mongoose to MongoDB
+    mongoose.connect(process.env.MONGO_URL);
+
+    // Build update object with fields to modify
+    const update = {};
+    if (reviewTitle) update.review_title = reviewTitle;
+    if (reviewContent) update.review_content = reviewContent;
+    if (reviewRating) update.review_rating = reviewRating;
+    if (reviewImage !== undefined) update.reviewImage = reviewImage;
+
+    // Ensure the review_id is valid and then update the review
+    if (!ObjectId.isValid(review_id)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid review ID" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const updatedReview = await db.collection("reviews").findOneAndUpdate(
+      { _id: new ObjectId(review_id) },  // Find review by its ID
+      { $set: update },                  // Apply updates
+      { returnOriginal: false }          // Return the updated document
+    );
+
+    // Check if the review was found and updated
+    if (!updatedReview.value) {
+      return new Response(
+        JSON.stringify({ error: "Review not found" }),
+        { status: 404, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    // Return the updated review as the response
+    return new Response(JSON.stringify(updatedReview.value), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+  } catch (error) {
+    console.error("Error updating review:", error);
+    return new Response(
+      JSON.stringify({
+        error: `An error occurred when updating the review. ${error.message}`,
+      }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
   }
 }
 

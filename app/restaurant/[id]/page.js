@@ -3,13 +3,11 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import React from "react";
 import Rating from "@mui/material/Rating";
-import ProgressBarClient from "@/app/components/ProgressBar";
 import ReviewTile from "@/app/components/ReviewTile";
 import Review from "@/app/components/Review";
 import LoadingSpinner from "@/app/components/LoadingSpinner";
 import { fetchAggregatedBusinessReviews, fetchReviewsByBusinessId, fetchReviewsByFilter } from "@/app/api/lib/data";
 import { formatDate } from "@/app/api/lib/utils";
-import MultiSelectDropDown from "@/app/components/MultiSelectDropDown";
 import ProgressBarStar from "@/app/components/ProgressBarStar";
 
 export default function Restaurant({ params }) {
