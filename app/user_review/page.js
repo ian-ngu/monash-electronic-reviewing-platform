@@ -12,10 +12,12 @@ export default function Reviews() {
   const [reviews, setReviews] = useState([]);
   const [isLoading, setLoading] = useState(true);
   const [reviewOrder, setReviewOrder] = useState(true); // true for descending order
+  const [currentReview, setCurrentReview] = useState({});
 
   const handleClose = () => setOpen(false);
 
   const handleEditReviewOpen = (review) => {
+    setCurrentReview(review);
     setOpen(true);
   }
 
@@ -50,8 +52,10 @@ export default function Reviews() {
       <Review
         reviewOpen={reviewOpen}
         handleClose={handleClose}
-        merchantName={"test"}
-        businessId={"idk"}
+        edit = {true}
+        review = {currentReview}
+        merchantName={""}
+        businessId={""}
       />
       <div className="flex flex-col flex-grow gap-6">
         {/* Reviews List */}
