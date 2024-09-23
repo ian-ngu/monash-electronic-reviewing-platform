@@ -101,15 +101,21 @@ const BusinessTile = ({ business }) => {
             </div>
             {/* Reviews */}
             <div className="mt-2 flex flex-col items-start rounded-lg border border-gray-300 lg:flex-row lg:items-start">
-              <div className="mb-2 flex-1 p-2 lg:mb-0">
-                {reviews.map((review, index) => (
-                  <ShortReviewTile
-                    key={index}
-                    rating={review.review_rating}
-                    title={review.review_title}
-                    date={formatDate(review.createdAt)}
-                  />
-                ))}
+              <div className="flex-1 p-2 lg:mb-0">
+                {reviews.length === 0 ? (
+                  <h1 className="p-2 text-xl font-semibold text-gray-700">
+                    No reviews for this restaurant.
+                  </h1>
+                ) : (
+                  reviews.map((review, index) => (
+                    <ShortReviewTile
+                      key={index}
+                      rating={review.review_rating}
+                      title={review.review_title}
+                      date={formatDate(review.createdAt)}
+                    />
+                  ))
+                )}
               </div>
               <button
                 className="m-2 rounded-full border border-gray-300 bg-white px-4 py-2 shadow-md transition-shadow hover:shadow-lg"
