@@ -13,7 +13,14 @@ import CloseIcon from "@mui/icons-material/Close";
 import axios from "axios";
 import ImageUpload from "./ImageUpload";
 
-const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessId }) => {
+const Review = ({
+  reviewOpen,
+  handleClose,
+  edit,
+  review,
+  merchantName,
+  businessId,
+}) => {
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewContent, setReviewContent] = useState("");
@@ -22,7 +29,11 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
 
   // validate the review fields, enable submit button if all fields are filled
   useEffect(() => {
-    if (reviewRating > 0 && reviewTitle.length > 0 && reviewContent.length > 0) {
+    if (
+      reviewRating > 0 &&
+      reviewTitle.length > 0 &&
+      reviewContent.length > 0
+    ) {
       setSubmitDisabled(false);
     } else {
       setSubmitDisabled(true);
@@ -35,7 +46,7 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
       setReviewRating(review.review_rating);
       setReviewTitle(review.review_title);
       setReviewContent(review.review_content);
-      setReviewImage(review.review_image);
+      setReviewImage(review.reviewImage);
     }
   }, [edit, review]);
 
@@ -47,7 +58,7 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
 
   const handleOnUpload = (isUploading) => {
     setSubmitDisabled(isUploading);
-  }
+  };
 
   const handleUploadComplete = (url) => {
     // Store the image URL in state
@@ -69,7 +80,7 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
         reviewContent,
         reviewRating,
         reviewImage,
-        review_id
+        review_id,
       });
       // clear the review fields
       setReviewRating(0);
@@ -99,7 +110,7 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
         reviewRating,
         reviewImages,
         business_id,
-        reviewImage
+        reviewImage,
       });
       // clear the review fields
       setReviewRating(0);
@@ -127,16 +138,15 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
         },
       }}
     >
-      <div className="overflow-auto bg-white h-auto p-6 md:p-10 text-black">
+      <div className="h-auto overflow-auto bg-white p-6 text-black md:p-10">
         <div className="mb-3" style={{ display: "flex", alignItems: "center" }}>
-          {edit ? ( 
+          {edit ? (
             <h2 className="items-center text-3xl font-bold">Edit Review</h2>
           ) : (
             <h2 className="items-center text-3xl font-bold">
               How was {merchantName}?
             </h2>
-            )
-          }
+          )}
           <IconButton style={{ marginLeft: "auto" }} onClick={handleClose}>
             <CloseIcon />
           </IconButton>
@@ -201,16 +211,24 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
 
         <div className="mb-4">
           {/* <ImageDrop></ImageDrop> */}
-          <ImageUpload
-            onUploading={handleOnUpload}
-            onUploadComplete={handleUploadComplete}
-          />
+          {edit && review.reviewImage ? (
+            <ImageUpload
+              onUploading={handleOnUpload}
+              onUploadComplete={handleUploadComplete}
+              imageUrl={reviewImage}
+            />
+          ) : (
+            <ImageUpload
+              onUploading={handleOnUpload}
+              onUploadComplete={handleUploadComplete}
+            />
+          )}
         </div>
         <div></div>
         <div style={{ textAlign: "right" }}>
           {edit ? (
             <Button
-              className={`font-Semi-bold rounded-full px-3 py-1 border-2 ${isSubmitDisabled ? 'bg-gray-300 text-gray-600 border-gray-400 cursor-not-allowed' : 'hover:bg-gray-200'}`}
+              className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
               style={{ border: "2px solid #8d8b8b" }}
               onClick={handleEditReview}
               disabled={isSubmitDisabled}
@@ -219,7 +237,7 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
             </Button>
           ) : (
             <button
-              className={`font-Semi-bold rounded-full px-3 py-1 border-2 ${isSubmitDisabled ? 'bg-gray-300 text-gray-600 border-gray-400 cursor-not-allowed' : 'hover:bg-gray-200'}`}
+              className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
               style={{ border: "2px solid #8d8b8b" }}
               onClick={handlePostReview}
               disabled={isSubmitDisabled}
@@ -228,7 +246,6 @@ const Review = ({ reviewOpen, handleClose, edit, review, merchantName, businessI
             </button>
           )}
           {/* Submit Review Button */}
-          
         </div>
       </div>
     </Dialog>

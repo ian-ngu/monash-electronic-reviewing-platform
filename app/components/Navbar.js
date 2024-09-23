@@ -94,16 +94,15 @@ export default function Navbar() {
                   >
                     <a
                       onClick={() => router.push("/user_review")}
-                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900"
+                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900 cursor-pointer"
                     >
-                      
                     Your Reviews
                     </a>
                   </MenuItem>
                   <MenuItem>
                     <a
                       onClick={() => signOut({ callbackUrl: "/" })}
-                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900"
+                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900 cursor-pointer"
                     >
                       Sign Out
                     </a>
