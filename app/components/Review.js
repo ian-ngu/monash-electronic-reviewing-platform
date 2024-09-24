@@ -41,7 +41,7 @@ const Review = ({
     if (edit) {
       setReviewRating(review.review_rating);
       setReviewTitle(review.review_title);
-      setReviewContent(review.review_content);
+      setReviewContent(String(review.review_content));
       setReviewImage(review.reviewImage);
     }
   }, [edit, review]);
