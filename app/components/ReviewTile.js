@@ -24,7 +24,7 @@ export default function ReviewTile({
   }, []);
 
   return (
-    <div className="flex flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-lg">
+    <div className="flex flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-lg md:w-[1000px]">
       <div className="mb-2 flex items-center">
         {/* Rating */}
         <Rating
@@ -44,9 +44,9 @@ export default function ReviewTile({
         {title}
       </h2>
       {/* Comment */}
-      <div className="mb-2 text-base leading-relaxed text-gray-700">
+      <p className="mb-2 break-words text-base leading-relaxed text-gray-700">
         {comment}
-      </div>
+      </p>
       {/* Image */}
       {image && (
         <div className="mb-4">

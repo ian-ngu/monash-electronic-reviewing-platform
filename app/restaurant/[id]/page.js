@@ -246,7 +246,7 @@ export default function Restaurant({ params }) {
               /> */}
             </div>
 
-            <div className="mt-6 max-h-[80vh] space-y-4 overflow-y-auto rounded-3xl border border-[#A3A8B1] p-6">
+            <div className="mt-6 max-h-[80vh] space-y-4 overflow-y-auto rounded-3xl border border-gray-300 p-6 shadow-lg">
               {reviews.length === 0 ? (
                 <h1 className="text-2xl font-semibold text-gray-700">
                   Be the first to post a review for this restaurant.
