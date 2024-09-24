@@ -84,7 +84,7 @@ export default function ReviewTile({ review, i, handleEditReviewOpen }) {
       </div>
 
       <div className="mb-4 pl-14">
-        <p className="line-clamp-3 w-full break-words text-sm text-gray-700 md:line-clamp-4">
+        <p className="line-clamp-3 break-words text-sm text-gray-700 md:line-clamp-4">
           {review.review_content}
         </p>
       </div>
