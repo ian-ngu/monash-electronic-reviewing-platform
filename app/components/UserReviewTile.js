@@ -35,12 +35,11 @@ export default function ReviewTile({ review, i, handleEditReviewOpen }) {
       })
       .catch((error) => {
         console.error("Error fetching business data:", error);
-      }
-    );
+      });
   }, [review.business_id]);
 
   return (
-    <div className="flex flex-col w-full p-6 mb-4 bg-white shadow-md rounded-lg border border-gray-300">
+    <div className="flex w-full flex-col rounded-lg border border-gray-300 bg-white p-6 shadow-md">
       <div className="mb-4">
         <Link href={`/restaurant/${business._id}`}>
           <p className="text-xl font-semibold text-slate-700 hover:underline">
@@ -48,25 +47,28 @@ export default function ReviewTile({ review, i, handleEditReviewOpen }) {
           </p>
         </Link>
       </div>
-      <div className="flex items-start gap-4 mb-4">
+      <div className="mb-4 flex items-start gap-4">
         {/* user profile image */}
         {session ? (
-          <img 
-            src={session.user.image} 
+          <img
+            src={session.user.image}
             alt="profile"
-            className="object-contain rounded-full"
+            className="rounded-full object-contain"
             width={40}
             height={40}
           />
         ) : null}
-        <div className="flex flex-col w-full">
-          <div className="flex items-center justify-between">
-            <p className="font-bold text-lg text-gray-800">{review.review_title}</p>
-            <div className="text-sm text-gray-500 mb-4">
-              <span className="font-semibold">Reviewed on:</span> {formatDate(review.createdAt)}
+        <div className="flex w-full flex-col">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+            <p className="text-lg font-bold text-gray-800">
+              {review.review_title}
+            </p>
+            <div className="text-sm text-gray-500 md:mb-4">
+              <span className="font-semibold">Posted on:</span>{" "}
+              {formatDate(review.createdAt)}
             </div>
           </div>
-          <div className="mt-1">
+          <div className="flex items-center">
             <Rating
               size="small"
               name="read-only"
@@ -74,19 +76,21 @@ export default function ReviewTile({ review, i, handleEditReviewOpen }) {
               precision={0.1}
               readOnly
             />
-            <span className="ml-2 text-gray-600 font-semibold">
+            <span className="ml-2 font-semibold text-gray-600">
               {review.review_rating}/5
             </span>
           </div>
         </div>
       </div>
 
-      <div className="pl-14 mb-4">
-        <p className="text-gray-700 text-sm">{review.review_content}</p>
+      <div className="mb-4 pl-14">
+        <p className="line-clamp-3 w-full break-words text-sm text-gray-700 md:line-clamp-4">
+          {review.review_content}
+        </p>
       </div>
 
       <button
-        className="text-sm h-10 w-full md:w-[20%] ml-auto bg-blue-100 text-blue-700 rounded-lg border border-blue-300 transition hover:bg-blue-200"
+        className="ml-auto h-10 w-full rounded-lg border border-blue-300 bg-blue-100 text-sm text-blue-700 transition hover:bg-blue-200 md:w-[20%]"
         onClick={() => handleEditReviewOpen(review)}
       >
         Edit Review
@@ -94,9 +98,13 @@ export default function ReviewTile({ review, i, handleEditReviewOpen }) {
 
       {/* Reply Section */}
       {replyOpen && (
-        <div className="pl-14 mt-6 bg-gray-50 p-4 rounded-lg border border-gray-200">
-          <span className="font-semibold text-gray-700 mr-2">Response from owner</span>
-          <span className="text-xs text-gray-500">{formatDate(reply.createdAt)}</span>
+        <div className="mt-6 rounded-lg border border-gray-200 bg-gray-50 p-4 pl-14">
+          <span className="mr-2 font-semibold text-gray-700">
+            Response from owner
+          </span>
+          <span className="text-xs text-gray-500">
+            {formatDate(reply.createdAt)}
+          </span>
           <p className="text-gray-800">{reply.reply_content}</p>
         </div>
       )}
