@@ -6,12 +6,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import axios from "axios";
 import ImageUpload from "./ImageUpload";
 
-<<<<<<< HEAD
 const MAX_REVIEW_CHARACTERS = 600,
   MAX_TITLE_CHARACTERS = 105;
 
-const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
-=======
 const Review = ({
   reviewOpen,
   handleClose,
@@ -20,7 +17,6 @@ const Review = ({
   merchantName,
   businessId,
 }) => {
->>>>>>> 4ccb1ae88055c2dd8bb57d0a6f21051f33a5cebc
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewContent, setReviewContent] = useState("");
@@ -235,14 +231,14 @@ const Review = ({
         <div></div>
         <div style={{ textAlign: "right" }}>
           {edit ? (
-            <Button
+            <button
               className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
               style={{ border: "2px solid #8d8b8b" }}
               onClick={handleEditReview}
               disabled={isSubmitDisabled}
             >
               Update Review
-            </Button>
+            </button>
           ) : (
             <button
               className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
