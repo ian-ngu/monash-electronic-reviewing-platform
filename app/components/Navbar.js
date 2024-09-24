@@ -7,8 +7,11 @@ import { useState } from "react";
 import SearchBar from "./SearchBar";
 import { useSession, signOut, getSession } from "next-auth/react";
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import { useRouter } from "next/navigation";
+
 
 export default function Navbar() {
+  const router = useRouter(); 
   // session data
   const { data: session, status } = useSession();
 
@@ -87,14 +90,24 @@ export default function Navbar() {
                 className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
               >
                 <div className="py-1">
+                  <MenuItem
+                  >
+                    <a
+                      onClick={() => router.push("/user_review")}
+                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900 cursor-pointer"
+                    >
+                    Your Reviews
+                    </a>
+                  </MenuItem>
                   <MenuItem>
                     <a
                       onClick={() => signOut({ callbackUrl: "/" })}
-                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900"
+                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900 cursor-pointer"
                     >
                       Sign Out
                     </a>
                   </MenuItem>
+    
                 </div>
               </MenuItems>
             </Menu>
@@ -167,6 +180,14 @@ export default function Navbar() {
                 Loading...
               </span>
             ) : session ? (
+              <div>
+              <Link
+                href="/user_review"
+                onClick={() => setMenuOpen(false)}
+                className="text-black dark:text-white"
+              >
+                Your Reviews
+              </Link>
               <Link
                 href="/"
                 onClick={(e) => {
@@ -177,6 +198,7 @@ export default function Navbar() {
               >
                 Sign Out
               </Link>
+              </div>
             ) : (
               <Link
                 href="/auth/signin"

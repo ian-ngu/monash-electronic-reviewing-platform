@@ -6,16 +6,28 @@ import CloseIcon from "@mui/icons-material/Close";
 import axios from "axios";
 import ImageUpload from "./ImageUpload";
 
+<<<<<<< HEAD
 const MAX_REVIEW_CHARACTERS = 600,
   MAX_TITLE_CHARACTERS = 105;
 
 const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
+=======
+const Review = ({
+  reviewOpen,
+  handleClose,
+  edit,
+  review,
+  merchantName,
+  businessId,
+}) => {
+>>>>>>> 4ccb1ae88055c2dd8bb57d0a6f21051f33a5cebc
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewContent, setReviewContent] = useState("");
   const [reviewImage, setReviewImage] = useState(null);
   const [isSubmitDisabled, setSubmitDisabled] = useState(true);
 
+  // validate the review fields, enable submit button if all fields are filled
   useEffect(() => {
     if (
       reviewRating > 0 &&
@@ -27,6 +39,16 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
       setSubmitDisabled(true);
     }
   }, [reviewRating, reviewTitle, reviewContent]);
+
+  // if is edit, set the review fields to the current review
+  useEffect(() => {
+    if (edit) {
+      setReviewRating(review.review_rating);
+      setReviewTitle(review.review_title);
+      setReviewContent(review.review_content);
+      setReviewImage(review.reviewImage);
+    }
+  }, [edit, review]);
 
   const { data: session } = useSession();
 
@@ -43,6 +65,35 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
     setReviewImage(url);
   };
 
+  // function to handle editing a review
+  function handleEditReview() {
+    if (session === null) {
+      alert("You must be logged in to edit a review");
+      return;
+    } else {
+      const customer_id = session.user.id;
+      const review_id = review._id;
+      // update review in backend
+      axios.put("/api/db/reviews", {
+        customer_id,
+        reviewTitle,
+        reviewContent,
+        reviewRating,
+        reviewImage,
+        review_id,
+      });
+      // clear the review fields
+      setReviewRating(0);
+      setReviewTitle("");
+      setReviewContent("");
+      setReviewImage(null);
+      // close the review dialog and refresh
+      handleClose();
+      window.location.reload();
+    }
+  }
+
+  // function to handle submitting a new review
   function handlePostReview() {
     if (session === null) {
       alert("You must be logged in to post a review");
@@ -89,9 +140,13 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
     >
       <div className="h-auto overflow-auto bg-white p-6 text-black md:p-10">
         <div className="mb-3" style={{ display: "flex", alignItems: "center" }}>
-          <h2 className="items-center text-3xl font-bold">
-            How was {merchantName}?
-          </h2>
+          {edit ? (
+            <h2 className="items-center text-3xl font-bold">Edit Review</h2>
+          ) : (
+            <h2 className="items-center text-3xl font-bold">
+              How was {merchantName}?
+            </h2>
+          )}
           <IconButton style={{ marginLeft: "auto" }} onClick={handleClose}>
             <CloseIcon />
           </IconButton>
@@ -164,21 +219,41 @@ const Review = ({ reviewOpen, handleClose, merchantName, businessId }) => {
 
         <div className="mb-4">
           {/* <ImageDrop></ImageDrop> */}
-          <ImageUpload
-            onUploading={handleOnUpload}
-            onUploadComplete={handleUploadComplete}
-          />
+          {edit && review.reviewImage ? (
+            <ImageUpload
+              onUploading={handleOnUpload}
+              onUploadComplete={handleUploadComplete}
+              imageUrl={reviewImage}
+            />
+          ) : (
+            <ImageUpload
+              onUploading={handleOnUpload}
+              onUploadComplete={handleUploadComplete}
+            />
+          )}
         </div>
         <div></div>
         <div style={{ textAlign: "right" }}>
-          <button
-            className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
-            style={{ border: "2px solid #8d8b8b" }}
-            onClick={handlePostReview}
-            disabled={isSubmitDisabled}
-          >
-            Submit Review
-          </button>
+          {edit ? (
+            <Button
+              className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
+              style={{ border: "2px solid #8d8b8b" }}
+              onClick={handleEditReview}
+              disabled={isSubmitDisabled}
+            >
+              Update Review
+            </Button>
+          ) : (
+            <button
+              className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
+              style={{ border: "2px solid #8d8b8b" }}
+              onClick={handlePostReview}
+              disabled={isSubmitDisabled}
+            >
+              Submit Review
+            </button>
+          )}
+          {/* Submit Review Button */}
         </div>
       </div>
     </Dialog>
