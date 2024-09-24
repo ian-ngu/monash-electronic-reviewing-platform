@@ -3,7 +3,7 @@ import React from "react";
 import Rating from "@mui/material/Rating";
 import ShortReviewTile from "./ShortenedReviewTile";
 import Review from "./Review";
-import axios from "axios";
+import PlaceIcon from "@mui/icons-material/Place";
 import { useEffect, useState } from "react";
 import {
   fetchAggregatedBusinessReviews,
@@ -67,10 +67,10 @@ const BusinessTile = ({ business }) => {
             />
           </div>
           <div className="mt-4 flex flex-1 flex-col lg:mt-0">
-            <div className="mb-2 flex flex-col lg:flex-row lg:items-start lg:justify-between">
+            <div className="mb-2 flex flex-col md:gap-40 lg:flex-row lg:items-start lg:justify-between">
               <div className="flex flex-col md:flex-row">
                 {/* Business name */}
-                <div className="whitespace-nowrap text-2xl font-bold text-black lg:mr-4">
+                <div className="max-w-[500px] whitespace-nowrap text-2xl font-bold text-black lg:mr-4">
                   {business.name}
                 </div>
                 <div className="mt-2 flex items-center lg:mt-0">
@@ -97,7 +97,8 @@ const BusinessTile = ({ business }) => {
               </div>
 
               {/* Address */}
-              <div className="mt-2 text-lg font-light text-black lg:mt-0">
+              <div className="mt-2 flex gap-2 text-lg font-light text-black lg:mt-0">
+                <PlaceIcon />
                 <p>{business.address}</p>
               </div>
             </div>

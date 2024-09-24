@@ -120,11 +120,16 @@ export default function Search() {
       <div className="flex w-full flex-col items-center justify-center">
         <div className="flex w-[354px] flex-col items-center md:my-16 md:w-[1280px] md:flex-row md:justify-between md:px-4">
           {/* Search Result Text */}
-          <div className="my-10 md:my-0">
-            <span className="text-2xl">
-              {query
-                ? `Search results for: ${query}`
-                : "No search query provided."}
+          <div className="my-10 max-w-[500px] md:my-0">
+            <span className="line-clamp-3 break-words text-2xl">
+              {query ? (
+                <>
+                  <span className="underline">Search results for:</span>{" "}
+                  <span className="text-2xl font-light">{query}</span>
+                </>
+              ) : (
+                "No search query provided."
+              )}
             </span>
           </div>
           {/* Buttons */}
