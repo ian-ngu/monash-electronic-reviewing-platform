@@ -104,7 +104,7 @@ const Review = ({
         reviewTitle,
         reviewContent,
         reviewRating,
-        reviewImages,
+        reviewImage,
         business_id,
         reviewImage,
       });
