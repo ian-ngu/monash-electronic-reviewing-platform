@@ -67,35 +67,37 @@ const BusinessTile = ({ business }) => {
             />
           </div>
           <div className="mt-4 flex flex-1 flex-col lg:mt-0">
-            <div className="mb-2 flex flex-col lg:flex-row lg:items-start">
-              {/* Business name */}
-              <div className="whitespace-nowrap text-2xl font-bold text-black lg:mr-4">
-                {business.name}
-              </div>
-              <div className="mt-2 flex items-center lg:mt-0">
-                <Rating
-                  className="mr-1"
-                  name="read-only"
-                  value={rating}
-                  precision={0.01}
-                  readOnly
-                  sx={{
-                    "& .MuiRating-iconEmpty": {
-                      color: "blue-400", // Inline style for empty stars
-                    },
-                    "& .MuiRating-iconFilled": {
-                      color: "black", // Inline style for filled stars
-                    },
-                  }}
-                />
-                <div className="mr-2 mt-2 rounded-3xl border border-gray-300 px-3 text-lg font-light text-black lg:mt-0">
-                  <p>{numReview}</p>
+            <div className="mb-2 flex flex-col lg:flex-row lg:items-start lg:justify-between">
+              <div className="flex flex-col md:flex-row">
+                {/* Business name */}
+                <div className="whitespace-nowrap text-2xl font-bold text-black lg:mr-4">
+                  {business.name}
+                </div>
+                <div className="mt-2 flex items-center lg:mt-0">
+                  <Rating
+                    className="mr-1"
+                    name="read-only"
+                    value={rating}
+                    precision={0.01}
+                    readOnly
+                    sx={{
+                      "& .MuiRating-iconEmpty": {
+                        color: "blue-400", // Inline style for empty stars
+                      },
+                      "& .MuiRating-iconFilled": {
+                        color: "black", // Inline style for filled stars
+                      },
+                    }}
+                  />
+                  {/* Number of ratings */}
+                  <div className="mr-2 mt-2 rounded-3xl border border-gray-300 px-3 text-lg font-light text-black lg:mt-0">
+                    <p>{numReview}</p>
+                  </div>
                 </div>
               </div>
-              {/* Number of ratings */}
 
               {/* Address */}
-              <div className="ml-auto mt-2 text-lg font-light text-black lg:mt-0">
+              <div className="mt-2 text-lg font-light text-black lg:mt-0">
                 <p>{business.address}</p>
               </div>
             </div>

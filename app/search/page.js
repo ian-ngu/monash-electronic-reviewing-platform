@@ -115,9 +115,9 @@ export default function Search() {
   // }, [numberOfStars]);
 
   return (
-    <div>
+    <div className="flex p-4">
       {/* <div className="text-5xl font-bold text-black">Search Page</div> */}
-      <div className="flex flex-col items-center justify-center">
+      <div className="flex w-full flex-col items-center justify-center">
         <div className="flex w-[354px] flex-col items-center md:my-16 md:w-[1280px] md:flex-row md:justify-between md:px-4">
           {/* Search Result Text */}
           <div className="my-10 md:my-0">
