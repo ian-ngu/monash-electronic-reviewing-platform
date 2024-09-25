@@ -60,7 +60,7 @@ export default function ReviewTile({ review, i, handleEditReviewOpen }) {
         ) : null}
         <div className="flex w-full flex-col">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-            <p className="text-lg font-bold text-gray-800">
+            <p className="text-lg font-bold text-gray-800 md:max-w-[800px]">
               {review.review_title}
             </p>
             <div className="text-sm text-gray-500 md:mb-4">
