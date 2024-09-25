@@ -186,7 +186,7 @@ const BusinessTile = ({ business }) => {
   const { image_url, name } = business;
 
   return (
-    <div className="h-fit w-48 flex-col rounded-3xl border border-gray-300 p-4 shadow-xl">
+    <div className="h-fit w-48 cursor-pointer flex-col rounded-3xl border border-gray-300 p-4 shadow-xl">
       <div className="mb-2 flex h-40 w-fit items-center justify-center rounded-lg bg-white">
         <img
           src={image_url}

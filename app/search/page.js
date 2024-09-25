@@ -128,7 +128,7 @@ export default function Search() {
                   <span className="text-2xl font-light">{query}</span>
                 </>
               ) : (
-                "No search query provided."
+                <span className="underline">No search query provided.</span>
               )}
             </span>
           </div>
