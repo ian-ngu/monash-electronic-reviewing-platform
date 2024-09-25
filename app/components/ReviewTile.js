@@ -55,7 +55,7 @@ export default function ReviewTile({
       )}
       {/* Date */}
       <div className="mb-4 text-xs text-gray-500">
-        <span className="font-semibold">Reviewed on:</span> {date}
+        <span className="font-semibold">Posted on:</span> {date}
       </div>
       <hr className="mb-4 border-t border-gray-300" />
 

@@ -130,7 +130,7 @@ export default function Restaurant({ params }) {
         merchantName={merchantData.name}
         businessId={params.id}
       />
-      <div className="md:mx-36">
+      <div className="flex flex-col p-2 md:mx-36 md:p-0">
         <div className="p-4 py-4 md:p-0 md:py-6">
           <div className="text-xl font-light text-black">
             {merchantData.campus + " > " + merchantData.name}
@@ -187,6 +187,12 @@ export default function Restaurant({ params }) {
             </div>
           </div>
         </div>
+
+        {/* Divider */}
+        <div className="flex justify-center">
+          <hr className="mb-4 w-[380px] border-t-2 border-gray-300 md:hidden" />
+        </div>
+
         {/* Review section */}
         <div className="flex flex-col md:mt-16 md:flex-row md:gap-16">
           <div className="p-4 md:p-0">
@@ -224,7 +230,13 @@ export default function Restaurant({ params }) {
             {/* drop down with comments */}
             <div className="flex-2"></div>
           </div>
-          <div className="mb-10 flex-1 p-4 md:ml-16">
+
+          {/* Divider */}
+          <div className="flex justify-center">
+            <hr className="mb-4 w-[380px] border-t-2 border-gray-300 md:hidden" />
+          </div>
+
+          <div className="flex-1 p-4 md:mb-10 md:ml-16">
             <div className="flex flex-row items-center space-x-4">
               <button
                 className="mr-8 w-[150px] rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl"
