@@ -26,7 +26,7 @@ export default function MultiSelectDropDown({ selectOptions, onItemChange }) {
         showSelectAll={false}
         scrollHeight="275px"
         placeholder="Filter"
-        className="md:w-20rem flex h-[38px] w-[147px] items-center rounded-full border border-black pl-3 text-base text-black shadow-md hover:shadow-lg md:text-xl"
+        className="md:w-20rem flex h-[38px] w-[147px] items-center rounded-full border border-[#A3A8B1] pl-3 text-base text-black shadow-md hover:shadow-lg md:text-xl"
       />
     </div>
   );

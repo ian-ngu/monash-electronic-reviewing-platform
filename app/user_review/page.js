@@ -62,7 +62,7 @@ export default function Reviews() {
           <div className="mb-4 flex items-center justify-between p-4 md:mb-0">
             <h1 className="text-2xl font-bold">Your Reviews</h1>
             <button
-              className="w-[150px] rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl"
+              className="w-[150px] rounded-full border border-[#A3A8B1] px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl"
               onClick={HandleReviewOrderChange}
             >
               {reviewOrder ? "Newest ↓" : "Oldest ↑"}

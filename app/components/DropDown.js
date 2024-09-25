@@ -22,7 +22,7 @@ const DropDown = ({ selectOptions: selectMenuOptions, onItemChange }) => {
   return (
     <div className="font-light md:text-lg">
       <select
-        className="h-full w-[147px] cursor-pointer justify-center rounded-full border border-black pl-3 shadow-md hover:shadow-lg"
+        className="h-full w-[147px] cursor-pointer justify-center rounded-full border border-[#A3A8B1] pl-3 shadow-md hover:shadow-lg"
         style={{ outlineWidth: "1px" }}
         value={menuItem.itemValue}
         onChange={handleChange}

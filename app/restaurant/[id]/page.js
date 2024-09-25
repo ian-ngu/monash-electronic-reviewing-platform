@@ -155,7 +155,7 @@ export default function Restaurant({ params }) {
                 {merchantData.name}
               </h1>
               <button
-                className="mt-4 rounded-full border border-black px-4 py-2 text-xl text-black shadow-md transition-shadow hover:shadow-lg md:mt-0"
+                className="mt-4 rounded-full border border-[#A3A8B1] px-4 py-2 text-xl text-black shadow-md transition-shadow hover:shadow-lg md:mt-0"
                 onClick={handleClickOpen}
               >
                 ✎ Write a review
@@ -239,7 +239,7 @@ export default function Restaurant({ params }) {
           <div className="flex-1 p-4 md:mb-10 md:ml-16">
             <div className="flex flex-row items-center space-x-4">
               <button
-                className="mr-8 w-[150px] rounded-full border border-black px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl"
+                className="mr-8 w-[150px] rounded-full border border-[#A3A8B1] px-4 py-2 text-base font-light text-black shadow-md transition-shadow hover:shadow-lg md:text-2xl"
                 onClick={HandleReviewOrderChange}
               >
                 {reviewOrder ? "Newest ↓" : "Oldest ↑"}

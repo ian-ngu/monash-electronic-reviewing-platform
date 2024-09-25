@@ -41,7 +41,7 @@ export default function Login() {
             {/* Buttons */}
             <div className="flex justify-center gap-3 p-5 lg:pb-5">
               <a
-                className="rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="rounded bg-blue-500 px-4 py-2 font-bold text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 href="/"
               >
                 Go Home
@@ -49,7 +49,7 @@ export default function Login() {
 
               <button
                 onClick={() => signOut()}
-                className="flex rounded bg-red-500 px-4 py-2 text-white hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400"
+                className="flex rounded bg-red-500 px-4 py-2 font-bold text-white hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400"
               >
                 Sign out
               </button>
