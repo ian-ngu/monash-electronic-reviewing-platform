@@ -1,5 +1,4 @@
 import clientPromise from "@/app/api/lib/mongodb";
-import { fetchAggregatedBusinessReviews } from "../../lib/data";
 
 export async function GET(request) {
   try {
@@ -95,7 +94,9 @@ export async function GET(request) {
       const query = {};
 
       searchParams.forEach((value, key) => {
-        query[key] = value;
+        if (value !== '') {
+          query[key] = value;
+        }
       });
 
       const businesses = await db
@@ -110,6 +111,7 @@ export async function GET(request) {
     }
   } catch (error) {
     console.log(error);
+    throw error;
     return new Response(
       JSON.stringify({
         error: `An error occurred when fetching business data. ${error.message}`,

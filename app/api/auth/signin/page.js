@@ -21,7 +21,7 @@ export default function Login() {
             <div className="p-10 md:px-14">
               <div className="flex items-center justify-between">
                 <h1 className="text-2xl text-gray-700">
-                  You're already signed in
+                  You&apos;re already signed in
                 </h1>
                 <Image
                   src={monash_logo}
@@ -77,7 +77,7 @@ export default function Login() {
               ></Image>
             </div>
             <h1 className="pt-2 text-lg text-gray-700">
-              to Monash's best reviewing platform
+              to Monash&apos;s best reviewing platform
             </h1>
           </div>
           {/* Google sign in button */}

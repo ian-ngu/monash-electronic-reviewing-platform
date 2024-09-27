@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import monash_logo from "@/assets/monash_logo.png";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SearchBar from "./SearchBar";
 import { useSession, signOut, getSession } from "next-auth/react";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
@@ -15,6 +15,13 @@ export default function Navbar() {
   const { data: session, status } = useSession();
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [userImageURL, setUserImageURL] = useState("");
+
+  useEffect(() => {
+    if (session) {
+      setUserImageURL(session.user.image);
+    }
+  }, [session]);
 
   // Hamburger menu handler
   const handleNav = () => {
@@ -74,7 +81,7 @@ export default function Navbar() {
                   {/* user profile image */}
                   {session ? (
                     <img
-                      src={session.user.image}
+                      src={userImageURL}
                       alt="profile"
                       className="rounded-full object-contain"
                       width={40}
@@ -146,7 +153,7 @@ export default function Navbar() {
             {/* user profile image */}
             {session ? (
               <img
-                src={session.user.image}
+                src={userImageURL}
                 alt="profile"
                 className="rounded-full object-contain"
                 width={40}

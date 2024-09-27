@@ -22,11 +22,18 @@ export default function Home() {
   const [selectedBusiness, setSelectedBusiness] = useState(null);
   const [error, setError] = useState(null);
 
+  // Randomize and select the first 10 items from the result
+  const randomizeAndSelectTen = (data) => {
+    return data
+      .sort(() => Math.random() - 0.5) // Randomly shuffle the array
+      .slice(0, 10); // Get the first 10 items
+  };
+
   // Fetch businesses and reviews on initial render
   useEffect(() => {
     try {
-      fetchBusinessesByCampus("Clayton").then((result) => {
-        setBusinessData(result.slice(0, 10));
+      fetchBusinessesByCampus("").then((result) => {
+        setBusinessData(randomizeAndSelectTen(result));
         handleBusinessSelection(result[0]);
       });
     } catch (error) {
