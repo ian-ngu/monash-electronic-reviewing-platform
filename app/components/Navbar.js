@@ -6,12 +6,11 @@ import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { useState } from "react";
 import SearchBar from "./SearchBar";
 import { useSession, signOut, getSession } from "next-auth/react";
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { useRouter } from "next/navigation";
 
-
 export default function Navbar() {
-  const router = useRouter(); 
+  const router = useRouter();
   // session data
   const { data: session, status } = useSession();
 
@@ -69,15 +68,15 @@ export default function Navbar() {
           {status === "loading" ? (
             <span className="text-gray-500 dark:text-gray-300">Loading...</span>
           ) : session ? (
-              <Menu as="div" className="relative inline-block">
+            <Menu as="div" className="relative inline-block">
               <div>
                 <MenuButton className="inline-flex w-full justify-center gap-x-1.5 shadow-sm">
                   {/* user profile image */}
                   {session ? (
-                    <img 
-                      src={session.user.image} 
+                    <img
+                      src={session.user.image}
                       alt="profile"
-                      className="object-contain rounded-full"
+                      className="rounded-full object-contain"
                       width={40}
                       height={40}
                     />
@@ -87,27 +86,25 @@ export default function Navbar() {
 
               <MenuItems
                 transition
-                className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+                className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in focus:outline-none"
               >
                 <div className="py-1">
-                  <MenuItem
-                  >
+                  <MenuItem>
                     <a
                       onClick={() => router.push("/user_review")}
-                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900 cursor-pointer"
+                      className="block cursor-pointer px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900"
                     >
-                    Your Reviews
+                      Your Reviews
                     </a>
                   </MenuItem>
                   <MenuItem>
                     <a
                       onClick={() => signOut({ callbackUrl: "/" })}
-                      className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900 cursor-pointer"
+                      className="block cursor-pointer px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:text-gray-900"
                     >
                       Sign Out
                     </a>
                   </MenuItem>
-    
                 </div>
               </MenuItems>
             </Menu>
@@ -119,7 +116,6 @@ export default function Navbar() {
               Sign In
             </Link>
           )}
-          
         </div>
 
         {/* Hamburger menu icon */}
@@ -146,13 +142,13 @@ export default function Navbar() {
           </div>
 
           {/* Navigation links */}
-          <div className="flex flex-col py-4 gap-7 text-white">
+          <div className="flex flex-col gap-7 py-4 text-white">
             {/* user profile image */}
             {session ? (
-              <img 
-                src={session.user.image} 
+              <img
+                src={session.user.image}
                 alt="profile"
-                className="object-contain rounded-full"
+                className="rounded-full object-contain"
                 width={40}
                 height={40}
               />
@@ -160,7 +156,7 @@ export default function Navbar() {
             <Link href="/home" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
-            <hr className="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
+            <hr className="h-px border-0 bg-gray-200 dark:bg-gray-200"></hr>
             <Link href="/campus/Clayton" onClick={() => setMenuOpen(false)}>
               Clayton
             </Link>
@@ -173,32 +169,32 @@ export default function Navbar() {
             <Link href="/campus/Parkville" onClick={() => setMenuOpen(false)}>
               Parkville
             </Link>
-            <hr className="h-px bg-gray-200 border-0 dark:bg-gray-200"></hr>
+            <hr className="h-px border-0 bg-gray-200 dark:bg-gray-200"></hr>
             {/* Sign In/ Sign out */}
             {status === "loading" ? (
               <span className="text-gray-500 dark:text-gray-300">
                 Loading...
               </span>
             ) : session ? (
-              <div>
-              <Link
-                href="/user_review"
-                onClick={() => setMenuOpen(false)}
-                className="text-black dark:text-white"
-              >
-                Your Reviews
-              </Link>
-              <Link
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault(); // Prevent the default link behavior
-                  signOut({ callbackUrl: "/" });
-                }}
-                className="text-black dark:text-white"
-              >
-                Sign Out
-              </Link>
-              </div>
+              <>
+                <Link
+                  href="/user_review"
+                  onClick={() => setMenuOpen(false)}
+                  className="text-black dark:text-white"
+                >
+                  Your Reviews
+                </Link>
+                <Link
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault(); // Prevent the default link behavior
+                    signOut({ callbackUrl: "/" });
+                  }}
+                  className="text-black dark:text-white"
+                >
+                  Sign Out
+                </Link>
+              </>
             ) : (
               <Link
                 href="/auth/signin"
@@ -215,20 +211,19 @@ export default function Navbar() {
   );
 }
 
-
 /*
   This function get the session data from the server side and pass it to the client side as props
   used to fix bug when user data is not loaded sometime causing user profile image not to show
 */
 export async function getServerSideProps(ctx) {
-  const session = await getSession(ctx)
+  const session = await getSession(ctx);
   if (!session) {
     return {
-      props: {}
-    }
+      props: {},
+    };
   }
   const { user } = session;
   return {
     props: { user },
-  }
+  };
 }

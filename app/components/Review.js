@@ -1,17 +1,13 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import {
-  TextField,
-  Rating,
-  Button,
-  Card,
-  IconButton,
-  Dialog,
-} from "@mui/material";
+import { TextField, Rating, IconButton, Dialog } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import axios from "axios";
 import ImageUpload from "./ImageUpload";
+
+const MAX_REVIEW_CHARACTERS = 600,
+  MAX_TITLE_CHARACTERS = 105;
 
 const Review = ({
   reviewOpen,
@@ -45,7 +41,7 @@ const Review = ({
     if (edit) {
       setReviewRating(review.review_rating);
       setReviewTitle(review.review_title);
-      setReviewContent(review.review_content);
+      setReviewContent(String(review.review_content));
       setReviewImage(review.reviewImage);
     }
   }, [edit, review]);
@@ -108,7 +104,7 @@ const Review = ({
         reviewTitle,
         reviewContent,
         reviewRating,
-        reviewImages,
+        reviewImage,
         business_id,
         reviewImage,
       });
@@ -169,7 +165,8 @@ const Review = ({
                 borderRadius: "20px",
               },
             }}
-          ></TextField>
+            inputProps={{ maxLength: MAX_TITLE_CHARACTERS }}
+          />
         </div>
         <h2 className="mb-1 items-center text-xl font-bold">
           Rate your Experience
@@ -200,7 +197,14 @@ const Review = ({
                 borderRadius: "20px", // Adjust the border radius to make it more rounded
               },
             }}
-          ></TextField>
+            inputProps={{ maxLength: MAX_REVIEW_CHARACTERS }}
+          />
+          <div className="flex justify-end">
+            <p className="text-sm">
+              {MAX_REVIEW_CHARACTERS - reviewContent.length} characters
+              remaining.
+            </p>
+          </div>
         </div>
         <div style={{ display: "flex", alignItems: "center" }}>
           <h2 className="mb-1 text-xl font-bold">Add photos</h2>
@@ -227,14 +231,14 @@ const Review = ({
         <div></div>
         <div style={{ textAlign: "right" }}>
           {edit ? (
-            <Button
+            <button
               className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
               style={{ border: "2px solid #8d8b8b" }}
               onClick={handleEditReview}
               disabled={isSubmitDisabled}
             >
               Update Review
-            </Button>
+            </button>
           ) : (
             <button
               className={`font-Semi-bold rounded-full border-2 px-3 py-1 ${isSubmitDisabled ? "cursor-not-allowed border-gray-400 bg-gray-300 text-gray-600" : "hover:bg-gray-200"}`}
