@@ -16,7 +16,7 @@ const MerchantTile = ({ imageUrl, name, rating, reviews, businessId }) => {
   };
 
   return (
-    <div className="flex w-[179px] flex-col rounded-3xl border border-black bg-white p-4 text-black transition-transform duration-200 hover:scale-105 md:w-48">
+    <div className="flex w-[179px] flex-col rounded-3xl border border-gray-300 bg-white p-4 text-black shadow-lg transition-transform duration-200 hover:scale-105 md:w-48">
       <div
         onClick={() => {
           window.location.href = "/restaurant/" + businessId;

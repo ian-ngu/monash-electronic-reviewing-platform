@@ -25,6 +25,7 @@ export async function GET(request) {
     
   } catch (error) {
     console.error("An error occurred while fetching review data:", error);
+    throw error;
     return new Response(
       JSON.stringify({
         error: `An error occurred when fetching review data. ${error.message}`,

@@ -26,10 +26,8 @@ export default function Search() {
   const [numberOfStars, setNumberOfStars] = useState([]); // set default to be all restaurants
 
   const handleStarRatingChange = (newValues) => {
-
     setNumberOfStars(newValues);
-  }
-
+  };
 
   const handlePageChange = (page) => {
     // Handle the page change
@@ -42,11 +40,12 @@ export default function Search() {
     setCampus(campus);
   };
 
-
   // Fetch businesses based on the search query
   useEffect(() => {
     axios
-      .get(`/api/db/businesses/?query=${query}&limit=${limit}&page=${currentPage}&campus=${campus}`)
+      .get(
+        `/api/db/businesses/?query=${query}&limit=${limit}&page=${currentPage}&campus=${campus}`,
+      )
       .then((response) => {
         setAllBusinesses(response.data.data);
         setBusinesses(response.data.data);
@@ -57,7 +56,6 @@ export default function Search() {
         console.log(error);
       });
   }, [query, currentPage, campus]);
-
 
   // useEffect(() => {
   //   axios
@@ -81,12 +79,18 @@ export default function Search() {
       } else {
         for (const business of allBusinesses) {
           try {
-            const businessData = await fetchAggregatedBusinessReviews(business._id);
-            if (numberOfStars.includes(Math.floor(businessData.averageRating).toString())) {
+            const businessData = await fetchAggregatedBusinessReviews(
+              business._id,
+            );
+            if (
+              numberOfStars.includes(
+                Math.floor(businessData.averageRating).toString(),
+              )
+            ) {
               filteredBusinesses.push(business);
             }
           } catch (error) {
-            console.error('Error fetching review data:', error);
+            console.error("Error fetching review data:", error);
           }
         }
 
@@ -111,33 +115,46 @@ export default function Search() {
   // }, [numberOfStars]);
 
   return (
-    <div>
+    <div className="flex p-4">
       {/* <div className="text-5xl font-bold text-black">Search Page</div> */}
-      <div className="mx-2 md:mx-0 mt-16 text-xl">
-        <div className="mb-16 flex w-full items-center justify-between">
+      <div className="flex w-full flex-col items-center justify-center">
+        <div className="flex w-[354px] flex-col items-center md:my-16 md:w-[1280px] md:flex-row md:justify-between md:px-4">
           {/* Search Result Text */}
-          <div className="px-0 md:px-16 text-2xl">
-            {query
-              ? `Search results for: ${query}`
-              : "No search query provided"}
+          <div className="my-10 max-w-[500px] md:my-0">
+            <span className="line-clamp-3 break-words text-2xl">
+              {query ? (
+                <>
+                  <span className="underline">Search results for:</span>{" "}
+                  <span className="text-2xl font-light">{query}</span>
+                </>
+              ) : (
+                <span className="underline">No search query provided.</span>
+              )}
+            </span>
           </div>
           {/* Buttons */}
-          <div className="flex">
-            <MultiSelectDropDown selectOptions={[
-              { desc: "5 Stars ★", itemValue: "5" },
-              { desc: "4 Stars ★", itemValue: "4" },
-              { desc: "3 Stars ★", itemValue: "3" },
-              { desc: "2 Stars ★", itemValue: "2" },
-              { desc: "1 Star ★", itemValue: "1" },
-              { desc: "0 Star ★", itemValue: "0" }
-            ]} onItemChange={handleStarRatingChange}></MultiSelectDropDown>
-            <DropDown selectOptions={[
-              { desc: "All Campus", itemValue: "" },
-              { desc: "Clayton", itemValue: "Clayton" },
-              { desc: "Caulfield", itemValue: "Caulfield" },
-              { desc: "Peninsula", itemValue: "Peninsula" },
-              { desc: "Parkville", itemValue: "Parkville" }
-            ]} onItemChange={handleCampusChange}></DropDown>
+          <div className="mb-10 flex h-[38px] gap-4 md:my-0">
+            <MultiSelectDropDown
+              selectOptions={[
+                { desc: "5 Stars ★", itemValue: "5" },
+                { desc: "4 Stars ★", itemValue: "4" },
+                { desc: "3 Stars ★", itemValue: "3" },
+                { desc: "2 Stars ★", itemValue: "2" },
+                { desc: "1 Star ★", itemValue: "1" },
+                { desc: "0 Star ★", itemValue: "0" },
+              ]}
+              onItemChange={handleStarRatingChange}
+            />
+            <DropDown
+              selectOptions={[
+                { desc: "All Campus", itemValue: "" },
+                { desc: "Clayton", itemValue: "Clayton" },
+                { desc: "Caulfield", itemValue: "Caulfield" },
+                { desc: "Peninsula", itemValue: "Peninsula" },
+                { desc: "Parkville", itemValue: "Parkville" },
+              ]}
+              onItemChange={handleCampusChange}
+            />
           </div>
         </div>
 
@@ -145,22 +162,21 @@ export default function Search() {
           <div className="flex h-screen flex-col items-center pt-12">
             <LoadingSpinner />
           </div>
-        ) : (
-          businesses.length > 0 ? (
-            businesses.map((business) => (
+        ) : businesses.length > 0 ? (
+          <div className="flex flex-col space-y-4 md:w-[1280px]">
+            {businesses.map((business) => (
               <BusinessTile key={business._id} business={business} />
-            ))
-          ) : (
-            <div>No results found</div>
-          )
+            ))}
+          </div>
+        ) : (
+          <div>No results found</div>
         )}
-
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+        />
       </div>
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={handlePageChange}
-      />
     </div>
   );
 }
