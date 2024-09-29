@@ -1,4 +1,5 @@
 require('dotenv').config();
+const puppeteer = require('puppeteer');
 const request = require('supertest');
 const { getSession } = require('next-auth/react');
 
@@ -7,14 +8,14 @@ jest.mock('next-auth/react', () => ({
     getSession: jest.fn(),
 }));
 
+
 describe('API Tests', () => {
     let token;
     let postedReviewId;
-
     const url = process.env.NEXTAUTH_URL;
 
     beforeAll(async () => {
-        token = 'eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..Y-dP_B6nMHLsR2Rb.pihDeOhrvHxkgZ6YwAOyzrN7L04wUnGFAJGiMfPI6yey7p4YxMX1KXXUUBEjgY5oiRWBpjhgpKqvf9b-vLIKkcyRsIJlkQlfk4SNNMQsbyOWzHoHkMCN3ZrQ7nABmxfZgBEemjGIfbwI9cCwORA0MQiJ_AHi3L6zieai5TWw9itIbFbrEBZKqUjKWAJpHxqPRl491FFOSPN79pUUnZOBK8R5mQuUnVkz1jO1HYrl2nAQ4u0MVM3sD-0zxMInpvss6673FMLw1Bb1GEqrFXeMe6HEp4miPgaHaQnuU6g_bBWAdiBQ7WWjPh0AIeeHCqFzHR0fyNFC6KdedPo4Fb12wujdOuvD9Epc2GIrmLbFo5ukoFHv1TIKtBXR4DIzXiDw1N1pE-1QUgokZApkMcFwkO6Uh-Ab__slVY5t19s.7idFbvuP5FoK4u-eYa0rUg';
+        token = process.env.NEXTAUTH_TOKEN_TESTING;
 
         getSession.mockImplementation(() => Promise.resolve({ user: { id: 'mockedUserId' } }));
     });
