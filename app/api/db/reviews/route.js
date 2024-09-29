@@ -191,6 +191,49 @@ export async function PUT(request) {
   }
 }
 
+export async function DELETE(request) {
+  try {
+    // Extract review ID from the query parameter
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get("id");
+
+    // Check if ID is valid
+    if (!ObjectId.isValid(id)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid review ID" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    // Connect mongoose to MongoDB
+    mongoose.connect(url);
+
+    // Find and delete the review
+    const deletedReview = await Review.findByIdAndDelete(id);
+
+    // If no review is found
+    if (!deletedReview) {
+      return new Response(
+        JSON.stringify({ message: "Review not found" }),
+        { status: 404, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    // Return success response
+    return new Response(
+      JSON.stringify({ message: "Review deleted successfully" }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  } catch (error) {
+    console.error("Error deleting review:", error);
+    return new Response(
+      JSON.stringify({ error: `An error occurred: ${error.message}` }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
+  }
+}
+
+
 // Aggregate business reviews
 async function aggregateBusinessReviews(db, businessId) {
   const objectId = new ObjectId(businessId);

@@ -4,6 +4,4 @@ module.exports = {
     moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/$1', // Adjust the path accordingly
     },
-    // Optionally, you can include this if you want verbose output
-    verbose: true, // Gives more detailed test results in the console
 };
